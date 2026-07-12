@@ -19,13 +19,15 @@ sources:
   eia_860:
     purpose: annual generator inventory and historical generator attributes
     url: https://www.eia.gov/electricity/data/eia860/
-    acquisition_status: planned
+    acquisition_status: implemented
+    format: xlsx workbook; headers are resolved by name
     vintage_policy: retain annual release identity and checksum
 
   eia_860m:
     purpose: monthly existing, proposed, canceled, and retired generator status
     url: https://www.eia.gov/electricity/data/eia860m/
-    acquisition_status: planned
+    acquisition_status: implemented
+    format: xlsx workbook; headers are resolved by name
     vintage_policy: retain the exact monthly workbook used by each as-of run
 
   nerc_ltra:

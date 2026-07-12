@@ -9,9 +9,9 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**Planning and repository foundation.** The methodology, data contracts, and
-source-vintage policy are being defined before the ingestion pipeline is
-implemented. No adequacy result has been published yet.
+**Stages 0-3 complete.** The methodology, data contracts, EIA-930 hourly-load
+adapter, and EIA-860/EIA-860M generator-vintage adapter are implemented and
+tested. No adequacy result has been published yet.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
@@ -23,6 +23,9 @@ ingestion. See the [methodology](docs/methodology.md),
 
 The first ingestion adapter is documented in
 [docs/eia930-pipeline.md](docs/eia930-pipeline.md).
+
+The generator-workbook adapter and its conservative PJM membership rule are
+documented in [docs/eia860-pipeline.md](docs/eia860-pipeline.md).
 
 ## Research question
 

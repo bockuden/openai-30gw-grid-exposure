@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Open-data resource-adequacy stress testing for uncertain US data-center load growth"
 readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+  "openpyxl>=3.1,<4"
+]
 license = { file = "LICENSE" }
 authors = [
   { name = "Yehor" }

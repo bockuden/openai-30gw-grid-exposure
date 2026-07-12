@@ -1,0 +1,28 @@
+{
+  "planned": {
+    "Plant ID": 66359,
+    "Generator ID": "GHW",
+    "Balancing Authority Code": "PJM",
+    "Nameplate Capacity (MW)": 140.3,
+    "Net Summer Capacity (MW)": 140.3,
+    "Net Winter Capacity (MW)": 140.3,
+    "Technology": "Onshore Wind Turbine",
+    "Energy Source Code": "WND",
+    "Planned Operation Month": 5,
+    "Planned Operation Year": 2026,
+    "Status": "(TS) Construction complete, but not yet in commercial operation"
+  },
+  "operating": {
+    "Plant ID": 1,
+    "Generator ID": "1",
+    "Balancing Authority Code": "",
+    "Nameplate Capacity (MW)": 0.9,
+    "Net Summer Capacity (MW)": 0.4,
+    "Net Winter Capacity (MW)": 0.4,
+    "Technology": "Petroleum Liquids",
+    "Energy Source Code": "DFO",
+    "Operating Month": 12,
+    "Operating Year": 2000,
+    "Status": "(SB) Standby/Backup: available for service but not normally used"
+  }
+}

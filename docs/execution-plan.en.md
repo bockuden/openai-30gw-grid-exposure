@@ -174,7 +174,7 @@ regulator reliability studies.
 - Re-running against the same cached source is deterministic.
 - Peak calculations are reproducible from the normalized hourly table.
 
-### Phase 3 — EIA-860 and EIA-860M generator pipeline (`NEXT`)
+### Phase 3 — EIA-860 and EIA-860M generator pipeline (`DONE`)
 
 #### Tasks
 
@@ -201,7 +201,16 @@ regulator reliability studies.
 - No planned unit is counted as operating without a documented status change.
 - Known schema changes are covered by tests.
 
-### Phase 4 — Historical demand baseline and peak backtest (`PENDING`)
+#### Completion note
+
+- Implemented header-based annual/monthly workbook parsing, immutable raw
+  caching, manifests, canonical generator records, PJM membership diagnostics,
+  and offline parser fixtures.
+- Validated against the May 2026 EIA-860M workbook: 39,355 records parsed;
+  5,685 source-BA `PJM` records, 31,452 explicitly excluded records, and 2,218
+  unresolved records. These are ingestion diagnostics, not capacity results.
+
+### Phase 4 — Historical demand baseline and peak backtest (`NEXT`)
 
 #### Tasks
 
@@ -495,3 +504,8 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Completed Phase 2 EIA-930 acquisition, sanitation, cache/manifest handling, normalization, DST handling, quality reporting, fixtures, and tests.
 - Advanced Phase 3, EIA-860 and EIA-860M generator ingestion, to the next implementation phase.
 - Added a Git-ignored local `.env` workflow and tracked `.env.example` for EIA API credentials.
+- Completed Phase 3 EIA-860/EIA-860M workbook acquisition, header-based parsing,
+  canonical generator normalization, source manifests, PJM membership diagnostics,
+  offline fixtures, and live-workbook validation.
+- Advanced Phase 4, historical demand baseline and peak backtest, to the next
+  implementation phase.
