@@ -9,6 +9,7 @@ from uuid import uuid4
 from grid_stress_test.ingestion.eia930 import (
     Eia930Client,
     Eia930NormalizationError,
+    _read_dotenv_value,
     assess_eia930_quality,
     ingest_pjm_eia930,
     normalize_eia930_payload,
@@ -141,6 +142,10 @@ class Eia930Tests(unittest.TestCase):
         records = normalize_eia930_payload(payload, source_manifest_id="fixture")
         report = assess_eia930_quality(payload["response"]["data"], records)
         self.assertEqual(1, report.missing_interval_count)
+
+    def test_dotenv_reader_reads_local_key_without_environment_dependency(self) -> None:
+        value = _read_dotenv_value("EIA_API_KEY", FIXTURE_PATH.parent / "sample.env")
+        self.assertEqual("fixture-key", value)
 
 
 if __name__ == "__main__":

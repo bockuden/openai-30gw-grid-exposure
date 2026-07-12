@@ -16,9 +16,26 @@ The API returns `value-units: megawatthours` for each one-hour value. The
 adapter explicitly divides by one hour to produce canonical hourly-average MW.
 Unexpected units fail rather than being guessed.
 
-## Run
+## API key and run
 
-Keep the EIA key outside Git:
+Register for a free API key at
+[EIA Open Data registration](https://www.eia.gov/opendata/register.php). Keep
+the key outside Git. The loader checks `EIA_API_KEY` in the environment first,
+then the local repository-root `.env` file.
+
+Create the local file from the tracked template:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Then add your key to `.env`:
+
+```text
+EIA_API_KEY=your-key
+```
+
+Alternatively, set it only for the current PowerShell session:
 
 ```powershell
 $env:EIA_API_KEY = "your-key"

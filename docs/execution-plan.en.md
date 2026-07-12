@@ -494,3 +494,4 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Advanced Phase 2, EIA-930 hourly load ingestion, to the next implementation phase.
 - Completed Phase 2 EIA-930 acquisition, sanitation, cache/manifest handling, normalization, DST handling, quality reporting, fixtures, and tests.
 - Advanced Phase 3, EIA-860 and EIA-860M generator ingestion, to the next implementation phase.
+- Added a Git-ignored local `.env` workflow and tracked `.env.example` for EIA API credentials.

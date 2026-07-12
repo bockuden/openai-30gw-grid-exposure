@@ -100,7 +100,7 @@ class Eia930Client:
         page_length: int = 5_000,
         transport: Transport | None = None,
     ) -> None:
-        self.api_key = api_key or os.environ.get("EIA_API_KEY")
+        self.api_key = api_key or os.environ.get("EIA_API_KEY") or _read_dotenv_value("EIA_API_KEY")
         if not self.api_key:
             raise Eia930ApiError("EIA API key is required; set EIA_API_KEY or pass api_key")
         self.timeout_seconds = timeout_seconds
@@ -454,6 +454,21 @@ def _sanitize_payload(payload: dict[str, Any]) -> dict[str, Any]:
     if isinstance(params, dict):
         params.pop("api_key", None)
     return sanitized
+
+
+def _read_dotenv_value(name: str, path: Path = Path(".env")) -> str | None:
+    """Read one simple KEY=VALUE entry from a local, Git-ignored .env file."""
+
+    if not path.is_file():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, value = stripped.split("=", 1)
+        if key.strip() == name:
+            return value.strip().strip('"').strip("'") or None
+    return None
 
 
 def _canonical_json_bytes(payload: dict[str, Any]) -> bytes:
