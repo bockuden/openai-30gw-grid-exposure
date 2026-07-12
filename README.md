@@ -16,6 +16,11 @@ implemented. No adequacy result has been published yet.
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
 
+Stage 1 defines the project boundary and canonical contracts before data
+ingestion. See the [methodology](docs/methodology.md),
+[data dictionary](docs/data-dictionary.md), and
+[limitations](docs/limitations.md).
+
 ## Research question
 
 Under which combinations of data-center load growth, generator completion

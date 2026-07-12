@@ -1,6 +1,6 @@
 schema_version: 1
 status: placeholder_not_for_analysis
-region: PJM
+region: PJM_RTO
 
 technologies:
   natural_gas: null

@@ -1,5 +1,8 @@
 schema_version: 1
-project_region: PJM
+project_region: PJM_RTO
+hourly_demand_ba_code: PJM
+hourly_reporting_timezone: America/New_York
+generator_membership_policy: require_documented_evidence
 
 sources:
   eia_930:

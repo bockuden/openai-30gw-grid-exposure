@@ -119,7 +119,7 @@ regulator reliability studies.
 - Scenario numbers are not invented; unsupported values remain `null`.
 - README clearly states that the project is not a blackout forecast.
 
-### Phase 1 — Methodology and data contracts (`NEXT`)
+### Phase 1 — Methodology and data contracts (`DONE`)
 
 #### Tasks
 
@@ -148,7 +148,7 @@ regulator reliability studies.
 - The PJM geographic/system boundary is documented and reproducible.
 - Assumptions are classified as official, observed, derived, or sensitivity-only.
 
-### Phase 2 — EIA-930 hourly load pipeline (`PENDING`)
+### Phase 2 — EIA-930 hourly load pipeline (`NEXT`)
 
 #### Tasks
 
@@ -441,6 +441,9 @@ Automated tests must not require API keys or full external downloads.
 | 2026-07-12 | Keep unsupported scenario values null | Prevent placeholder numbers from becoming accidental findings |
 | 2026-07-12 | License original work under MIT | Clear reuse terms for a public portfolio repository |
 | 2026-07-12 | Track English plan; keep Russian mirror local | Public documentation remains English while local planning stays bilingual |
+| 2026-07-12 | Use EIA-930 BA `PJM` for hourly demand and `PJM_RTO` for adequacy output | Prevents state aggregation from silently replacing the operating-system boundary |
+| 2026-07-12 | Require both local PJM and UTC hour-ending timestamps | Preserves DST 23/25-hour days and supports cross-source joins |
+| 2026-07-12 | Require generator membership evidence | Generator state geography is not sufficient PJM inclusion evidence |
 
 ## 10. Definition of MVP complete
 
@@ -484,3 +487,5 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Added source, scenario, and capacity-credit configuration schemas.
 - Added the English canonical plan and local Russian mirror policy.
 - Added MIT licensing and explicit non-blackout-forecast language.
+- Completed Phase 1 methodology, limitations, canonical data dictionary, typed contracts, and offline validation tests.
+- Advanced Phase 2, EIA-930 hourly load ingestion, to the next implementation phase.

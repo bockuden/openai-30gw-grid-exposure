@@ -1,7 +1,7 @@
 schema_version: 1
 status: placeholder_not_for_analysis
 
-region: PJM
+region: PJM_RTO
 years: [2026, 2027, 2028, 2029, 2030]
 reserve_margin_target: null
 
