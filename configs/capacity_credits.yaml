@@ -1,0 +1,18 @@
+schema_version: 1
+status: placeholder_not_for_analysis
+region: PJM
+
+technologies:
+  natural_gas: null
+  coal: null
+  nuclear: null
+  hydro: null
+  wind: null
+  solar: null
+  battery_storage: null
+  other: null
+
+requirements:
+  - Values must not be inferred directly from nameplate capacity.
+  - Each value must include source, vintage, season, and applicability notes.
+  - Sensitivity ranges must be separated from official or observed accreditation values.

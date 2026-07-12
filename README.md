@@ -1,0 +1,122 @@
+# US Grid AI Load Stress Test
+
+An open-data, reproducible resource-adequacy stress test for evaluating how
+uncertain data-center load growth and generator-project delays could affect the
+PJM system between 2026 and 2030.
+
+> This project is a scenario-analysis tool, not a forecast of blackouts and not
+> a replacement for PJM, NERC, utility, or regulator reliability studies.
+
+## Project status
+
+**Planning and repository foundation.** The methodology, data contracts, and
+source-vintage policy are being defined before the ingestion pipeline is
+implemented. No adequacy result has been published yet.
+
+The detailed and continuously maintained implementation roadmap is in
+[docs/execution-plan.en.md](docs/execution-plan.en.md).
+
+## Research question
+
+Under which combinations of data-center load growth, generator completion
+rates, retirement schedules, capacity accreditation assumptions, and import
+support could PJM fall below a configurable resource-adequacy margin between
+2026 and 2030?
+
+## Initial scope
+
+- Region: PJM, system-wide first; no zonal transmission model in the MVP.
+- Horizon: 2026-2030.
+- Historical load: hourly balancing-authority data.
+- Supply: existing, planned, canceled, delayed, and retired generating units.
+- Demand uncertainty: low, base, and high data-center realization scenarios.
+- Validation: vintage-aware historical backtests with explicit cutoff dates.
+- Outputs: reserve margin, shortfall MW, sensitivity, and later probabilistic
+  risk measures.
+
+## Planned data sources
+
+| Source | Intended use |
+|---|---|
+| [EIA-930](https://www.eia.gov/electricity/gridmonitor/about) | Hourly demand, demand forecast, net generation, and interchange |
+| [EIA-860](https://www.eia.gov/electricity/data/eia860/) and [EIA-860M](https://www.eia.gov/electricity/data/eia860m/) | Existing, proposed, canceled, and retired generators |
+| [NERC Long-Term Reliability Assessment](https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx) | Regional load growth and resource-adequacy context |
+| [PJM Resource Adequacy Planning](https://www.pjm.com/planning/resource-adequacy-planning) | PJM forecasts, accreditation assumptions, and planning context |
+| [Lawrence Berkeley National Laboratory](https://eta.lbl.gov/) | National data-center electricity-use scenarios and background assumptions |
+
+Every downloaded artifact will have a recorded source URL, publication or
+release date, retrieval time, checksum, geographic scope, units, and data
+vintage. Large raw and processed files will not be committed.
+
+## Modeling outline
+
+The deterministic MVP will begin with the following accounting identities:
+
+```text
+projected_peak_demand
+    = baseline_peak_demand
+    + incremental_data_center_load
+    + other_load_growth
+
+firm_capacity
+    = existing_accredited_capacity
+    - retirements
+    + realized_planned_capacity
+    + import_support
+
+reserve_margin
+    = (firm_capacity - projected_peak_demand)
+      / projected_peak_demand
+```
+
+Nameplate capacity will not be treated as firm capacity. Technology-specific
+capacity credits, accreditation values, and uncertainty ranges will be stored
+as versioned assumptions with sources. A later probabilistic layer will model
+project completion, delay, forced availability, and load realization.
+
+## Planned outputs
+
+- Historical and projected PJM peak-demand chart.
+- Firm-capacity waterfall from existing supply to remaining margin.
+- Year-by-scenario reserve-margin heatmap.
+- Sensitivity or tornado chart for the most influential assumptions.
+- Machine-readable scenario table with demand, capacity, reserve margin,
+  shortfall, and risk fields.
+- Vintage-aware backtest report and limitations document.
+
+## Repository layout
+
+```text
+configs/                    Versioned source and scenario assumptions
+data/                       Local raw/processed data; only samples are tracked
+docs/                       Methodology and maintained execution plan
+reports/                    Published figures, tables, and research reports
+src/grid_stress_test/       Reusable Python package
+tests/                      Unit, contract, integration, and backtest tests
+```
+
+The complete target structure and staged acceptance criteria are documented in
+the [execution plan](docs/execution-plan.en.md).
+
+## Reproducibility policy
+
+- Historical backtests use explicit as-of dates and only information available
+  by each cutoff.
+- Source vintages and transformations are recorded rather than silently
+  replaced by newer files.
+- Scenario assumptions are configuration, not hidden constants in notebooks.
+- Small deterministic fixtures support local and automated tests.
+- Every public result identifies its data cutoff and configuration version.
+
+## Limitations
+
+The MVP will not model nodal or zonal transmission constraints, unit commitment,
+fuel deliverability, cascading failures, or loss-of-load probability with the
+fidelity of an ISO/RTO production model. Reserve margin is a screening metric,
+not proof that outages will or will not occur.
+
+## License
+
+The source code and original documentation are licensed under the
+[MIT License](LICENSE). External datasets and third-party publications remain
+subject to their original providers' terms and licenses.

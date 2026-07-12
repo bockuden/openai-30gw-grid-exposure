@@ -1,0 +1,35 @@
+schema_version: 1
+status: placeholder_not_for_analysis
+
+region: PJM
+years: [2026, 2027, 2028, 2029, 2030]
+reserve_margin_target: null
+
+data_center_load:
+  low:
+    incremental_peak_mw_by_year: null
+    realization_rate: null
+    source_id: null
+  base:
+    incremental_peak_mw_by_year: null
+    realization_rate: null
+    source_id: null
+  high:
+    incremental_peak_mw_by_year: null
+    realization_rate: null
+    source_id: null
+
+generator_pipeline:
+  on_time:
+    delay_months: 0
+    completion_probability: null
+  delayed:
+    delay_months: 12
+    completion_probability: null
+  stressed:
+    delay_months: 24
+    completion_probability: null
+
+notes:
+  - Numerical assumptions remain null until sourced and reviewed.
+  - Every non-null assumption must reference a source vintage or be labeled as an explicit sensitivity parameter.

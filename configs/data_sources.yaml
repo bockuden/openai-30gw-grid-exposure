@@ -1,0 +1,47 @@
+schema_version: 1
+project_region: PJM
+
+sources:
+  eia_930:
+    purpose: hourly demand, demand forecast, net generation, and interchange
+    url: https://www.eia.gov/electricity/gridmonitor/about
+    acquisition_status: planned
+    vintage_policy: preserve every downloaded release used by a published run
+
+  eia_860:
+    purpose: annual generator inventory and historical generator attributes
+    url: https://www.eia.gov/electricity/data/eia860/
+    acquisition_status: planned
+    vintage_policy: retain annual release identity and checksum
+
+  eia_860m:
+    purpose: monthly existing, proposed, canceled, and retired generator status
+    url: https://www.eia.gov/electricity/data/eia860m/
+    acquisition_status: planned
+    vintage_policy: retain the exact monthly workbook used by each as-of run
+
+  nerc_ltra:
+    purpose: reliability context and regional load/resource projections
+    url: https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx
+    acquisition_status: planned
+
+  pjm:
+    purpose: PJM load forecasts, accreditation, and planning assumptions
+    url: https://www.pjm.com/planning/resource-adequacy-planning
+    acquisition_status: planned
+
+  lbnl:
+    purpose: national data-center electricity-use scenarios
+    url: https://eta.lbl.gov/
+    acquisition_status: planned
+
+required_manifest_fields:
+  - source_id
+  - source_url
+  - published_at
+  - retrieved_at
+  - sha256
+  - geographic_scope
+  - temporal_coverage
+  - units
+  - notes
