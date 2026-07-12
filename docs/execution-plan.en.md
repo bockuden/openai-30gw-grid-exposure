@@ -148,7 +148,7 @@ regulator reliability studies.
 - The PJM geographic/system boundary is documented and reproducible.
 - Assumptions are classified as official, observed, derived, or sensitivity-only.
 
-### Phase 2 — EIA-930 hourly load pipeline (`NEXT`)
+### Phase 2 — EIA-930 hourly load pipeline (`DONE`)
 
 #### Tasks
 
@@ -174,7 +174,7 @@ regulator reliability studies.
 - Re-running against the same cached source is deterministic.
 - Peak calculations are reproducible from the normalized hourly table.
 
-### Phase 3 — EIA-860 and EIA-860M generator pipeline (`PENDING`)
+### Phase 3 — EIA-860 and EIA-860M generator pipeline (`NEXT`)
 
 #### Tasks
 
@@ -444,6 +444,9 @@ Automated tests must not require API keys or full external downloads.
 | 2026-07-12 | Use EIA-930 BA `PJM` for hourly demand and `PJM_RTO` for adequacy output | Prevents state aggregation from silently replacing the operating-system boundary |
 | 2026-07-12 | Require both local PJM and UTC hour-ending timestamps | Preserves DST 23/25-hour days and supports cross-source joins |
 | 2026-07-12 | Require generator membership evidence | Generator state geography is not sufficient PJM inclusion evidence |
+| 2026-07-12 | Convert EIA API hourly MWh explicitly to MW-average | API returns `megawatthours`; conversion is numerically equal only because the interval is one hour |
+| 2026-07-12 | Sanitize EIA echoed API keys before caching | Raw artifacts must never persist credentials |
+| 2026-07-12 | Preserve revised API responses by content hash | Supports later source-vintage comparison and prevents silent replacement |
 
 ## 10. Definition of MVP complete
 
@@ -489,3 +492,5 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Added MIT licensing and explicit non-blackout-forecast language.
 - Completed Phase 1 methodology, limitations, canonical data dictionary, typed contracts, and offline validation tests.
 - Advanced Phase 2, EIA-930 hourly load ingestion, to the next implementation phase.
+- Completed Phase 2 EIA-930 acquisition, sanitation, cache/manifest handling, normalization, DST handling, quality reporting, fixtures, and tests.
+- Advanced Phase 3, EIA-860 and EIA-860M generator ingestion, to the next implementation phase.

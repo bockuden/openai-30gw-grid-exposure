@@ -1,0 +1,34 @@
+{
+  "response": {
+    "total": "3",
+    "frequency": "hourly",
+    "data": [
+      {
+        "period": "2025-01-01T00",
+        "respondent": "PJM",
+        "type": "D",
+        "value": "94357",
+        "value-units": "megawatthours"
+      },
+      {
+        "period": "2025-01-01T01",
+        "respondent": "PJM",
+        "type": "D",
+        "value": "91598",
+        "value-units": "megawatthours"
+      },
+      {
+        "period": "2025-01-01T02",
+        "respondent": "PJM",
+        "type": "D",
+        "value": "88981",
+        "value-units": "megawatthours"
+      }
+    ]
+  },
+  "request": {
+    "params": {
+      "api_key": "example-secret-that-must-not-be-cached"
+    }
+  }
+}

@@ -21,6 +21,9 @@ ingestion. See the [methodology](docs/methodology.md),
 [data dictionary](docs/data-dictionary.md), and
 [limitations](docs/limitations.md).
 
+The first ingestion adapter is documented in
+[docs/eia930-pipeline.md](docs/eia930-pipeline.md).
+
 ## Research question
 
 Under which combinations of data-center load growth, generator completion

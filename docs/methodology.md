@@ -48,7 +48,7 @@ period.
 
 | Quantity | Canonical unit | Interpretation |
 |---|---|---|
-| Hourly demand and generation | MW | EIA-930 hourly integrated/time-weighted average for an hour-ending interval. |
+| Hourly demand and generation | MW | EIA API returns `megawatthours` for each one-hour interval; adapter explicitly converts it to hourly-average MW. |
 | Energy | MWh or GWh | Calculated only from MW and explicit duration. |
 | Generator nameplate | MW | Installed rating; not firm capacity. |
 | Summer/winter capability | MW | Seasonal capability reported by source. |

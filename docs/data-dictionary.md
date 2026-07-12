@@ -32,7 +32,7 @@ One row per EIA-930 PJM BA hour-ending interval.
 | `interval_end_local` | aware datetime | yes | PJM local hour ending, including offset. |
 | `interval_end_utc` | aware datetime | yes | Same instant converted to UTC. |
 | `reporting_timezone` | string | yes | `America/New_York`. |
-| `demand_mw` | float | yes | Hourly integrated/average total demand. |
+| `demand_mw` | float | yes | Canonical hourly-average MW, explicitly converted from EIA API `megawatthours` over one hour. |
 | `demand_forecast_mw` | float | no | Forecast for the operating hour. |
 | `net_generation_mw` | float | no | Reported net generation. |
 | `total_interchange_mw` | float | no | Signed source-defined total interchange. |

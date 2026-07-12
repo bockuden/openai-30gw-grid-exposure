@@ -25,7 +25,8 @@ Thumbs.db
 data/raw/
 data/external/
 data/processed/
-data/cache/
+data/cache/*
+!data/cache/.gitkeep
 
 # Local run artifacts
 artifacts/

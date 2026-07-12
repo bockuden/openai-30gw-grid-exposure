@@ -8,7 +8,12 @@ sources:
   eia_930:
     purpose: hourly demand, demand forecast, net generation, and interchange
     url: https://www.eia.gov/electricity/gridmonitor/about
-    acquisition_status: planned
+    api_route: https://api.eia.gov/v2/electricity/rto/region-data/data/
+    acquisition_status: implemented
+    respondent: PJM
+    series_types: [D, DF, NG, TI]
+    api_value_units: megawatthours
+    canonical_hourly_units: MW
     vintage_policy: preserve every downloaded release used by a published run
 
   eia_860:
