@@ -24,6 +24,12 @@ information that was not reported or independently verify every correction.
 
 ## Generator and accreditation uncertainty
 
+The preserved May 2024 and May 2026 EIA-860M vintages support a leakage-safe
+project-realization backtest, but do not supply dated PJM system accredited/firm
+capacity. Consequently the historical reserve-margin backtest is explicitly
+`not_assessable`; the project does not substitute EIA nameplate MW or later
+capacity information to produce a numeric result.
+
 EIA-860 and EIA-860M provide generator attributes and status, but planned units
 can be delayed, canceled, reconfigured, or reported with revised dates. An
 inventory is not a capacity commitment. PJM's production accreditation uses

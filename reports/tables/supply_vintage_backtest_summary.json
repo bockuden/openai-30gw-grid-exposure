@@ -1,0 +1,23 @@
+{
+  "assumed_completion_rate": null,
+  "assumed_delay_months": null,
+  "completion_rate_error": null,
+  "cutoff_utc": "2024-06-01T00:00:00+00:00",
+  "delay_months_error": null,
+  "leakage_free": true,
+  "membership_scope": "PJM included records",
+  "outcome_manifest_id": "eia860m-20260501-46ff71d90723",
+  "source_manifest_id": "eia860m-20240501-8086aaefdff5",
+  "summary": {
+    "canceled_count": 34,
+    "completed_count": 98,
+    "completed_nameplate_mw": 4743.4,
+    "completion_rate_of_observed": 0.7424242424242424,
+    "mean_delay_months": 3.622448979591837,
+    "not_observed_count": 2,
+    "pending_count": 107,
+    "planned_nameplate_mw": 17840.3,
+    "proposed_count": 241
+  },
+  "target_vintage_utc": "2026-05-01T00:00:00+00:00"
+}

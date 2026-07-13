@@ -360,7 +360,7 @@ regulator reliability studies.
   contract but is explicitly not a PJM capacity assessment; Phase 8 must supply
   vintage-aware source data before substantive results can be published.
 
-### Phase 8 — Vintage-aware supply and full-model backtest (`PENDING`)
+### Phase 8 — Vintage-aware supply and full-model backtest (`DONE`)
 
 #### Tasks
 
@@ -383,6 +383,19 @@ regulator reliability studies.
 - Backtests use only information available by each cutoff.
 - Missing historical vintages are disclosed and not filled using later truth.
 - Model limitations are updated from observed errors.
+
+#### Implementation notes (2026-07-13)
+
+- Preserved an end-to-end supply realization backtest: cutoff 2024-06-01,
+  May 2024 EIA-860M source vintage, and May 2026 outcome vintage. The runner
+  enforces that the source vintage predates the cutoff and outcome truth follows it.
+- The observed PJM source-BA cohort contains 241 proposed records: 98 completed,
+  34 canceled/retired, 107 pending, and 2 unmatched. Completion and delay values
+  remain descriptive nameplate-vintage observations.
+- Added a full-model assessment contract that refuses reserve-margin error
+  calculations when dated accredited/firm capacity inputs are missing. The
+  historical full adequacy result is therefore not assessable, rather than
+  contaminated by EIA nameplate substitution or later truth.
 
 ### Phase 9 — Probabilistic and sensitivity layer (`PENDING`)
 
@@ -564,5 +577,6 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Advanced Phase 6, data-center load scenarios, to the next implementation phase.
 - Completed Phase 6 sourced, unit-safe data-center/large-load peak scenario
   paths, validation tests, and scenario rationale.
-- Completed Phase 7, deterministic adequacy engine. Phase 8, vintage-aware
-  supply and full-model backtest, is now the next implementation phase.
+- Completed Phase 7 deterministic adequacy engine and Phase 8 vintage-aware
+  supply realization backtest. Phase 9, probabilistic and sensitivity layer,
+  is now the next implementation phase.

@@ -16,6 +16,12 @@ def main() -> None:
     deterministic = commands.add_parser("deterministic", help="run the deterministic adequacy study")
     deterministic.add_argument("--config", type=Path, required=True)
     deterministic.add_argument("--output-dir", type=Path, required=True)
+    supply = commands.add_parser("supply-backtest", help="compare two preserved generator vintages")
+    supply.add_argument("--database-path", type=Path, required=True)
+    supply.add_argument("--source-manifest-id", required=True)
+    supply.add_argument("--outcome-manifest-id", required=True)
+    supply.add_argument("--cutoff-utc", required=True, help="ISO-8601 timestamp")
+    supply.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -29,6 +35,20 @@ def main() -> None:
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
+    elif args.command == "supply-backtest":
+        from datetime import datetime
+
+        from grid_stress_test.backtest.supply import run_supply_backtest, write_supply_backtest_outputs
+        from grid_stress_test.storage.sqlite import load_generator_records
+
+        cutoff = datetime.fromisoformat(args.cutoff_utc.replace("Z", "+00:00"))
+        result, outcomes = run_supply_backtest(
+            load_generator_records(source_manifest_id=args.source_manifest_id, path=args.database_path),
+            load_generator_records(source_manifest_id=args.outcome_manifest_id, path=args.database_path),
+            cutoff_utc=cutoff,
+        )
+        summary_path, outcomes_path = write_supply_backtest_outputs(result, outcomes, output_dir=args.output_dir)
+        print(json.dumps({"summary_path": str(summary_path), "outcomes_path": str(outcomes_path)}, indent=2))
 
 
 if __name__ == "__main__":
