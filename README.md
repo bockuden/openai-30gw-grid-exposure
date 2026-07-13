@@ -9,12 +9,11 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**Stages 0-8 complete.** The methodology, data contracts, EIA-930 hourly-load
-and local-storage pipeline, EIA-860/EIA-860M generator-vintage adapter,
-leakage-safe demand baseline backtest, firm-capacity safeguards, and unit-safe
-data-center peak scenarios and a deterministic adequacy engine are implemented
-and tested. The checked-in adequacy output is an illustrative fixture only; no
-source-backed PJM adequacy conclusion has been published.
+**V2 restart in progress.** The V1 prototype implemented ingestion, local
+storage, backtests, scenarios, deterministic calculations, and Monte Carlo
+fixtures. V2 now revalidates every phase around one complete acquisition
+snapshot before any modeling. Existing illustrative outputs remain software
+demos; no source-backed PJM adequacy conclusion has been published yet.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
