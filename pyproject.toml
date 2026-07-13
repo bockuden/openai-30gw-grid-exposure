@@ -23,6 +23,9 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis"
 ]
 
+[project.scripts]
+grid-stress-test = "grid_stress_test.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

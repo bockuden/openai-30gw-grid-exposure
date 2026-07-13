@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "registry_id": "v2-source-registry-2026-07-13",
+  "artifacts": {
+    "eia930_pjm_hourly_2020_2025": {
+      "targets": [
+        {
+          "member_id": "pjm_hourly_2020_2025",
+          "url": "https://api.eia.gov/v2/electricity/rto/region-data/data/",
+          "format": "json_api",
+          "mode": "eia930_api",
+          "start": "2020-01-01T00",
+          "end": "2025-12-31T23",
+          "data_types": ["D", "DF", "NG", "TI"],
+          "page_length": 5000,
+          "expected_sha256": "a23ecb100b888e1f987c93bac93eb1e7fba98695bba92e3cceea18c7dc0ac310",
+          "local_candidates": ["data/raw/eia930/pjm_20200101_00_20251231_23_a23ecb100b88.json"]
+        }
+      ]
+    },
+    "eia860_annual_2022": {"targets": [{"member_id": "eia860_2022", "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602022.zip", "format": "zip_xlsx"}]},
+    "eia860_annual_2023": {"targets": [{"member_id": "eia860_2023", "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602023.zip", "format": "zip_xlsx"}]},
+    "eia860_annual_2024": {"targets": [{"member_id": "eia860_2024", "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602024.zip", "format": "zip_xlsx"}]},
+    "eia860m_2024_05": {"targets": [{"member_id": "eia860m_2024_05", "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/may_generator2024.xlsx", "format": "xlsx", "expected_sha256": "8086aaefdff5ddaded7eb4e7dbdccf2907af9949ec9688d9c13d6538f9cfcb83", "local_candidates": ["data/raw/eia860/eia860m-20240501-8086aaefdff5.xlsx"]}]},
+    "eia860m_2026_05": {"targets": [{"member_id": "eia860m_2026_05", "url": "https://www.eia.gov/electricity/data/eia860m/xls/may_generator2026.xlsx", "format": "xlsx", "expected_sha256": "46ff71d90723e4dfe766f6fe191160d92ff28cb17d5d5f5a55eeed562067995d", "local_candidates": ["data/raw/eia860/eia860m-20260501-46ff71d90723.xlsx"]}]},
+    "pjm_load_forecast_2022_report": {"targets": [{"member_id": "report", "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2022-load-report.pdf", "format": "pdf"}]},
+    "pjm_load_forecast_2023_report": {"targets": [{"member_id": "report", "url": "https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2023-load-report.pdf", "format": "pdf"}]},
+    "pjm_load_forecast_2026_tables": {"targets": [{"member_id": "tables", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-report-tables.xlsx", "format": "xlsx"}]},
+    "pjm_load_adjustment_breakdown_2026": {"targets": [{"member_id": "capacity_obligation_breakdown", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-adjustment-breakdown-for-capacity-obligations.xlsx", "format": "xlsx"}]},
+    "pjm_data_center_accuracy_2026_report": {"targets": [
+      {"member_id": "report", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-load-forecast-accuracy-report.pdf", "format": "pdf"},
+      {"member_id": "data", "url": "https://www.pjm.com/-/media/DotCom/planning/res-adeq/load-forecast/2026-accuracy-report.xlsx", "format": "xlsx"}
+    ]},
+    "pjm_bra_2025_2026_bundle": {"targets": [
+      {"member_id": "bra_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-report.pdf", "format": "pdf"},
+      {"member_id": "bra_results", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-base-residual-auction-results.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-planning-period-parameters-for-base-residual-auction.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-planning-period-parameters-for-base-residual-auction-pdf.pdf", "format": "pdf"},
+      {"member_id": "frr_resources", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-resource-designated-in-frr-plans.pdf", "format": "pdf"},
+      {"member_id": "third_ia_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-3ia-report.pdf", "format": "pdf"},
+      {"member_id": "third_ia_results", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-3ia-results.xlsx", "format": "xlsx"},
+      {"member_id": "third_ia_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2025-2026/2025-2026-3ia-planning-parameters.xlsx", "format": "xlsx"}
+    ]},
+    "pjm_bra_2026_2027_bundle": {"targets": [
+      {"member_id": "bra_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-bra-report.pdf", "format": "pdf"},
+      {"member_id": "bra_results", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-bra-results.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-planning-period-parameters-for-base-residual-auction.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-planning-period-parameters-for-base-residual-auction-pdf.pdf", "format": "pdf"},
+      {"member_id": "frr_resources", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-resources-designated-in-frr-plans.pdf", "format": "pdf"},
+      {"member_id": "third_ia_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-3ia-report.pdf", "format": "pdf"},
+      {"member_id": "third_ia_results", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-3ia-results.xlsx", "format": "xlsx"},
+      {"member_id": "third_ia_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-3ia-planning-parameters.xlsx", "format": "xlsx"}
+    ]},
+    "pjm_bra_2027_2028_bundle": {"targets": [
+      {"member_id": "bra_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf", "format": "pdf"},
+      {"member_id": "bra_results", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-results.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-planning-period-parameters-for-base-residual-auction.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-planning-period-parameters-for-base-residual-auction-pdf.pdf", "format": "pdf"},
+      {"member_id": "reserve_target_shortfall", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-reserve-target-shortfall-report.pdf", "format": "pdf"},
+      {"member_id": "frr_resources", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-frr-resource-list.pdf", "format": "pdf"}
+    ]},
+    "pjm_planning_2028_2029_bundle": {"targets": [
+      {"member_id": "existing_resources", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-rpm-existing-resource-list.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_parameters", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-planning-period-parameters-for-base-residual-auction.xlsx", "format": "xlsx"},
+      {"member_id": "bra_planning_report", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-report.pdf", "format": "pdf"},
+      {"member_id": "frr_resources", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-frr-resource-list.pdf", "format": "pdf"},
+      {"member_id": "transitional_capability", "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-transitional-system-capability-study-results.xlsx", "format": "xlsx"}
+    ]},
+    "pjm_generation_deactivations_current": {"targets": [
+      {"member_id": "mothballed_units", "url": "https://www.pjm.com/-/media/DotCom/planning/gen-retire/deactivation-mothballed-units.xlsx", "format": "xlsx"},
+      {"member_id": "official_notice_index", "url": "https://www.pjm.com/planning/service-requests/gen-deactivations/generator-deactivation-notices", "format": "html"}
+    ]},
+    "lbnl_data_center_2025_update": {"targets": [{"member_id": "report", "url": "https://escholarship.org/content/qt33m6w3x0/qt33m6w3x0.pdf", "format": "pdf"}]}
+  }
+}

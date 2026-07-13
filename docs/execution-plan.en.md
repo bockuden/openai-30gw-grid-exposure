@@ -119,7 +119,7 @@ This phase identifies every artifact before any full-study download begins.
 - Registered unavailable 2028/29–2030/31 procurement outcomes and non-public
   resource-level UCAP before acquisition; downstream policy is explicit.
 
-### Phase 2 — Single full-data acquisition and immutable snapshot (`PENDING`)
+### Phase 2 — Single full-data acquisition and immutable snapshot (`IN PROGRESS`)
 
 **This is the only phase that downloads full-study data.**
 
@@ -141,6 +141,19 @@ This phase identifies every artifact before any full-study download begins.
 - Repeating acquisition reuses identical cached artifacts.
 - API keys never appear in raw files, logs, manifests, or Git.
 - After acceptance, Phases 3–12 require no network access.
+
+#### Progress note (2026-07-13)
+
+- Implemented `acquire --all --snapshot-id`, exact executable target lists for
+  multi-file PJM bundles, per-member manifests, content-addressed caching,
+  retries, partial-run resume, secret rejection, and offline verification.
+- Added aggregate failure reporting: a run continues with independent hosts but
+  can never publish a final index while any registered artifact failed.
+- The first run preserved and checksummed all six EIA artifacts. It correctly
+  remains partial because this environment could not resolve `www.pjm.com` and
+  received HTTP 403 from NERC/LBNL downloads.
+- Phase 2 is not accepted until the same snapshot ID finishes with every
+  required artifact downloaded or explicitly registered as unavailable.
 
 ### Phase 3 — Offline normalization and unified local database (`PENDING`)
 

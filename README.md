@@ -9,11 +9,16 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**V2 Phases 0–1 complete; Phase 2 next.** The V1 prototype implemented ingestion, local
+**V2 Phases 0–1 complete; Phase 2 in progress.** The V1 prototype implemented ingestion, local
 storage, backtests, scenarios, deterministic calculations, and Monte Carlo
 fixtures. V2 now revalidates every phase around one complete acquisition
 snapshot before any modeling. Existing illustrative outputs remain software
 demos; no source-backed PJM adequacy conclusion has been published yet.
+
+The Phase 2 acquisition workflow and offline tests are implemented. The first
+full run preserved all six EIA artifacts but could not yet freeze the snapshot
+because PJM DNS resolution and NERC/LBNL HTTP access were unavailable from the
+execution environment. A partial snapshot is never treated as accepted data.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
@@ -24,6 +29,31 @@ The complete pre-acquisition inventory and canonical data contracts are in
 [docs/v2-source-registry.md](docs/v2-source-registry.md),
 [configs/v2_source_registry.json](configs/v2_source_registry.json), and
 [configs/v2_data_contracts.json](configs/v2_data_contracts.json).
+The executable source targets, immutable snapshot layout, retry behavior, and
+verification command are documented in
+[docs/v2-acquisition.md](docs/v2-acquisition.md).
+
+## V2 acquisition
+
+Copy `.env.example` to `.env`, add a free `EIA_API_KEY`, and run the one
+network-enabled full-study command:
+
+```powershell
+python -m grid_stress_test.cli acquire --all --snapshot-id v2-YYYY-MM-DD
+```
+
+If a source is temporarily unavailable, rerun the same command. Verified files
+in the ignored partial snapshot are reused. Once the run is complete, verify it
+without network access:
+
+```powershell
+python -m grid_stress_test.cli verify-snapshot `
+  data/raw/snapshots/v2-YYYY-MM-DD/snapshot-index.json
+```
+
+Raw files, credentials, content cache, and partial snapshots are Git-ignored.
+Only source/target registries, code, documentation, and small offline fixtures
+belong in the repository.
 
 Stage 1 defines the project boundary and canonical contracts before data
 ingestion. See the [methodology](docs/methodology.md),

@@ -25,6 +25,15 @@ def main() -> None:
     probabilistic = commands.add_parser("probabilistic", help="run the fixed-seed illustrative Monte Carlo study")
     probabilistic.add_argument("--config", type=Path, required=True)
     probabilistic.add_argument("--output-dir", type=Path, required=True)
+    acquire = commands.add_parser("acquire", help="create or verify the single V2 full-data snapshot")
+    acquire.add_argument("--all", action="store_true", dest="acquire_all", help="acquire the complete V2 registry")
+    acquire.add_argument("--snapshot-id", required=True)
+    acquire.add_argument("--registry", type=Path, default=Path("configs/v2_source_registry.json"))
+    acquire.add_argument("--targets", type=Path, default=Path("configs/v2_acquisition_targets.json"))
+    acquire.add_argument("--output-root", type=Path, default=Path("data/raw/snapshots"))
+    acquire.add_argument("--cache-root", type=Path, default=Path("data/cache/v2_acquisition"))
+    verify = commands.add_parser("verify-snapshot", help="verify all files in an immutable V2 snapshot")
+    verify.add_argument("index", type=Path)
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -63,6 +72,24 @@ def main() -> None:
         sensitivity_path.write_text(json.dumps(sensitivity, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         chart_path = write_tornado_chart(sensitivity, path=args.output_dir.parent / "figures" / "probabilistic_sensitivity_tornado.svg")
         print(json.dumps({"summary_path": str(summary_path), "sensitivity_path": str(sensitivity_path), "chart_path": str(chart_path)}, indent=2))
+    elif args.command == "acquire":
+        if not args.acquire_all:
+            parser.error("acquire requires --all so partial full-study snapshots cannot be mistaken for complete ones")
+        from grid_stress_test.acquisition import acquire_snapshot
+
+        index = acquire_snapshot(
+            args.snapshot_id,
+            registry_path=args.registry,
+            targets_path=args.targets,
+            output_root=args.output_root,
+            cache_root=args.cache_root,
+        )
+        print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
+    elif args.command == "verify-snapshot":
+        from grid_stress_test.acquisition import verify_snapshot
+
+        index = verify_snapshot(args.index)
+        print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
 
 
 if __name__ == "__main__":
