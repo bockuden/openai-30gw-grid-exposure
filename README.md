@@ -13,18 +13,34 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phases 0-1 are complete; Phase 2 is next.** All 19 frozen source members
-passed the outside-sandbox access gate. ISO-NE scope, units, periods, claims,
-table contracts, and the legacy-input quarantine are now machine-enforced. No
-bulk V3 data has been downloaded yet and no source-backed adequacy conclusion
-has been published.
+**V3 Phases 0-2 are complete; Phase 3 is next.** All 19 frozen source members
+were downloaded into the complete immutable snapshot `v3-2026-07-13` and
+verified offline. ISO-NE scope, units, periods, claims, table contracts, and the
+legacy-input quarantine are machine-enforced. No source-backed adequacy
+conclusion has been published.
 
 See the [V3 execution plan](docs/execution-plan-v3.en.md),
 [frozen source registry](configs/v3_source_registry.json), and
 [source-access report](docs/v3-source-access-report.md). The formal boundary and
 failure rules are in the [V3 research contract](docs/v3-research-contract.md),
 with the current gates in the
-[V3 acceptance checklist](docs/v3-acceptance-checklist.md).
+[V3 acceptance checklist](docs/v3-acceptance-checklist.md). See the
+[first acquisition run](docs/v3-acquisition-run.md) for the accepted raw
+snapshot record.
+
+## V3 acquisition
+
+Phase 2 uses one complete, checksummed ISO-NE snapshot. With `EIA_API_KEY` in
+the ignored `.env`, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli acquire --all `
+  --snapshot-id v3-2026-07-13
+```
+
+The command defaults to the frozen V3 registry, rejects legacy inputs before it
+uses the network, and never treats a partial directory as data. See
+[V3 acquisition](docs/v3-acquisition.md) for verification and recovery details.
 
 ## Archived V2 prototype
 

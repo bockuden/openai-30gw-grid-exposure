@@ -124,7 +124,7 @@ Completion record (2026-07-13):
 - Full acquisition is still deferred to Phase 2; Phase 1 made no network calls
   and created no V3 data snapshot.
 
-## Phase 2 — One immutable V3 acquisition snapshot (`PENDING`)
+## Phase 2 — One immutable V3 acquisition snapshot (`COMPLETE`)
 
 - Adapt the acquisition CLI to accept V3 registry/target defaults.
 - Download every preflight-approved artifact once into
@@ -136,6 +136,21 @@ Completion record (2026-07-13):
 
 Acceptance: a complete V3 index exists; a clean clone can verify it offline;
 partial directories are not model inputs.
+
+Completion record (2026-07-13):
+
+- Switched the acquisition CLI defaults to the frozen V3 registry, targets, and
+  V3 content-addressed cache.
+- Created complete snapshot `v3-2026-07-13`: all 19 members downloaded, 18
+  required artifacts present, zero unavailable artifacts, and 142,266,830
+  verified bytes.
+- Ran offline verification of every SHA-256 and byte length; the V3 guard also
+  confirmed that the EIA-930 raw payload contains only respondent `ISNE`.
+- Fixed NERC binary content negotiation: its PDF endpoint returns a JSON wrapper
+  only when `application/json` is advertised, so the binary downloader now
+  requests binary formats only.
+- The snapshot index, manifests, raw files, cache, and `.env` remain ignored by
+  Git. The tracked run record is `docs/v3-acquisition-run.md`.
 
 ## Phase 3 — Offline normalization into SQLite (`PENDING`)
 

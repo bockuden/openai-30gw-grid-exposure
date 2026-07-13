@@ -31,7 +31,7 @@
 
 ## Gates carried forward
 
-- [ ] Phase 2 freezes one complete immutable acquisition snapshot.
+- [x] Phase 2 freezes complete immutable snapshot `v3-2026-07-13` (19/19 members).
 - [ ] Phase 3 parses every required source offline with row-level lineage.
 - [ ] Phase 4 reconciles demand/capacity boundaries and freezes an analysis snapshot.
 - [ ] Phases 5-10 use only the accepted analysis snapshot.

@@ -8,7 +8,8 @@ from unittest import TestCase
 from unittest.mock import patch
 from uuid import uuid4
 
-from grid_stress_test.acquisition import _download_eia930, acquire_snapshot
+from grid_stress_test.acquisition import _default_transport, _download_eia930, acquire_snapshot
+from grid_stress_test.cli import main as cli_main
 from grid_stress_test.contracts.v3 import (
     V3ContractError,
     validate_v3_contract_files,
@@ -215,3 +216,41 @@ class V3EiaAcquisitionTests(TestCase):
 
         self.assertIn(b'"ISNE"', response.content)
         self.assertEqual("ISNE", fetch.call_args.kwargs["respondent"])
+
+    def test_binary_transport_does_not_negotiate_nerc_json_wrapper(self) -> None:
+        class Response:
+            headers = type("Headers", (), {"get_content_type": lambda self: "application/pdf"})()
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return b"%PDF-1.7"
+
+            def geturl(self):
+                return "https://prod.nerc.com/report.pdf"
+
+        with patch("grid_stress_test.acquisition.urlopen", return_value=Response()) as open_url:
+            _default_transport("https://prod.nerc.com/report.pdf", 30.0)
+
+        request = open_url.call_args.args[0]
+        self.assertNotIn("application/json", request.get_header("Accept"))
+
+
+class V3CliDefaultsTests(TestCase):
+    def test_acquire_defaults_to_frozen_v3_registry_and_cache(self) -> None:
+        completed = {
+            "snapshot_id": "v3-2026-07-13",
+            "state": "complete",
+            "summary": {"downloaded_members": 19},
+        }
+        with patch("sys.argv", ["grid-stress-test", "acquire", "--all", "--snapshot-id", "v3-2026-07-13"]):
+            with patch("grid_stress_test.acquisition.acquire_snapshot", return_value=completed) as acquire:
+                cli_main()
+
+        self.assertEqual(Path("configs/v3_source_registry.json"), acquire.call_args.kwargs["registry_path"])
+        self.assertEqual(Path("configs/v3_acquisition_targets.json"), acquire.call_args.kwargs["targets_path"])
+        self.assertEqual(Path("data/cache/v3_acquisition"), acquire.call_args.kwargs["cache_root"])

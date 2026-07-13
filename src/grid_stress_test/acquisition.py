@@ -61,7 +61,7 @@ def _default_transport(url: str, timeout_seconds: float) -> DownloadResponse:
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/pdf, application/zip, application/json, text/html, */*",
+            "Accept": "application/pdf, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/zip, */*",
         },
     )
     with urlopen(request, timeout=timeout_seconds) as response:  # nosec B310: HTTPS checked above
