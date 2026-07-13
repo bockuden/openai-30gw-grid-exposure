@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "study_status": "illustrative_fixture_not_pjm_forecast",
+  "region": "PJM_RTO",
+  "reserve_margin_target": 0.15,
+  "notes": "This fixture verifies the deterministic calculation and audit schema. Its MW inputs are deliberately illustrative and must be replaced by versioned PJM/EIA source manifests before any substantive analysis is published.",
+  "years": [
+    {
+      "year": 2026,
+      "baseline_peak_mw": 150000.0,
+      "other_load_growth_mw": 0.0,
+      "data_center_increment_mw": {"low": 0.0, "base": 0.0, "high": 0.0},
+      "capacity_components": [
+        {"component": "existing", "resource_id": "illustrative-existing", "capacity_class": "system_firm", "capacity_basis_mw": 171000.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2026/27", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM capacity estimate."},
+        {"component": "planned_addition", "resource_id": "illustrative-additions", "capacity_class": "system_firm", "capacity_basis_mw": 2500.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2026/27", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM interconnection forecast."},
+        {"component": "retirement", "resource_id": "illustrative-retirements", "capacity_class": "system_firm", "capacity_basis_mw": 2000.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2026/27", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM retirement forecast."},
+        {"component": "import_support", "resource_id": "illustrative-imports", "capacity_class": "import_support", "capacity_basis_mw": 0.0, "source_manifest_id": "illustrative", "notes": "Explicit zero-MW sensitivity baseline."}
+      ]
+    },
+    {
+      "year": 2030,
+      "baseline_peak_mw": 155000.0,
+      "other_load_growth_mw": 3000.0,
+      "data_center_increment_mw": {"low": 13668.0, "base": 27336.0, "high": 30000.0},
+      "capacity_components": [
+        {"component": "existing", "resource_id": "illustrative-existing", "capacity_class": "system_firm", "capacity_basis_mw": 165000.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2030/31", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM capacity estimate."},
+        {"component": "planned_addition", "resource_id": "illustrative-additions", "capacity_class": "system_firm", "capacity_basis_mw": 12000.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2030/31", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM interconnection forecast."},
+        {"component": "retirement", "resource_id": "illustrative-retirements", "capacity_class": "system_firm", "capacity_basis_mw": 7000.0, "credit_fraction": 1.0, "source_url": "https://example.com/illustrative", "source_vintage": "fixture", "delivery_year": "2030/31", "scope": "illustrative only", "classification": "sensitivity_only", "source_manifest_id": "illustrative", "notes": "Not a PJM retirement forecast."},
+        {"component": "import_support", "resource_id": "illustrative-imports", "capacity_class": "import_support", "capacity_basis_mw": 0.0, "source_manifest_id": "illustrative", "notes": "Explicit zero-MW sensitivity baseline."}
+      ]
+    }
+  ]
+}

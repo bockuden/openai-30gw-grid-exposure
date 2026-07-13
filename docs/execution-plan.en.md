@@ -323,7 +323,7 @@ regulator reliability studies.
   the low path is a declared 50% realization sensitivity.
 - No national TWh value is allocated to PJM or converted into peak MW.
 
-### Phase 7 — Deterministic adequacy engine (`NEXT`)
+### Phase 7 — Deterministic adequacy engine (`DONE`)
 
 #### Tasks
 
@@ -348,6 +348,17 @@ regulator reliability studies.
 - Every result can be decomposed into source demand and capacity components.
 - Threshold crossing is configurable and never hard-coded as a universal rule.
 - CLI failure messages identify missing inputs or invalid assumptions.
+
+#### Implementation notes (2026-07-13)
+
+- Added a pure deterministic engine that calculates projected peak, reconciled
+  firm capacity, reserve margin, target-relative shortage MW, and a configurable
+  threshold flag.
+- Added a versioned JSON study runner and CLI. Outputs are sorted, stable JSON
+  and CSV audit tables.
+- Added an intentionally illustrative fixture. It validates the end-to-end
+  contract but is explicitly not a PJM capacity assessment; Phase 8 must supply
+  vintage-aware source data before substantive results can be published.
 
 ### Phase 8 — Vintage-aware supply and full-model backtest (`PENDING`)
 
@@ -553,4 +564,5 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Advanced Phase 6, data-center load scenarios, to the next implementation phase.
 - Completed Phase 6 sourced, unit-safe data-center/large-load peak scenario
   paths, validation tests, and scenario rationale.
-- Advanced Phase 7, deterministic adequacy engine, to the next implementation phase.
+- Completed Phase 7, deterministic adequacy engine. Phase 8, vintage-aware
+  supply and full-model backtest, is now the next implementation phase.
