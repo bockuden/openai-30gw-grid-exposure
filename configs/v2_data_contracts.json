@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "contracts": {
+    "source_manifest": {
+      "primary_key": ["snapshot_id", "artifact_id", "sha256"],
+      "required": ["snapshot_id", "artifact_id", "final_url", "published_at", "retrieved_at", "sha256", "content_length", "media_type", "scope", "period", "units", "local_path", "availability"]
+    },
+    "pjm_load_forecast": {
+      "primary_key": ["source_manifest_id", "forecast_vintage", "region_id", "season", "delivery_year"],
+      "required": ["forecast_vintage", "region_id", "season", "delivery_year", "peak_mw", "peak_definition", "source_table", "source_manifest_id"],
+      "units": {"peak_mw": "MW coincident or explicitly labeled non-coincident"}
+    },
+    "pjm_capacity_requirement": {
+      "primary_key": ["source_manifest_id", "delivery_year", "region_id"],
+      "required": ["delivery_year", "region_id", "forecast_peak_mw", "irm_fraction", "fpr", "pool_wide_aucap_fraction", "reliability_requirement_ucap_mw", "frr_requirement_ucap_mw", "source_manifest_id"],
+      "units": {"forecast_peak_mw": "MW", "reliability_requirement_ucap_mw": "MW UCAP", "frr_requirement_ucap_mw": "MW UCAP"}
+    },
+    "pjm_capacity_procurement": {
+      "primary_key": ["source_manifest_id", "delivery_year", "auction_stage", "region_id"],
+      "required": ["delivery_year", "auction_stage", "region_id", "cleared_ucap_mw", "frr_committed_ucap_mw", "total_procured_ucap_mw", "official_shortfall_ucap_mw", "source_manifest_id"],
+      "units": {"cleared_ucap_mw": "MW UCAP", "frr_committed_ucap_mw": "MW UCAP", "total_procured_ucap_mw": "MW UCAP"}
+    },
+    "pjm_accreditation_class": {
+      "primary_key": ["source_manifest_id", "delivery_year", "auction_stage", "capacity_class"],
+      "required": ["delivery_year", "auction_stage", "capacity_class", "accredited_ucap_fraction", "classification", "resource_specific", "source_manifest_id"],
+      "units": {"accredited_ucap_fraction": "fraction 0..1"}
+    },
+    "generator_vintage": {
+      "primary_key": ["source_manifest_id", "plant_id_eia", "generator_id"],
+      "required": ["source_vintage_date", "plant_id_eia", "generator_id", "status", "technology", "pjm_membership", "capacity_basis", "source_manifest_id"],
+      "units": {"capacity_basis": "explicit nameplate/capability MW; never implicit UCAP"}
+    },
+    "pjm_generator_deactivation": {
+      "primary_key": ["source_manifest_id", "unit_id", "requested_deactivation_date"],
+      "required": ["unit_id", "notification_date", "requested_deactivation_date", "status", "capacity_mw", "capacity_basis", "source_manifest_id"]
+    },
+    "large_load_adjustment": {
+      "primary_key": ["source_manifest_id", "zone", "delivery_year", "adjustment_type"],
+      "required": ["zone", "delivery_year", "adjustment_type", "incremental_peak_mw", "firmness", "realization_rule", "classification", "source_manifest_id"],
+      "units": {"incremental_peak_mw": "MW coincident-peak adjustment or explicitly labeled proxy"}
+    },
+    "nerc_resource_projection": {
+      "primary_key": ["source_manifest_id", "assessment_area", "season", "year", "resource_case"],
+      "required": ["assessment_area", "season", "year", "resource_case", "peak_demand_mw", "on_peak_resources_mw", "reserve_margin_fraction", "reference_margin_fraction", "extraction_method", "source_manifest_id"],
+      "units": {"peak_demand_mw": "MW", "on_peak_resources_mw": "MW on-peak; not RPM UCAP"}
+    }
+  },
+  "join_rules": [
+    "All capacity requirement/procurement joins require identical PJM RTO scope and delivery_year.",
+    "NERC on-peak resources cannot be joined numerically to RPM UCAP without an explicit bridge contract.",
+    "Load forecast peak_definition must be preserved before comparing forecasts or observations.",
+    "Generator nameplate and capability fields cannot populate UCAP columns.",
+    "Every normalized row must reference exactly one immutable source manifest."
+  ]
+}

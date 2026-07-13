@@ -72,7 +72,7 @@ manifests and small representative samples are tracked.
 - Separated peak MW, ICAP/nameplate, UCAP, and requirement UCAP comparisons.
 - Defined substantive-result gates and `not_assessable`/`BLOCKED` conditions.
 
-### Phase 1 — Complete source registry and data contracts (`PENDING`)
+### Phase 1 — Complete source registry and data contracts (`DONE`)
 
 This phase identifies every artifact before any full-study download begins.
 
@@ -107,6 +107,17 @@ This phase identifies every artifact before any full-study download begins.
 - No model input is expected from an unregistered source.
 - UCAP and ICAP quantities cannot enter a peak-demand formula interchangeably.
 - Required historical gaps are visible before downloading starts.
+
+#### Completion note (2026-07-13)
+
+- Added a machine-readable registry covering every current model-input family,
+  exact direct URLs or deterministic page/link locators, formats, periods,
+  scopes, units, extraction fields, and downstream phases.
+- Added canonical data contracts and compatibility rules for PJM forecasts,
+  requirements, procurement, accreditation, generator vintages, deactivations,
+  large loads, and NERC projections.
+- Registered unavailable 2028/29–2030/31 procurement outcomes and non-public
+  resource-level UCAP before acquisition; downstream policy is explicit.
 
 ### Phase 2 — Single full-data acquisition and immutable snapshot (`PENDING`)
 
@@ -310,5 +321,4 @@ V1 implementations are starting material:
 
 ## 7. Immediate next action
 
-Execute Phase 1. Do not download another full-study artifact until the complete
-source registry and data contracts have been accepted.
+Execute Phase 2: acquire the complete registry into one immutable snapshot.
