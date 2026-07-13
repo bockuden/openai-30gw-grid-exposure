@@ -26,6 +26,25 @@ NERC, utility, or regulator studies.
 5. No phase after acquisition may access the network.
 6. An unavailable or incompatible source makes the affected result
    `not_assessable`; it is never replaced by an invented value.
+7. If a later phase discovers a missing source, work returns to Phase 0 and a
+   new immutable snapshot ID is created; an accepted snapshot is never mutated.
+
+## V1 component carryover
+
+V1 already contains useful implementations, but none are accepted into V3
+without revalidation against ISO-NE contracts:
+
+| V1 component | V3 destination | Required V3 change |
+|---|---|---|
+| EIA-930 ingestion | Phases 2–4 | Parameterize respondent/boundary for ISO-NE |
+| EIA-860/860M ingestion | Phases 2–6 | Replace PJM membership logic with explicit ISO-NE evidence |
+| SQLite storage | Phase 3 | Add CELT, ICR, CSO, FCA, and lineage tables |
+| Demand backtest | Phase 5 | Use CELT vintages and declared cutoffs |
+| Project-realization backtest | Phase 6 | Rebuild the cohort inside the ISO-NE boundary |
+| Deterministic engine | Phase 8 | Enforce ISO-NE-compatible capacity bases |
+| Monte Carlo/tornado analysis | Phase 9 | Replace illustrative defaults and add convergence checks |
+| Existing figures/reports | Phase 11 | Regenerate only from the frozen V3 analysis snapshot |
+| CLI/tests | Phase 12 | Consolidate into one acquisition and one offline build workflow |
 
 ## Phase 0 — Source-access gate and V3 registry (`IN PROGRESS`)
 
@@ -69,13 +88,14 @@ Acceptance:
 ## Phase 1 — V3 contracts and migration quarantine (`PENDING`)
 
 - Create V3 scope, unit, claim, and data-contract files.
+- Create a V3 acceptance checklist, V1-to-V3 component map, and decision log.
 - Define ISO-NE demand boundary, ICR/CSO capacity boundary, seasonal labels,
   capacity commitment periods, and permitted joins.
 - Mark all V2 PJM configs and raw snapshot paths as archived/non-input.
 - Update README and English/Russian V3 plans.
 
 Acceptance: automated tests reject PJM artifacts, PJM units, and V2 snapshot
-members in any V3 run.
+members in any V3 run; every reusable V1 component has an explicit V3 status.
 
 ## Phase 2 — One immutable V3 acquisition snapshot (`PENDING`)
 
@@ -109,9 +129,11 @@ or scope mappings fail loudly.
   silently correct boundary differences.
 - Reconcile CELT forecast vintage, target year, seasonal definition, ICR, and
   CSO scope before any adequacy calculation.
+- Freeze a separate analysis snapshot containing the accepted normalized source
+  IDs, cutoff timestamps, exclusions, and reconciliation decisions.
 
 Acceptance: a published reconciliation report lists all material differences and
-their treatment.
+their treatment; later phases consume only the frozen analysis snapshot.
 
 ## Phase 5 — Leakage-safe demand backtests (`PENDING`)
 
@@ -157,6 +179,8 @@ Acceptance: every scenario parameter is source-backed or explicitly labeled
 - Add distributions only to uncertainties supported by Phase 6/7 evidence.
 - Use a fixed seed, calibration checks, probability below target, expected
   shortfall, p95 shortfall, and tornado sensitivity.
+- Run sample-size/convergence checks and document whether reported probability
+  changes are larger than Monte Carlo sampling error.
 
 ## Phase 10 — Historical end-to-end backtest (`PENDING`)
 
@@ -167,6 +191,8 @@ Acceptance: every scenario parameter is source-backed or explicitly labeled
 ## Phase 11 — Research package (`PENDING`)
 
 - Write methodology, data dictionary, limitations, and a source inventory.
+- Publish data-quality, demand-backtest, capacity-ledger, scenario, and
+  historical-backtest reports with machine-readable JSON/CSV companions.
 - Produce four reproducible figures: observed/forecast peaks, capacity waterfall,
   year-by-scenario margin heatmap, and sensitivity chart.
 - State clearly that V3 is an ISO-NE scenario analysis, not an operational forecast.
@@ -174,6 +200,12 @@ Acceptance: every scenario parameter is source-backed or explicitly labeled
 ## Phase 12 — Release gate (`PENDING`)
 
 - Run all tests offline; CI must not download data or need an API key.
+- Provide exactly one full acquisition command and one offline build/report
+  command; the second command must regenerate every tracked table and figure.
+- Run CI on the declared Python versions using small tracked fixtures, validate
+  report schemas, and verify deterministic outputs/checksums.
 - Verify complete snapshot, regeneration commands, licenses, README, and clean
   clone instructions.
+- Check source terms/licensing, secret scanning, commit attribution, and that no
+  raw data or credentials are tracked.
 - Pin the repository only after the first complete V3 run and results exist.
