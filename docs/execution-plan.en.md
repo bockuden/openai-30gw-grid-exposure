@@ -397,7 +397,7 @@ regulator reliability studies.
   historical full adequacy result is therefore not assessable, rather than
   contaminated by EIA nameplate substitution or later truth.
 
-### Phase 9 — Probabilistic and sensitivity layer (`PENDING`)
+### Phase 9 — Probabilistic and sensitivity layer (`DONE`)
 
 #### Tasks
 
@@ -415,6 +415,16 @@ regulator reliability studies.
 - calibrated distribution configuration
 - sensitivity tables and tornado chart
 - convergence tests and fixed-seed regression test
+
+#### Implementation notes (2026-07-13)
+
+- Added fixed-seed Monte Carlo simulation with target-risk, physical-shortfall,
+  expected-shortfall, p95-shortfall, and batch convergence outputs.
+- Added one-at-a-time minimum/maximum sensitivity ranking for the five declared
+  uncertainty inputs.
+- The checked-in configuration is intentionally illustrative. It is explicit
+  that probability output is conditional on sensitivity assumptions, not a PJM
+  blackout or reliability forecast.
 
 #### Acceptance criteria
 
@@ -578,5 +588,5 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Completed Phase 6 sourced, unit-safe data-center/large-load peak scenario
   paths, validation tests, and scenario rationale.
 - Completed Phase 7 deterministic adequacy engine and Phase 8 vintage-aware
-  supply realization backtest. Phase 9, probabilistic and sensitivity layer,
-  is now the next implementation phase.
+  supply realization backtest, and Phase 9 probabilistic sensitivity layer.
+  Phase 10, reporting and portfolio release, is now the next implementation phase.

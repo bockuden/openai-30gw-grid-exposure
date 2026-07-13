@@ -42,6 +42,8 @@ The deterministic calculation, audit rules, and fixture command are documented
 in [docs/deterministic-adequacy.md](docs/deterministic-adequacy.md).
 The preserved-vintage supply backtest and its remaining data gaps are documented
 in [docs/vintage-backtest.md](docs/vintage-backtest.md).
+The fixed-seed illustrative Monte Carlo model and sensitivity interpretation are
+documented in [docs/probabilistic-sensitivity.md](docs/probabilistic-sensitivity.md).
 
 ## Research question
 

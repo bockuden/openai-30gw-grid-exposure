@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "study_status": "illustrative_fixture_not_pjm_forecast",
+  "iterations": 10000,
+  "seed": 20260713,
+  "notes": "All system-level MW inputs are sensitivity-only fixture values. The 0.7424 planned-addition mode is descriptive of the May 2024 to May 2026 EIA-860M PJM source-BA observed project cohort, but must not be treated as a calibrated PJM system forecast.",
+  "model": {
+    "baseline_peak_mw": 155000.0,
+    "other_load_growth_mw": 3000.0,
+    "data_center_increment_mw": {"minimum": 13668.0, "mode": 27336.0, "maximum": 30000.0},
+    "existing_firm_capacity_mw": 215000.0,
+    "existing_capacity_availability": {"minimum": 0.94, "mode": 0.97, "maximum": 1.0},
+    "planned_additions_firm_mw": 12000.0,
+    "planned_additions_realization": {"minimum": 0.50, "mode": 0.7424, "maximum": 0.90},
+    "retirements_firm_mw": 7000.0,
+    "retirement_multiplier": {"minimum": 0.80, "mode": 1.0, "maximum": 1.20},
+    "import_support_mw": {"minimum": 0.0, "mode": 0.0, "maximum": 0.0},
+    "reserve_margin_target": 0.15
+  }
+}

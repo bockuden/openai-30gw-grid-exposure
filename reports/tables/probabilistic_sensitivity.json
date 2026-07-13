@@ -1,0 +1,62 @@
+[
+  {
+    "bound": "maximum",
+    "delta_from_base": 0.5551,
+    "parameter": "data_center_increment_mw",
+    "probability_below_target": 0.9865
+  },
+  {
+    "bound": "minimum",
+    "delta_from_base": -0.4314,
+    "parameter": "data_center_increment_mw",
+    "probability_below_target": 0.0
+  },
+  {
+    "bound": "minimum",
+    "delta_from_base": 0.42510000000000003,
+    "parameter": "existing_capacity_availability",
+    "probability_below_target": 0.8565
+  },
+  {
+    "bound": "maximum",
+    "delta_from_base": -0.4245,
+    "parameter": "existing_capacity_availability",
+    "probability_below_target": 0.0069
+  },
+  {
+    "bound": "minimum",
+    "delta_from_base": 0.18799999999999994,
+    "parameter": "planned_additions_realization",
+    "probability_below_target": 0.6194
+  },
+  {
+    "bound": "maximum",
+    "delta_from_base": -0.16970000000000002,
+    "parameter": "planned_additions_realization",
+    "probability_below_target": 0.2617
+  },
+  {
+    "bound": "minimum",
+    "delta_from_base": -0.10830000000000001,
+    "parameter": "retirement_multiplier",
+    "probability_below_target": 0.3231
+  },
+  {
+    "bound": "maximum",
+    "delta_from_base": 0.10639999999999994,
+    "parameter": "retirement_multiplier",
+    "probability_below_target": 0.5378
+  },
+  {
+    "bound": "minimum",
+    "delta_from_base": 0.0,
+    "parameter": "import_support_mw",
+    "probability_below_target": 0.4314
+  },
+  {
+    "bound": "maximum",
+    "delta_from_base": 0.0,
+    "parameter": "import_support_mw",
+    "probability_below_target": 0.4314
+  }
+]

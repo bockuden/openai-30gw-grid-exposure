@@ -1,0 +1,10 @@
+{
+  "convergence_max_batch_delta": 0.050000000000000044,
+  "expected_shortfall_mw": 1440.2073685728033,
+  "iterations": 10000,
+  "mean_reserve_margin_pct": 15.741312150305511,
+  "p95_shortfall_mw": 6539.721453209305,
+  "probability_below_target": 0.4314,
+  "probability_of_shortfall": 0.0,
+  "seed": 20260713
+}

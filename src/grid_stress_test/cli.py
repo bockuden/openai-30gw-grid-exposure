@@ -22,6 +22,9 @@ def main() -> None:
     supply.add_argument("--outcome-manifest-id", required=True)
     supply.add_argument("--cutoff-utc", required=True, help="ISO-8601 timestamp")
     supply.add_argument("--output-dir", type=Path, required=True)
+    probabilistic = commands.add_parser("probabilistic", help="run the fixed-seed illustrative Monte Carlo study")
+    probabilistic.add_argument("--config", type=Path, required=True)
+    probabilistic.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -49,6 +52,17 @@ def main() -> None:
         )
         summary_path, outcomes_path = write_supply_backtest_outputs(result, outcomes, output_dir=args.output_dir)
         print(json.dumps({"summary_path": str(summary_path), "outcomes_path": str(outcomes_path)}, indent=2))
+    elif args.command == "probabilistic":
+        from grid_stress_test.scenarios.probabilistic_runner import run_probabilistic_study, write_tornado_chart
+
+        summary, sensitivity = run_probabilistic_study(args.config)
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        summary_path = args.output_dir / "probabilistic_adequacy_summary.json"
+        sensitivity_path = args.output_dir / "probabilistic_sensitivity.json"
+        summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        sensitivity_path.write_text(json.dumps(sensitivity, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        chart_path = write_tornado_chart(sensitivity, path=args.output_dir.parent / "figures" / "probabilistic_sensitivity_tornado.svg")
+        print(json.dumps({"summary_path": str(summary_path), "sensitivity_path": str(sensitivity_path), "chart_path": str(chart_path)}, indent=2))
 
 
 if __name__ == "__main__":
