@@ -8,7 +8,7 @@
 
 **Plan status:** Active
 
-**Last updated:** 2026-07-12
+**Last updated:** 2026-07-13
 
 ## 1. Purpose of this document
 
@@ -210,7 +210,7 @@ regulator reliability studies.
   5,685 source-BA `PJM` records, 31,452 explicitly excluded records, and 2,218
   unresolved records. These are ingestion diagnostics, not capacity results.
 
-### Phase 4 — Historical demand baseline and peak backtest (`NEXT`)
+### Phase 4 — Historical demand baseline and peak backtest (`DONE`)
 
 #### Tasks
 
@@ -235,7 +235,18 @@ regulator reliability studies.
 - The selected baseline beats or meaningfully contextualizes a naive comparator.
 - Weak performance is reported rather than hidden.
 
-### Phase 5 — Firm-capacity and project-realization model (`PENDING`)
+#### Completion note
+
+- Added local SQLite storage for immutable EIA-930 normalized vintages; a
+  backtest explicitly selects one source manifest and runs offline.
+- Implemented naive-last-season, seasonal-mean, and linear-trend peak
+  benchmarks with season-start rolling-origin cutoffs, per-prediction metadata,
+  MAE/RMSE/MAPE/bias/timing metrics, aggregate tables, and an SVG chart.
+- The 2020-2025 EIA-930 extract exposes a material 2020 summer anomaly. No
+  baseline is approved for forward adequacy projections; the weak result and
+  required reconciliation with PJM-published peaks are documented.
+
+### Phase 5 — Firm-capacity and project-realization model (`NEXT`)
 
 #### Tasks
 
@@ -508,4 +519,8 @@ plan is a maintained project control document, not a frozen initial estimate.
   canonical generator normalization, source manifests, PJM membership diagnostics,
   offline fixtures, and live-workbook validation.
 - Advanced Phase 4, historical demand baseline and peak backtest, to the next
+  implementation phase.
+- Completed Phase 4 local SQLite storage, leakage-safe peak-demand benchmarks,
+  offline backtest outputs, and explicit reporting of source-quality limits.
+- Advanced Phase 5, firm-capacity and project-realization modeling, to the next
   implementation phase.

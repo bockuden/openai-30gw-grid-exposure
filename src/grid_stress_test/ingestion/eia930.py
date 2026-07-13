@@ -60,6 +60,7 @@ class Eia930QualityReport:
     missing_intervals_utc: tuple[str, ...]
     duplicate_local_period_count: int
     prior_revision_count: int
+    missing_demand_value_count: int
     zero_demand_count: int
     negative_demand_count: int
     outlier_interval_count: int
@@ -188,12 +189,16 @@ def ingest_pjm_eia930(
     api_key: str | None = None,
     force: bool = False,
     client: Eia930Client | None = None,
+    data_types: tuple[str, ...] = ("D", "DF", "NG", "TI"),
+    database_path: Path | None = None,
 ) -> Eia930IngestionResult:
     """Fetch, cache, manifest, normalize, and assess a PJM EIA-930 slice."""
 
     client = client or Eia930Client(api_key)
     cache_root = Path(cache_root)
-    payload = _sanitize_payload(client.fetch_region_data(start=start, end=end))
+    if "D" not in data_types:
+        raise Eia930NormalizationError("data_types must include required demand series D")
+    payload = _sanitize_payload(client.fetch_region_data(start=start, end=end, data_types=data_types))
     payload_bytes = _canonical_json_bytes(payload)
     digest = sha256(payload_bytes).hexdigest()
     raw_path = cache_root / f"pjm_{_safe_period(start)}_{_safe_period(end)}_{digest[:12]}.json"
@@ -234,7 +239,7 @@ def ingest_pjm_eia930(
     quality_report_path = cache_root.parent / "quality" / f"{source_id}.json"
     _write_json(quality_report_path, quality_report.to_dict())
 
-    return Eia930IngestionResult(
+    result = Eia930IngestionResult(
         raw_path=raw_path,
         manifest_path=manifest_path,
         quality_report_path=quality_report_path,
@@ -242,6 +247,11 @@ def ingest_pjm_eia930(
         records=records,
         quality_report=quality_report,
     )
+    if database_path is not None:
+        from grid_stress_test.storage.sqlite import store_hourly_demand_vintage
+
+        store_hourly_demand_vintage(manifest, records, path=database_path)
+    return result
 
 
 def normalize_eia930_payload(
@@ -273,7 +283,7 @@ def normalize_eia930_rows(
     output: list[HourlyDemandRecord] = []
     for period, typed_rows in sorted(by_period.items()):
         demand_rows = typed_rows.get("D", [])
-        if not demand_rows:
+        if not demand_rows or all(row.get("value") in (None, "", "NA") for row in demand_rows):
             continue
         occurrences = len(demand_rows)
         for data_type, values in typed_rows.items():
@@ -291,7 +301,10 @@ def normalize_eia930_rows(
                     continue
                 row = candidates[occurrence_index if len(candidates) == occurrences else 0]
                 values[field_name] = _value_to_mw(row, period=period, data_type=data_type)
-            local_offset = _pjm_utc_offset(interval_end_utc)
+            # EIA-930 period labels use an uninterrupted Eastern Standard Time
+            # clock. A duplicate fall hour, if present in a source vintage, is
+            # retained as actual DST occurrences; ordinary rows use UTC-05:00.
+            local_offset = timedelta(hours=-5) if occurrences == 1 else _pjm_utc_offset(interval_end_utc)
             output.append(
                 HourlyDemandRecord(
                     ba_code=PJM_BA_CODE,
@@ -317,6 +330,7 @@ def assess_eia930_quality(
     raw_rows = list(raw_rows)
     records = sorted(records, key=lambda record: record.interval_end_utc)
     demand_period_counts: dict[str, int] = defaultdict(int)
+    missing_demand_value_count = 0
     zero_count = 0
     negative_count = 0
     for row in raw_rows:
@@ -325,6 +339,9 @@ def assess_eia930_quality(
         period = row.get("period")
         if isinstance(period, str):
             demand_period_counts[period] += 1
+        if row.get("value") in (None, "", "NA"):
+            missing_demand_value_count += 1
+            continue
         value = _parse_float(row.get("value"), field_name="raw demand value")
         if value == 0:
             zero_count += 1
@@ -351,6 +368,7 @@ def assess_eia930_quality(
         missing_intervals_utc=tuple(missing),
         duplicate_local_period_count=sum(count - 1 for count in demand_period_counts.values() if count > 1),
         prior_revision_count=prior_revision_count,
+        missing_demand_value_count=missing_demand_value_count,
         zero_demand_count=zero_count,
         negative_demand_count=negative_count,
         outlier_interval_count=len(outliers),
@@ -360,6 +378,8 @@ def assess_eia930_quality(
 
 def _resolve_period_occurrences(period: str, occurrences: int) -> list[datetime]:
     local_wall_time = _parse_eia_period(period)
+    if occurrences == 1:
+        return [(local_wall_time + timedelta(hours=5)).replace(tzinfo=UTC)]
     candidates: list[datetime] = []
     for offset in (timedelta(hours=-4), timedelta(hours=-5)):
         candidate = (local_wall_time - offset).replace(tzinfo=UTC)
@@ -368,10 +388,6 @@ def _resolve_period_occurrences(period: str, occurrences: int) -> list[datetime]
     candidates = sorted(set(candidates))
     if not candidates:
         raise Eia930NormalizationError(f"period {period} is not a valid PJM local hour")
-    if len(candidates) == 1:
-        if occurrences != 1:
-            raise Eia930NormalizationError(f"period {period} repeats {occurrences} times outside a DST fall-back hour")
-        return candidates
     if occurrences != 2:
         raise Eia930NormalizationError(f"ambiguous fall-DST period {period} must occur exactly twice")
     return candidates
@@ -498,7 +514,15 @@ def _build_parser() -> ArgumentParser:
     parser.add_argument("--end", required=True, help="EIA local end, e.g. 2025-01-31T23")
     parser.add_argument("--api-key", help="EIA API key; defaults to EIA_API_KEY")
     parser.add_argument("--cache-root", default="data/raw/eia930")
+    parser.add_argument("--database-path", type=Path, help="Optional local SQLite database for normalized records")
     parser.add_argument("--force", action="store_true", help="Write raw payload even if its content hash exists")
+    parser.add_argument(
+        "--data-types",
+        nargs="+",
+        default=("D", "DF", "NG", "TI"),
+        choices=tuple(TYPE_TO_FIELD),
+        help="EIA series to retrieve; demand D is required",
+    )
     return parser
 
 
@@ -510,6 +534,8 @@ def main() -> None:
         cache_root=Path(args.cache_root),
         api_key=args.api_key,
         force=args.force,
+        data_types=tuple(args.data_types),
+        database_path=args.database_path,
     )
     print(json.dumps({
         "raw_path": str(result.raw_path),

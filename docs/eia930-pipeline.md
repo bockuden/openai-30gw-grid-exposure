@@ -56,6 +56,7 @@ The following local paths are Git-ignored:
 data/raw/eia930/      Sanitized immutable API payloads
 data/raw/manifests/   Provenance records with SHA-256 hashes
 data/raw/quality/     Machine-readable quality reports
+data/processed/       Local SQLite database of normalized immutable vintages
 ```
 
 Raw filenames include requested period and payload hash. Revised source content
@@ -63,15 +64,34 @@ creates a new hash and remains separately preserved.
 
 ## Time and quality policy
 
-Canonical records retain both local PJM and UTC hour endings. A normal local
-hour maps to one UTC instant. A nonexistent spring hour fails. A fall-back hour
-must occur exactly twice and maps to two chronological UTC instants.
+Canonical records retain both the source-local label and a chronological UTC
+instant. In the 2020-2025 PJM API extract, EIA's `period` labels form an
+uninterrupted 24-hour source clock across daylight-saving transitions (a spring
+`02:00` label exists and a fall `01:00` label occurs once). The adapter
+preserves that source clock with UTC-05:00 for ordinary rows rather than
+silently deleting or inventing an hour. If a vintage contains two fall `01:00`
+rows, both are retained as distinct chronological instants.
 
-Quality output records raw/normalized row counts, missing internal UTC hours,
-duplicate local periods, zero/negative raw demand, and robust-MAD outlier flags.
-It also records `prior_revision_count` when the same requested period already
-exists locally under a different payload hash.
-The pipeline never imputes, edits, or drops values automatically.
+Quality output records raw/normalized row counts, missing demand values and
+internal UTC hours, duplicate local periods, zero/negative raw demand, and
+robust-MAD outlier flags. A source `NA` demand value is not converted to zero:
+its hour is omitted from the canonical table and remains explicitly counted in
+the quality report. It also records `prior_revision_count` when the same
+requested period already exists locally under a different payload hash.
+
+## Local SQLite cache
+
+Pass `--database-path` during acquisition to store normalized records under the
+immutable `source_manifest_id`. Raw payloads and every manifest remain
+separate; querying a backtest requires an explicit source ID, so a new download
+cannot silently change an old result.
+
+```powershell
+python -m grid_stress_test.ingestion.eia930 `
+  --start 2020-01-01T00 --end 2025-12-31T23 `
+  --data-types D `
+  --database-path data/processed/grid_stress_test.sqlite
+```
 
 ## Verify
 

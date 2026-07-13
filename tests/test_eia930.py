@@ -147,6 +147,12 @@ class Eia930Tests(unittest.TestCase):
         value = _read_dotenv_value("EIA_API_KEY", FIXTURE_PATH.parent / "sample.env")
         self.assertEqual("fixture-key", value)
 
+    def test_demand_series_cannot_be_omitted(self) -> None:
+        with self.assertRaisesRegex(Eia930NormalizationError, "include required demand series D"):
+            ingest_pjm_eia930(
+                start="2025-01-01T00", end="2025-01-01T02", client=StaticClient(self.payload), data_types=("DF",)
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

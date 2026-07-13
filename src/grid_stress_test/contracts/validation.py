@@ -83,9 +83,13 @@ def validate_hourly_demand_record(record: HourlyDemandRecord) -> None:
     _require(record.reporting_timezone == PJM_TIMEZONE, "PJM reporting_timezone must be America/New_York")
     _require_aware(record.interval_end_local, "interval_end_local")
     _require_aware(record.interval_end_utc, "interval_end_utc")
+    record_offset = record.interval_end_local.utcoffset()
     expected_offset = _pjm_utc_offset(record.interval_end_utc)
-    expected_wall_time = (record.interval_end_utc.astimezone(UTC) + expected_offset).replace(tzinfo=None)
-    _require(record.interval_end_local.utcoffset() == expected_offset, "interval_end_local must use the PJM Eastern UTC offset for its instant")
+    _require(
+        record_offset in {expected_offset, timedelta(hours=-5)},
+        "interval_end_local must use the PJM Eastern UTC offset or EIA-930's documented standard-time clock",
+    )
+    expected_wall_time = (record.interval_end_utc.astimezone(UTC) + record_offset).replace(tzinfo=None)
     _require(record.interval_end_local.replace(tzinfo=None) == expected_wall_time, "interval_end_local must be the PJM-local representation of interval_end_utc")
     _require_finite_nonnegative(record.demand_mw, "demand_mw")
     _require(bool(record.source_manifest_id.strip()), "source_manifest_id is required")

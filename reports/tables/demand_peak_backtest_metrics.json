@@ -1,0 +1,62 @@
+[
+  {
+    "model_id": "linear_trend",
+    "season": "summer",
+    "prediction_count": 4,
+    "mae_mw": 75989.0,
+    "rmse_mw": 79110.49801148391,
+    "mape_pct": 50.23581627484391,
+    "bias_mw": -75989.0,
+    "mean_peak_timing_error_hours": 376.5
+  },
+  {
+    "model_id": "linear_trend",
+    "season": "winter",
+    "prediction_count": 3,
+    "mae_mw": 6464.166666666667,
+    "rmse_mw": 7500.52385392736,
+    "mape_pct": 4.776889751811263,
+    "bias_mw": 5261.166666666667,
+    "mean_peak_timing_error_hours": 364.3333333333333
+  },
+  {
+    "model_id": "naive_last_season",
+    "season": "summer",
+    "prediction_count": 5,
+    "mae_mw": 25600.2,
+    "rmse_mw": 50735.657029351656,
+    "mape_pct": 17.031291993265338,
+    "bias_mw": 20418.2,
+    "mean_peak_timing_error_hours": 514.8
+  },
+  {
+    "model_id": "naive_last_season",
+    "season": "winter",
+    "prediction_count": 4,
+    "mae_mw": 7295.75,
+    "rmse_mw": 8406.218516669669,
+    "mape_pct": 5.363963151394279,
+    "bias_mw": -6606.25,
+    "mean_peak_timing_error_hours": 397.0
+  },
+  {
+    "model_id": "seasonal_mean",
+    "season": "summer",
+    "prediction_count": 5,
+    "mae_mw": 49136.6,
+    "rmse_mw": 60593.854108316955,
+    "mape_pct": 32.792123544375386,
+    "bias_mw": 49136.6,
+    "mean_peak_timing_error_hours": 451.2
+  },
+  {
+    "model_id": "seasonal_mean",
+    "season": "winter",
+    "prediction_count": 4,
+    "mae_mw": 11155.25,
+    "rmse_mw": 11603.94206185984,
+    "mape_pct": 8.170943377083024,
+    "bias_mw": -11155.25,
+    "mean_peak_timing_error_hours": 285.5
+  }
+]

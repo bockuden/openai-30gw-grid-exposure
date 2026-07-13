@@ -9,9 +9,10 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**Stages 0-3 complete.** The methodology, data contracts, EIA-930 hourly-load
-adapter, and EIA-860/EIA-860M generator-vintage adapter are implemented and
-tested. No adequacy result has been published yet.
+**Stages 0-4 complete.** The methodology, data contracts, EIA-930 hourly-load
+and local-storage pipeline, EIA-860/EIA-860M generator-vintage adapter, and
+leakage-safe demand baseline backtest are implemented and tested. No adequacy
+result has been published yet.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
@@ -26,6 +27,9 @@ The first ingestion adapter is documented in
 
 The generator-workbook adapter and its conservative PJM membership rule are
 documented in [docs/eia860-pipeline.md](docs/eia860-pipeline.md).
+
+The leakage-safe seasonal peak-demand baseline and its intentionally limited
+backtest results are in [docs/demand-backtest.md](docs/demand-backtest.md).
 
 ## Research question
 
