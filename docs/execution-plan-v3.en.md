@@ -229,7 +229,7 @@ Completion record (2026-07-13):
   summer MAE 1,207.5 MW vs 2,079.2 MW for `official_celt`, winter MAE 620.0 MW
   vs 3,019.0 MW for `official_celt`.
 
-## Phase 6 — ISO-NE capacity ledger and supply backtest (`PENDING`)
+## Phase 6 — ISO-NE capacity ledger and supply backtest (`COMPLETE`)
 
 - Build one ledger per capacity commitment period: ICR/related values, CSOs,
   observed resource status, planned additions, retirements, and explicitly
@@ -240,6 +240,29 @@ Completion record (2026-07-13):
 
 Acceptance: at least one common capacity commitment period reconciles to an
 official ISO-NE total; no nameplate total is presented as planning capacity.
+
+Completion record (2026-07-13):
+
+- Added a V3-only Phase 6 runner and CLI command `capacity-ledger-v3`.
+- Added V3 database tables `iso_ne_membership_crosswalk`,
+  `generator_vintage`, and `fca_resource_metadata`; no legacy PJM storage or
+  PJM membership rule is used.
+- Accepted EIA-860M May 2024 and May 2026 as the Phase 6 generator vintages
+  because they preserve the source `Balancing Authority Code` needed for
+  explicit ISO-NE inclusion evidence (`ISNE`).
+- Preserved annual EIA-860 2023/2024 workbooks but kept them `deferred`
+  because their annual generator workbook does not expose the monthly
+  `Balancing Authority Code` field required by the V3 membership contract.
+- Normalized 35,905 rows from `eia860m_2024_05` and 39,355 rows from
+  `eia860m_2026_05`; ISO-NE included rows are 2,587 and 2,783 respectively.
+- Normalized 7,785 FCA resource metadata rows and observed only two published
+  status classes in the current workbook set: `Existing` and `New`.
+- Reconciled five common capacity commitment periods, FCA 14 through FCA 18, to
+  the published resource-level official total with zero decomposition gap.
+- The May 2024 to May 2026 ISO-NE included proposed cohort contains 102 units:
+  59 completed, 11 canceled, 32 pending, and 0 not observed; the observed
+  completion rate of completed-or-canceled outcomes is 84.29% and the mean
+  delay of completed units is 2.92 months.
 
 ## Phase 7 — Large-load sensitivities (`PENDING`)
 

@@ -1,0 +1,16 @@
+{
+  "cutoff_utc": "2024-06-01T00:00:00+00:00",
+  "source_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+  "outcome_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+  "membership_scope": "ISO-NE BA-code included records only",
+  "proposed_count": 102,
+  "completed_count": 59,
+  "canceled_count": 11,
+  "pending_count": 32,
+  "not_observed_count": 0,
+  "completion_rate_of_observed": 0.8428571428571429,
+  "mean_delay_months": 2.9152542372881354,
+  "planned_nameplate_mw": 3244.4,
+  "completed_nameplate_mw": 1627.8,
+  "leakage_free": true
+}

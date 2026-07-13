@@ -1,0 +1,920 @@
+[
+  {
+    "plant_id_eia": 50736,
+    "generator_id": "FSS13",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 20.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 50736,
+    "generator_id": "FSS17",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 70.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 52061,
+    "generator_id": "GEN5",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 5.5,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 52061,
+    "generator_id": "GEN6",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 6.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 61037,
+    "generator_id": "APPL",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 62844,
+    "generator_id": "NA",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 150.0,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 63093,
+    "generator_id": "VW01",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 800.0,
+    "delay_months": 18
+  },
+  {
+    "plant_id_eia": 63386,
+    "generator_id": "3RIVS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 100.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 63506,
+    "generator_id": "BCRV3",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 1.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 63506,
+    "generator_id": "SCRV3",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 1.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 63541,
+    "generator_id": "BCRV1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 63541,
+    "generator_id": "SCRV1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 63559,
+    "generator_id": "GT1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 65.0,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 63676,
+    "generator_id": "SPENC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.3,
+    "delay_months": 6
+  },
+  {
+    "plant_id_eia": 63677,
+    "generator_id": "STURB",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64064,
+    "generator_id": "SHAFT",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 20.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64067,
+    "generator_id": "AUBPV",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64071,
+    "generator_id": "LJNPV",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64161,
+    "generator_id": "LITCH",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 19.8,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 64530,
+    "generator_id": "1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.5,
+    "delay_months": 5
+  },
+  {
+    "plant_id_eia": 64615,
+    "generator_id": "1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64616,
+    "generator_id": "1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 10.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64834,
+    "generator_id": "ROX",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 55.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 64844,
+    "generator_id": "TRB",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 1.4,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 64844,
+    "generator_id": "TRS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 65014,
+    "generator_id": "COT1B",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.5,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 65045,
+    "generator_id": "VCP14",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 1.4,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65046,
+    "generator_id": "VCP15",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": -1
+  },
+  {
+    "plant_id_eia": 65060,
+    "generator_id": "VCP02",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 3.5,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65136,
+    "generator_id": "VCP04",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65136,
+    "generator_id": "VCPS1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.5,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65137,
+    "generator_id": "VCP12",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65138,
+    "generator_id": "VCP18",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65139,
+    "generator_id": "VCP19",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 9
+  },
+  {
+    "plant_id_eia": 65148,
+    "generator_id": "VCP13",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65149,
+    "generator_id": "VCP05",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": -2
+  },
+  {
+    "plant_id_eia": 65366,
+    "generator_id": "EMSS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 16.4,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65369,
+    "generator_id": "TMSS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 17.2,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65371,
+    "generator_id": "WBSS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 17.1,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65500,
+    "generator_id": "REVWD",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 715.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65646,
+    "generator_id": "MADIG",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.8,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 65708,
+    "generator_id": "WMSS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 74.5,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65709,
+    "generator_id": "TRNR",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 20.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65710,
+    "generator_id": "PTNM",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 65801,
+    "generator_id": "LMST1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.8,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 65802,
+    "generator_id": "LMST2",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.9,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 66041,
+    "generator_id": "63231",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 17
+  },
+  {
+    "plant_id_eia": 66042,
+    "generator_id": "63232",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.5,
+    "delay_months": 17
+  },
+  {
+    "plant_id_eia": 66044,
+    "generator_id": "70824",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.4,
+    "delay_months": -1
+  },
+  {
+    "plant_id_eia": 66045,
+    "generator_id": "70825",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.5,
+    "delay_months": -1
+  },
+  {
+    "plant_id_eia": 66268,
+    "generator_id": "GPS03",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 70.0,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 66268,
+    "generator_id": "GPS04",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 50.0,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 66497,
+    "generator_id": "BHBA1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66513,
+    "generator_id": "18229",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66513,
+    "generator_id": "B8229",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66514,
+    "generator_id": "18233",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 4.2,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66514,
+    "generator_id": "B8233",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 2.5,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66606,
+    "generator_id": "CROS1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 175.0,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 66664,
+    "generator_id": "DBLNS",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 66665,
+    "generator_id": "549DR",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66768,
+    "generator_id": "694",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66786,
+    "generator_id": "ELVMT",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 275.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66874,
+    "generator_id": "PUL",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": -13
+  },
+  {
+    "plant_id_eia": 66879,
+    "generator_id": "CT1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 105.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 66955,
+    "generator_id": "18099",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 110.0,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 66961,
+    "generator_id": "PENOB",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 67010,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "canceled",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 67011,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.5,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 67012,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": 5
+  },
+  {
+    "plant_id_eia": 67013,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": -1
+  },
+  {
+    "plant_id_eia": 67014,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 67015,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67016,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 67017,
+    "generator_id": "GEN1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.9,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67032,
+    "generator_id": "20261",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.6,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67119,
+    "generator_id": "686",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": 8
+  },
+  {
+    "plant_id_eia": 67154,
+    "generator_id": "577",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.6,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67155,
+    "generator_id": "696",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67156,
+    "generator_id": "702",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.3,
+    "delay_months": 10
+  },
+  {
+    "plant_id_eia": 67162,
+    "generator_id": "90910",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67185,
+    "generator_id": "90911",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67186,
+    "generator_id": "90913",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67187,
+    "generator_id": "90912",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67276,
+    "generator_id": "703",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 9
+  },
+  {
+    "plant_id_eia": 67279,
+    "generator_id": "6572",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 67279,
+    "generator_id": "6572B",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "pending",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": null
+  },
+  {
+    "plant_id_eia": 67396,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67398,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67407,
+    "generator_id": "CLEM",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.8,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67408,
+    "generator_id": "PIKE",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.0,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67409,
+    "generator_id": "ALEX",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 1.6,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67410,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.8,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67411,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 1
+  },
+  {
+    "plant_id_eia": 67417,
+    "generator_id": "EXTR1",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 10.0,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 67427,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 4
+  },
+  {
+    "plant_id_eia": 67428,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 3.3,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67429,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": 0
+  },
+  {
+    "plant_id_eia": 67431,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.0,
+    "delay_months": 2
+  },
+  {
+    "plant_id_eia": 67447,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 2.5,
+    "delay_months": 8
+  },
+  {
+    "plant_id_eia": 67483,
+    "generator_id": "NRFLK",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 67484,
+    "generator_id": "FLRFT",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 4.0,
+    "delay_months": 3
+  },
+  {
+    "plant_id_eia": 67499,
+    "generator_id": "SC",
+    "planned_manifest_id": "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "later_manifest_id": "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "outcome": "completed",
+    "planned_nameplate_mw": 5.0,
+    "delay_months": 2
+  }
+]

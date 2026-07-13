@@ -1,0 +1,126 @@
+{
+  "generator_normalization": {
+    "eia860_annual_2023": {
+      "rows": 0,
+      "included_rows": 0,
+      "included_nameplate_mw": 0.0,
+      "included_proposed_rows": 0,
+      "deferred": true
+    },
+    "eia860_annual_2024": {
+      "rows": 0,
+      "included_rows": 0,
+      "included_nameplate_mw": 0.0,
+      "included_proposed_rows": 0,
+      "deferred": true
+    },
+    "eia860m_2024_05": {
+      "rows": 35905,
+      "included_rows": 2587,
+      "included_nameplate_mw": 52831.9,
+      "included_proposed_rows": 102,
+      "deferred": false
+    },
+    "eia860m_2026_05": {
+      "rows": 39355,
+      "included_rows": 2783,
+      "included_nameplate_mw": 55031.2,
+      "included_proposed_rows": 60,
+      "deferred": false
+    }
+  },
+  "fca_metadata_normalization": {
+    "rows": 7785,
+    "resource_status_counts": {
+      "Existing": 6237,
+      "New": 1548
+    }
+  },
+  "ledger_rows": [
+    {
+      "fca_number": 14,
+      "capacity_commitment_period": "2023-2024",
+      "official_total_qualified_mw": 37654.112,
+      "existing_generator_qualified_mw": 29747.534,
+      "non_existing_generator_qualified_mw": 2214.56,
+      "demand_resource_qualified_mw": 1245.398,
+      "import_qualified_mw": 4446.62,
+      "retirement_analyzed_mw": 279.25600000000003,
+      "icr_mw": 33431.0,
+      "hqicc_mw": 941.0,
+      "net_icr_mw": 32490.0,
+      "surplus_vs_net_icr_mw": 5164.112000000001,
+      "resource_count": 1214,
+      "official_total_reconciled": true,
+      "reconciliation_gap_mw": 0.0
+    },
+    {
+      "fca_number": 15,
+      "capacity_commitment_period": "2024-2025",
+      "official_total_qualified_mw": 38448.029,
+      "existing_generator_qualified_mw": 28554.477,
+      "non_existing_generator_qualified_mw": 2961.078,
+      "demand_resource_qualified_mw": 3300.022,
+      "import_qualified_mw": 3632.4519999999998,
+      "retirement_analyzed_mw": 241.526,
+      "icr_mw": 34153.0,
+      "hqicc_mw": 883.0,
+      "net_icr_mw": 33270.0,
+      "surplus_vs_net_icr_mw": 5178.029000000002,
+      "resource_count": 1216,
+      "official_total_reconciled": true,
+      "reconciliation_gap_mw": 7.275957614183426e-12
+    },
+    {
+      "fca_number": 16,
+      "capacity_commitment_period": "2025-2026",
+      "official_total_qualified_mw": 37036.021,
+      "existing_generator_qualified_mw": 28771.719,
+      "non_existing_generator_qualified_mw": 1353.72,
+      "demand_resource_qualified_mw": 3346.054,
+      "import_qualified_mw": 3564.528,
+      "retirement_analyzed_mw": 258.502,
+      "icr_mw": 32568.0,
+      "hqicc_mw": 923.0,
+      "net_icr_mw": 31645.0,
+      "surplus_vs_net_icr_mw": 5391.021000000001,
+      "resource_count": 1298,
+      "official_total_reconciled": true,
+      "reconciliation_gap_mw": 0.0
+    },
+    {
+      "fca_number": 17,
+      "capacity_commitment_period": "2026-2027",
+      "official_total_qualified_mw": 37102.138,
+      "existing_generator_qualified_mw": 29214.396,
+      "non_existing_generator_qualified_mw": 1128.426,
+      "demand_resource_qualified_mw": 3086.45,
+      "import_qualified_mw": 3672.866,
+      "retirement_analyzed_mw": 20.362,
+      "icr_mw": 31306.0,
+      "hqicc_mw": 1001.0,
+      "net_icr_mw": 30305.0,
+      "surplus_vs_net_icr_mw": 6797.137999999999,
+      "resource_count": 1388,
+      "official_total_reconciled": true,
+      "reconciliation_gap_mw": 0.0
+    },
+    {
+      "fca_number": 18,
+      "capacity_commitment_period": "2027-2028",
+      "official_total_qualified_mw": 35734.759,
+      "existing_generator_qualified_mw": 29055.414,
+      "non_existing_generator_qualified_mw": 1448.657,
+      "demand_resource_qualified_mw": 2705.832,
+      "import_qualified_mw": 2524.8559999999998,
+      "retirement_analyzed_mw": 477.908,
+      "icr_mw": 31591.0,
+      "hqicc_mw": 1041.0,
+      "net_icr_mw": 30550.0,
+      "surplus_vs_net_icr_mw": 5184.758999999998,
+      "resource_count": 1331,
+      "official_total_reconciled": true,
+      "reconciliation_gap_mw": 0.0
+    }
+  ]
+}

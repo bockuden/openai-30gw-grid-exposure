@@ -50,6 +50,10 @@ def main() -> None:
     demand_bt_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
     demand_bt_v3.add_argument("--forecast-vintage", action="append", dest="forecast_vintages", help="repeat for each CELT vintage to include; default is 2023 and 2024")
     demand_bt_v3.add_argument("--min-coverage-ratio", type=float, default=0.98)
+    phase6_v3 = commands.add_parser("capacity-ledger-v3", help="run Phase 6 ISO-NE capacity ledgering and supply backtest")
+    phase6_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    phase6_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase6_v3.add_argument("--cutoff-utc", default="2024-06-01T00:00:00+00:00")
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -126,6 +130,13 @@ def main() -> None:
         rows_path, summary_path, report_path = write_v3_demand_backtest_outputs(rows, summary, output_dir=args.output_dir)
         chart_path = write_v3_mae_chart(summary, path=args.output_dir.parent / "figures" / "v3_demand_backtest_mae.svg")
         print(json.dumps({"rows_path": str(rows_path), "summary_path": str(summary_path), "report_path": str(report_path), "chart_path": str(chart_path)}, indent=2))
+    elif args.command == "capacity-ledger-v3":
+        from datetime import datetime
+
+        from grid_stress_test.capacity.v3 import run_phase6_capacity_ledger
+
+        cutoff = datetime.fromisoformat(args.cutoff_utc.replace("Z", "+00:00"))
+        print(json.dumps(run_phase6_capacity_ledger(args.database_path, args.output_dir, cutoff_utc=cutoff), indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 

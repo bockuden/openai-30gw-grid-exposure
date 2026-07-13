@@ -13,12 +13,13 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phases 0-5 are complete.** All 19 frozen source members
+**V3 Phases 0-6 are complete.** All 19 frozen source members
 were downloaded into the complete immutable snapshot `v3-2026-07-13` and
 verified offline. ISO-NE scope, units, periods, claims, table contracts, and the
 legacy-input quarantine are machine-enforced. Offline normalization, quality
-control, and the leakage-safe demand backtest are complete. No source-backed
-adequacy conclusion has been published.
+control, leakage-safe demand backtest, official capacity ledger, and ISO-NE
+project-realization backtest are complete. No source-backed adequacy conclusion
+has been published.
 
 See the [V3 execution plan](docs/execution-plan-v3.en.md),
 [frozen source registry](configs/v3_source_registry.json), and
@@ -76,6 +77,27 @@ The current observed window contains 8 eligible target seasons, all completed
 without leakage. The outcome bridge remains explicit and limited:
 official CELT peaks are compared against EIA-930 seasonal proxy outcomes only.
 See [docs/demand-backtest.md](docs/demand-backtest.md).
+
+## V3 capacity ledger and supply backtest
+
+Phase 6 runs one ISO-NE-native ledger and one leakage-safe generator
+realization backtest:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli capacity-ledger-v3 `
+  --database-path data/processed/v3_iso_ne.sqlite `
+  --output-dir reports/tables
+```
+
+The command keeps native measures separate. It does not convert EIA nameplate
+inventory into planning capacity. Current outputs show:
+
+- FCA 14-18 all reconcile exactly to the published resource-level official total.
+- The May 2024 to May 2026 ISO-NE included cohort contains 102 proposed units.
+- By May 2026, 59 completed, 11 canceled, and 32 remained pending.
+- The observed completion rate of completed-or-canceled outcomes is `84.29%`.
+
+The active Phase 6 report is [reports/tables/v3_capacity_ledger.md](reports/tables/v3_capacity_ledger.md).
 
 ## V3 acquisition
 
@@ -147,23 +169,20 @@ documented in [docs/eia860-pipeline.md](docs/eia860-pipeline.md).
 The leakage-safe seasonal peak-demand baseline and its intentionally limited
 backtest results are in [docs/demand-backtest.md](docs/demand-backtest.md).
 
-The firm-capacity boundary, sourced PJM ELCC registry, and observed
-project-realization cohort are documented in [docs/firm-capacity.md](docs/firm-capacity.md).
-
 The sourced, unit-safe data-center peak scenarios are documented in
 [docs/data-center-scenarios.md](docs/data-center-scenarios.md).
 The deterministic calculation, audit rules, and fixture command are documented
 in [docs/deterministic-adequacy.md](docs/deterministic-adequacy.md).
-The preserved-vintage supply backtest and its remaining data gaps are documented
+The active ISO-NE vintage-aware supply backtest and ledger limits are documented
 in [docs/vintage-backtest.md](docs/vintage-backtest.md).
 The fixed-seed illustrative Monte Carlo model and sensitivity interpretation are
 documented in [docs/probabilistic-sensitivity.md](docs/probabilistic-sensitivity.md).
 
 ## Research question
 
-Under which combinations of data-center load growth, generator completion
-rates, retirement schedules, capacity accreditation assumptions, and import
-support could PJM fall below a configurable resource-adequacy margin between
+Under which combinations of load growth, generator completion
+rates, retirement schedules, capacity qualification patterns, and import
+support could ISO New England fall below a configurable resource-adequacy margin between
 2026 and 2030?
 
 ## Initial scope
