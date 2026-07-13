@@ -1,0 +1,44 @@
+# V3 migration decision: ISO New England
+
+## Decision
+
+V3 changes the research boundary from PJM to ISO New England (ISO-NE).
+The change is driven by reproducibility, not by a change in the research
+question: public PJM artifacts returned DNS failures/HTTP 403 from multiple
+networks, and ERCOT's public CDR registry and reports also returned HTTP 403.
+Neither source can support a portfolio repository that another user can run.
+
+## Verified public access (2026-07-13)
+
+The following ISO-NE endpoints returned HTTP 200 from the normal local network:
+
+- CELT 2025 workbook: `https://www.iso-ne.com/static-assets/documents/100023/2025_celt.xlsx`
+- CELT reports catalogue: `https://www.iso-ne.com/system-planning/system-plans-studies/celt/`
+- Installed Capacity Requirement catalogue: `https://www.iso-ne.com/system-planning/system-plans-studies/installed-capacity-requirement`
+- ISO Express hourly-data catalogue: `https://www.iso-ne.com/isoexpress/web/reports/pricing/-/tree/zone-info`
+
+The public CELT catalogue exposes annual forecast workbooks for 2021–2026.
+
+## V3 scope
+
+- Boundary: ISO-NE control area / Forward Capacity Market scope.
+- Horizon: 2026–2030.
+- Historical forecasts: CELT 2023, 2024, 2025, and 2026 workbooks.
+- Observed hourly demand: EIA-930 ISO-NE respondent and ISO-NE public hourly
+  reports, with boundary reconciliation documented before use.
+- Capacity: ISO-NE Installed Capacity Requirement (ICR), Forward Capacity
+  Market capacity supply obligations, and published operating-capacity reports.
+- Large loads: ISO-NE CELT large-load treatment where published; otherwise
+  sensitivity-only paths, never a claim about data-center demand specifically.
+
+## Migration rules
+
+1. V2 PJM artifacts and partial snapshots are retained only as historical
+   development evidence and are never model inputs.
+2. A new V3 registry will list exact direct URLs and each will receive a fresh
+   HTTP/status and file-signature preflight before acquisition code is pointed
+   at it.
+3. PJM-specific units and names (UCAP, BRA, FRR) are not relabeled as ISO-NE
+   values. V3 uses the native ISO-NE ICR/CSO terminology.
+4. No model conclusion is published until a complete V3 immutable snapshot
+   exists.

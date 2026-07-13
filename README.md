@@ -1,5 +1,9 @@
 # US Grid AI Load Stress Test
 
+> **V3 migration in progress:** the active research boundary is changing to
+> ISO New England because PJM and ERCOT public source endpoints were not
+> reproducibly accessible. See [the migration decision](docs/v3-iso-ne-migration.md).
+
 An open-data, reproducible resource-adequacy stress test for evaluating how
 uncertain data-center load growth and generator-project delays could affect the
 PJM system between 2026 and 2030.
