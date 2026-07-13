@@ -109,6 +109,7 @@ def ingest_eia860_workbook(
     cache_root: Path = Path("data/raw/eia860"),
     workbook_bytes: bytes | None = None,
     transport: Transport | None = None,
+    database_path: Path | None = None,
 ) -> Eia860IngestionResult:
     """Cache, manifest, parse, and diagnose a single annual or monthly vintage."""
 
@@ -157,7 +158,12 @@ def ingest_eia860_workbook(
     )
     diagnostics_path = raw_path.parent.parent / "quality" / f"{source_id}.json"
     _write_json(diagnostics_path, diagnostics.to_dict())
-    return Eia860IngestionResult(raw_path, manifest_path, diagnostics_path, manifest, tuple(records), diagnostics)
+    result = Eia860IngestionResult(raw_path, manifest_path, diagnostics_path, manifest, tuple(records), diagnostics)
+    if database_path is not None:
+        from grid_stress_test.storage.sqlite import store_generator_vintage
+
+        store_generator_vintage(manifest, records, path=database_path)
+    return result
 
 
 def parse_eia860_workbook(
@@ -422,9 +428,10 @@ def main() -> None:
     parser.add_argument("--vintage", required=True, help="Source vintage date in ISO-8601, e.g. 2026-05-01T00:00:00+00:00")
     parser.add_argument("--report-year", type=int)
     parser.add_argument("--cache-root", type=Path, default=Path("data/raw/eia860"))
+    parser.add_argument("--database-path", type=Path, help="Optional local SQLite database for normalized generator records")
     args = parser.parse_args()
     vintage = datetime.fromisoformat(args.vintage.replace("Z", "+00:00"))
-    result = ingest_eia860_workbook(source_url=args.url, source_vintage_date=vintage, report_year=args.report_year, cache_root=args.cache_root)
+    result = ingest_eia860_workbook(source_url=args.url, source_vintage_date=vintage, report_year=args.report_year, cache_root=args.cache_root, database_path=args.database_path)
     print(json.dumps({"source_id": result.manifest.source_id, "records": len(result.records), "diagnostics": result.diagnostics.to_dict()}, indent=2))
 
 

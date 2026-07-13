@@ -1,0 +1,2184 @@
+{
+  "summary": {
+    "proposed_count": 241,
+    "completed_count": 98,
+    "canceled_count": 34,
+    "pending_count": 107,
+    "not_observed_count": 2,
+    "completion_rate_of_observed": 0.7424242424242424,
+    "mean_delay_months": 3.622448979591837,
+    "planned_nameplate_mw": 17840.3,
+    "completed_nameplate_mw": 4743.4
+  },
+  "outcomes": [
+    {
+      "plant_id_eia": 52021,
+      "generator_id": "GEN3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 4.1,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 52021,
+      "generator_id": "GEN4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 4.1,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 52148,
+      "generator_id": "GEN10",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 52148,
+      "generator_id": "GEN8",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 52149,
+      "generator_id": "GEN18",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 52149,
+      "generator_id": "GEN20",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": -2
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG5",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 58941,
+      "generator_id": "WTG6",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 3.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 59091,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 5.3,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 60206,
+      "generator_id": "HCCA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 207.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 60206,
+      "generator_id": "HCCT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 371.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 61321,
+      "generator_id": "BFSC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 15.0,
+      "delay_months": -1
+    },
+    {
+      "plant_id_eia": 61796,
+      "generator_id": "LGBSC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 62384,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62384,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62385,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62385,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62386,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 3.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62386,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 3.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62387,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62387,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62388,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62388,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62390,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62390,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62390,
+      "generator_id": "NA3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62390,
+      "generator_id": "NA4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62390,
+      "generator_id": "NA5",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62400,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62400,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62400,
+      "generator_id": "NA3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62401,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 4.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62401,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 4.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62403,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 1.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62403,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 1.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62404,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62404,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62426,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62426,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62427,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 1.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62427,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 1.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62428,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62428,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62429,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62429,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62433,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62433,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62433,
+      "generator_id": "NA3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62434,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62434,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62434,
+      "generator_id": "NA3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 6.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62435,
+      "generator_id": "NA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62435,
+      "generator_id": "NA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.2,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.2,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "5",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62748,
+      "generator_id": "6",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.2,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.2,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "5",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 62749,
+      "generator_id": "6",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 63784,
+      "generator_id": "PLMNO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 200.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 63818,
+      "generator_id": "78787",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 400.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 63828,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 63846,
+      "generator_id": "RACE",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 50.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 63877,
+      "generator_id": "WBS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 64073,
+      "generator_id": "GBS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 46.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64083,
+      "generator_id": "SJW01",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 120.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64134,
+      "generator_id": "ENX09",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 80.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64171,
+      "generator_id": "1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 10.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64171,
+      "generator_id": "2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 10.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64171,
+      "generator_id": "3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 10.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64543,
+      "generator_id": "1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 114.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64550,
+      "generator_id": "CVOWC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2640.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64658,
+      "generator_id": "AFS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 188.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64659,
+      "generator_id": "AMS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64660,
+      "generator_id": "AUS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 325.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 64767,
+      "generator_id": "TC001",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 60.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64768,
+      "generator_id": "TC001",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 60.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 64848,
+      "generator_id": "BEF1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 50.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65043,
+      "generator_id": "DUSO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65043,
+      "generator_id": "DUST",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 50.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65050,
+      "generator_id": "MRC1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 90.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65076,
+      "generator_id": "PACT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 65079,
+      "generator_id": "PACT4",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 65128,
+      "generator_id": "43164",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": null,
+      "outcome": "not_observed",
+      "planned_nameplate_mw": 199.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65145,
+      "generator_id": "ENX12",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 30.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65286,
+      "generator_id": "ENX18",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 50.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65301,
+      "generator_id": "SC1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 1200.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65302,
+      "generator_id": "BESS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 12.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65304,
+      "generator_id": "BESS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 12.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65305,
+      "generator_id": "BESS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 17.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65307,
+      "generator_id": "SUNB",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 12.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65312,
+      "generator_id": "SV",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 3.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65313,
+      "generator_id": "ES",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 3.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65317,
+      "generator_id": "SPRG",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": -1
+    },
+    {
+      "plant_id_eia": 65318,
+      "generator_id": "POWI",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 18.0,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 65320,
+      "generator_id": "SEBE",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 65338,
+      "generator_id": "UNIS1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 108.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65343,
+      "generator_id": "ROSS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 120.0,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 65388,
+      "generator_id": "SJW02",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 846.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65446,
+      "generator_id": "OCS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 500.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65462,
+      "generator_id": "AXTON",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 201.1,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65471,
+      "generator_id": "RGS01",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65471,
+      "generator_id": "RGS23",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65665,
+      "generator_id": "HEPU1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65821,
+      "generator_id": "HNYBA",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65821,
+      "generator_id": "HNYSR",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 200.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65896,
+      "generator_id": "GUCS1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.6,
+      "delay_months": 8
+    },
+    {
+      "plant_id_eia": 65900,
+      "generator_id": "SPRI2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": null,
+      "outcome": "not_observed",
+      "planned_nameplate_mw": 75.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65900,
+      "generator_id": "SPRIN",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 155.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65902,
+      "generator_id": "5",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 14.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 65903,
+      "generator_id": "9",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 14.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 65904,
+      "generator_id": "OHWT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 49.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65929,
+      "generator_id": "8",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 15.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 65930,
+      "generator_id": "10",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 30.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 65936,
+      "generator_id": "INHS1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 65945,
+      "generator_id": "GEN2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 65945,
+      "generator_id": "GEN3",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 0.6,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 65957,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 400.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 65959,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.9,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 65997,
+      "generator_id": "PCS1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": -2
+    },
+    {
+      "plant_id_eia": 66047,
+      "generator_id": "GLOVE",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 55.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 66124,
+      "generator_id": "SSPV",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 70.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66133,
+      "generator_id": "BTS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 130.0,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 66138,
+      "generator_id": "INMA1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 224.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66196,
+      "generator_id": "PAST1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66238,
+      "generator_id": "1SPS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 180.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66269,
+      "generator_id": "RSS03",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66312,
+      "generator_id": "CHSL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 167.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66313,
+      "generator_id": "MOCO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 60.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66314,
+      "generator_id": "BMSO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 127.0,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 66315,
+      "generator_id": "CCSO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 90.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66316,
+      "generator_id": "MDSO",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 62.5,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 66343,
+      "generator_id": "PVLET",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 130.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66359,
+      "generator_id": "GHW",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 140.3,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66364,
+      "generator_id": "COBAL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 66365,
+      "generator_id": "ERIE",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 66440,
+      "generator_id": "PAGH1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 70.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66452,
+      "generator_id": "PB1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.7,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 66452,
+      "generator_id": "PB2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.7,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 66545,
+      "generator_id": "MMTHS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 300.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66546,
+      "generator_id": "MMTHC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 300.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66546,
+      "generator_id": "MTHC2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 300.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66547,
+      "generator_id": "GOONS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 194.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66646,
+      "generator_id": "USMTC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 111.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66647,
+      "generator_id": "USELT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66657,
+      "generator_id": "STEUB",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 43.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66658,
+      "generator_id": "NOTT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66672,
+      "generator_id": "AG239",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66695,
+      "generator_id": "HRSPN",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 25.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66746,
+      "generator_id": "PV1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 5.6,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66813,
+      "generator_id": "P5377",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.4,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 66830,
+      "generator_id": "P5376",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 2.3,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66831,
+      "generator_id": "P5614",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.8,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66837,
+      "generator_id": "ALPT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 75.1,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 66838,
+      "generator_id": "ASPR1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 100.1,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 66840,
+      "generator_id": "EGYR1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 51.1,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 66841,
+      "generator_id": "FOXG1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 75.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 66842,
+      "generator_id": "JONF1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 64.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 66843,
+      "generator_id": "MORG1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 55.8,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66844,
+      "generator_id": "SPRG2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66850,
+      "generator_id": "BEAC1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 34.2,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66854,
+      "generator_id": "PORM1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 46.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66860,
+      "generator_id": "USMNC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 100.0,
+      "delay_months": 12
+    },
+    {
+      "plant_id_eia": 66865,
+      "generator_id": "INCS1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 51.9,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66867,
+      "generator_id": "CBALL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 66868,
+      "generator_id": "BIGSP",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 66870,
+      "generator_id": "DAVS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 11.5,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66899,
+      "generator_id": "MARS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 5.8,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 66900,
+      "generator_id": "RIVS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 5.5,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 66901,
+      "generator_id": "WRS",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 8.4,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66918,
+      "generator_id": "GT11",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 350.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66918,
+      "generator_id": "GT12",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 350.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66918,
+      "generator_id": "STG",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 250.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 66960,
+      "generator_id": "BLKSL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 66968,
+      "generator_id": "BFW00",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 200.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67007,
+      "generator_id": "CARD",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67022,
+      "generator_id": "BB1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 175.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67028,
+      "generator_id": "METER",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 3.2,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 67036,
+      "generator_id": "BAT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 67037,
+      "generator_id": "BAT1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 67072,
+      "generator_id": "METER",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 67074,
+      "generator_id": "METER",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 4.5,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 67106,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67107,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 67108,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 67114,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67115,
+      "generator_id": "GEN1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67152,
+      "generator_id": "680",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67153,
+      "generator_id": "679",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67166,
+      "generator_id": "FYTSL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 45.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67180,
+      "generator_id": "882",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.5,
+      "delay_months": -2
+    },
+    {
+      "plant_id_eia": 67198,
+      "generator_id": "678",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 67200,
+      "generator_id": "642",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 3
+    },
+    {
+      "plant_id_eia": 67215,
+      "generator_id": "ENX25",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 50.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67216,
+      "generator_id": "ENX24",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 18.8,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 67217,
+      "generator_id": "ENX23",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 67218,
+      "generator_id": "ENX22",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 5
+    },
+    {
+      "plant_id_eia": 67219,
+      "generator_id": "ENX21",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 20.0,
+      "delay_months": 10
+    },
+    {
+      "plant_id_eia": 67252,
+      "generator_id": "FLRFT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 15.4,
+      "delay_months": 6
+    },
+    {
+      "plant_id_eia": 67264,
+      "generator_id": "1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.4,
+      "delay_months": 21
+    },
+    {
+      "plant_id_eia": 67264,
+      "generator_id": "2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.4,
+      "delay_months": 21
+    },
+    {
+      "plant_id_eia": 67265,
+      "generator_id": "CTG-1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 5.7,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67342,
+      "generator_id": "CARV",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 54.9,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 67342,
+      "generator_id": "CARV2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 99.0,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 67347,
+      "generator_id": "OF1",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67348,
+      "generator_id": "ROGUE",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 114.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67352,
+      "generator_id": "CPVCL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 150.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67391,
+      "generator_id": "SC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 4.0,
+      "delay_months": 12
+    },
+    {
+      "plant_id_eia": 67393,
+      "generator_id": "SC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 7
+    },
+    {
+      "plant_id_eia": 67405,
+      "generator_id": "SC",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 3.0,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 67420,
+      "generator_id": "CAVPV",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 155.6,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 67421,
+      "generator_id": "CAVA2",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 84.4,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 67444,
+      "generator_id": "6794",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 145.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67473,
+      "generator_id": "RAJPV",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.3,
+      "delay_months": -1
+    },
+    {
+      "plant_id_eia": 67508,
+      "generator_id": "883",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": -2
+    },
+    {
+      "plant_id_eia": 67557,
+      "generator_id": "SKLDF",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.3,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67583,
+      "generator_id": "DCWAT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 1.3,
+      "delay_months": 14
+    },
+    {
+      "plant_id_eia": 67614,
+      "generator_id": "11113",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 67622,
+      "generator_id": "11110",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67623,
+      "generator_id": "11111",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 11
+    },
+    {
+      "plant_id_eia": 67624,
+      "generator_id": "11084",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 9
+    },
+    {
+      "plant_id_eia": 67625,
+      "generator_id": "11112",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 67629,
+      "generator_id": "11114",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67630,
+      "generator_id": "11115",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 2.0,
+      "delay_months": 4
+    },
+    {
+      "plant_id_eia": 67635,
+      "generator_id": "DAKOT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": 2
+    },
+    {
+      "plant_id_eia": 67636,
+      "generator_id": "GALT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": 0
+    },
+    {
+      "plant_id_eia": 67637,
+      "generator_id": "GILLD",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67643,
+      "generator_id": "SOLIT",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67646,
+      "generator_id": "WALLD",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "completed",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": 1
+    },
+    {
+      "plant_id_eia": 67647,
+      "generator_id": "KINGL",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "pending",
+      "planned_nameplate_mw": 5.0,
+      "delay_months": null
+    },
+    {
+      "plant_id_eia": 67662,
+      "generator_id": "PAYTN",
+      "planned_manifest_id": "eia860m-20240501-8086aaefdff5",
+      "later_manifest_id": "eia860m-20260501-46ff71d90723",
+      "outcome": "canceled",
+      "planned_nameplate_mw": 70.0,
+      "delay_months": null
+    }
+  ]
+}

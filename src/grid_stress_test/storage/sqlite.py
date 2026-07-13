@@ -8,7 +8,8 @@ from pathlib import Path
 import sqlite3
 from typing import Iterable
 
-from grid_stress_test.contracts.models import HourlyDemandRecord, SourceManifest
+from grid_stress_test.contracts.enums import GeneratorStatus, PjmMembership, Technology
+from grid_stress_test.contracts.models import GeneratorRecord, HourlyDemandRecord, SourceManifest
 
 SCHEMA_VERSION = 1
 
@@ -53,6 +54,27 @@ def initialize_database(path: Path = Path("data/processed/grid_stress_test.sqlit
             )"""
         )
         connection.execute("CREATE INDEX IF NOT EXISTS idx_hourly_demand_utc ON hourly_demand(interval_end_utc)")
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS generator_vintage (
+                source_manifest_id TEXT NOT NULL REFERENCES source_manifest(source_id),
+                source_vintage_date TEXT NOT NULL,
+                report_year INTEGER NOT NULL,
+                plant_id_eia INTEGER NOT NULL,
+                generator_id TEXT NOT NULL,
+                generator_status TEXT NOT NULL,
+                technology TEXT NOT NULL,
+                nameplate_mw REAL,
+                summer_capability_mw REAL,
+                winter_capability_mw REAL,
+                pjm_membership TEXT NOT NULL,
+                membership_evidence TEXT NOT NULL,
+                operating_date TEXT,
+                planned_operating_date TEXT,
+                retirement_date TEXT,
+                PRIMARY KEY (source_manifest_id, plant_id_eia, generator_id)
+            )"""
+        )
+        connection.execute("CREATE INDEX IF NOT EXISTS idx_generator_vintage_key ON generator_vintage(plant_id_eia, generator_id)")
         connection.commit()
     return path
 
@@ -123,6 +145,61 @@ def load_hourly_demand_records(
     ]
 
 
+def store_generator_vintage(
+    manifest: SourceManifest,
+    records: Iterable[GeneratorRecord],
+    *,
+    path: Path = Path("data/processed/grid_stress_test.sqlite"),
+) -> Path:
+    """Persist one immutable generator source vintage alongside its manifest."""
+
+    records = tuple(records)
+    if any(record.source_manifest_id != manifest.source_id for record in records):
+        raise ValueError("every generator record must reference the stored manifest source_id")
+    path = initialize_database(path)
+    with closing(sqlite3.connect(path)) as connection:
+        connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute(
+            """INSERT INTO source_manifest VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(source_id) DO UPDATE SET
+                source_url=excluded.source_url, published_at=excluded.published_at,
+                retrieved_at=excluded.retrieved_at, sha256=excluded.sha256,
+                geographic_scope=excluded.geographic_scope,
+                temporal_coverage_start=excluded.temporal_coverage_start,
+                temporal_coverage_end=excluded.temporal_coverage_end,
+                units=excluded.units, local_path=excluded.local_path, notes=excluded.notes""",
+            _manifest_values(manifest),
+        )
+        connection.executemany(
+            """INSERT OR REPLACE INTO generator_vintage VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [_generator_values(record) for record in records],
+        )
+        connection.commit()
+    return path
+
+
+def load_generator_records(*, source_manifest_id: str, path: Path = Path("data/processed/grid_stress_test.sqlite")) -> list[GeneratorRecord]:
+    """Load one explicitly selected immutable generator vintage."""
+
+    query = """SELECT source_manifest_id, source_vintage_date, report_year, plant_id_eia, generator_id,
+                      generator_status, technology, nameplate_mw, pjm_membership, membership_evidence,
+                      operating_date, planned_operating_date, retirement_date, summer_capability_mw,
+                      winter_capability_mw
+               FROM generator_vintage WHERE source_manifest_id = ? ORDER BY plant_id_eia, generator_id"""
+    with closing(sqlite3.connect(path)) as connection:
+        rows = connection.execute(query, (source_manifest_id,)).fetchall()
+    return [
+        GeneratorRecord(
+            source_manifest_id=row[0], source_vintage_date=datetime.fromisoformat(row[1]), report_year=row[2],
+            plant_id_eia=row[3], generator_id=row[4], generator_status=GeneratorStatus(row[5]), technology=Technology(row[6]),
+            nameplate_mw=row[7], pjm_membership=PjmMembership(row[8]), membership_evidence=row[9],
+            operating_date=_datetime_or_none(row[10]), planned_operating_date=_datetime_or_none(row[11]),
+            retirement_date=_datetime_or_none(row[12]), summer_capability_mw=row[13], winter_capability_mw=row[14],
+        )
+        for row in rows
+    ]
+
+
 def _manifest_values(manifest: SourceManifest) -> tuple[str | None, ...]:
     return (
         manifest.source_id, manifest.source_url, _iso_or_none(manifest.published_at), _iso(manifest.retrieved_at),
@@ -139,9 +216,23 @@ def _hourly_values(record: HourlyDemandRecord) -> tuple[str | float | None, ...]
     )
 
 
+def _generator_values(record: GeneratorRecord) -> tuple[str | int | float | None, ...]:
+    return (
+        record.source_manifest_id, _iso(record.source_vintage_date), record.report_year, record.plant_id_eia,
+        record.generator_id, record.generator_status.value, record.technology.value, record.nameplate_mw,
+        record.summer_capability_mw, record.winter_capability_mw, record.pjm_membership.value,
+        record.membership_evidence, _iso_or_none(record.operating_date), _iso_or_none(record.planned_operating_date),
+        _iso_or_none(record.retirement_date),
+    )
+
+
 def _iso(value: datetime) -> str:
     return value.isoformat()
 
 
 def _iso_or_none(value: datetime | None) -> str | None:
     return _iso(value) if value is not None else None
+
+
+def _datetime_or_none(value: str | None) -> datetime | None:
+    return datetime.fromisoformat(value) if value is not None else None

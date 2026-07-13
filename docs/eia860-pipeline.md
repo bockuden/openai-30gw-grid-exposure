@@ -81,9 +81,10 @@ data/raw/quality/eia860m-YYYYMMDD-<hash>.json
 The manifest records URL, source-vintage date, retrieval timestamp, checksum,
 scope, units, and raw path. The diagnostics report included, excluded, and
 unresolved unit counts and nameplate MW, missing identifiers/capacity, and the
-recognized sheets. The normalized records remain in memory in this stage; a
-versioned tabular storage format is selected only after the downstream
-backtest/capacity requirements are implemented.
+recognized sheets. Pass `--database-path data/processed/grid_stress_test.sqlite`
+to materialize normalized records in local SQLite. Queries name an explicit
+source manifest ID, so later workbooks cannot silently replace an earlier
+vintage.
 
 ## Status normalization
 

@@ -246,7 +246,7 @@ regulator reliability studies.
   baseline is approved for forward adequacy projections; the weak result and
   required reconciliation with PJM-published peaks are documented.
 
-### Phase 5 — Firm-capacity and project-realization model (`NEXT`)
+### Phase 5 — Firm-capacity and project-realization model (`DONE`)
 
 #### Tasks
 
@@ -272,7 +272,20 @@ regulator reliability studies.
 - Additions and retirements reconcile by year and status.
 - Import support is explicit and sensitivity-tested.
 
-### Phase 6 — Data-center load scenarios (`PENDING`)
+#### Completion note
+
+- Added a sourced PJM 2026/2027 ELCC/Accredited-UCAP class-rating registry,
+  resource-specific-class exclusions, and an explicit zero-import sensitivity
+  baseline.
+- Implemented a firm-capacity ledger that requires an audited capacity basis
+  and explicit credit; it rejects implicit EIA nameplate-to-firm conversion.
+- Materialized May 2024 and May 2026 EIA-860M vintages in local SQLite and
+  observed a PJM source-BA project cohort: 98 completed, 34 canceled/retired,
+  107 pending, and 2 unmatched out of 241 originally proposed records.
+- The resulting completion/delay values are descriptive nameplate-vintage
+  observations only; system firm capacity remains intentionally uncalculated.
+
+### Phase 6 — Data-center load scenarios (`NEXT`)
 
 #### Tasks
 
@@ -524,3 +537,6 @@ plan is a maintained project control document, not a frozen initial estimate.
   offline backtest outputs, and explicit reporting of source-quality limits.
 - Advanced Phase 5, firm-capacity and project-realization modeling, to the next
   implementation phase.
+- Completed Phase 5 PJM ELCC registry, capacity-accounting safeguards, local
+  generator-vintage persistence, and observed project-realization analysis.
+- Advanced Phase 6, data-center load scenarios, to the next implementation phase.

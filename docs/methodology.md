@@ -35,9 +35,12 @@ time zone selected by each BA. Every PJM record therefore stores both:
 - `interval_end_local`: timezone-aware local PJM hour ending;
 - `interval_end_utc`: the same instant in UTC.
 
-The raw layer never silently removes or duplicates daylight-saving observations.
-Spring transition days can contain 23 hours and fall transition days can contain
-25 hours. A local timestamp without an offset is not a valid canonical key.
+The raw layer never silently removes or duplicates source observations. The
+2020-2025 PJM EIA-930 extract uses an uninterrupted source-hour clock across
+daylight-saving transitions; its apparent spring and fall labels are preserved
+with an explicit UTC-05:00 source offset unless a source vintage supplies a
+duplicated fall hour. A local timestamp without an offset is not a valid
+canonical key.
 
 Daily, monthly, seasonal, and peak metrics use PJM local time. Cross-source
 hourly joins use UTC. Planning-data joins use explicit publication or as-of

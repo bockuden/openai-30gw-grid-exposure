@@ -1,18 +1,96 @@
-schema_version: 1
-status: placeholder_not_for_analysis
+schema_version: 2
+status: sourced_class_ratings_not_generator_credits
 region: PJM_RTO
 
-technologies:
-  natural_gas: null
-  coal: null
-  nuclear: null
-  hydro: null
-  wind: null
-  solar: null
-  battery_storage: null
-  other: null
+policy:
+  capacity_measure: accredited_ucap_fraction
+  basis_requirement: >-
+    Apply a class rating only to an explicitly audited PJM ICAP/capacity basis.
+    EIA-860 nameplate, summer capability, and winter capability are not silently
+    substituted for that basis.
+  eia860_mapping: >-
+    No automatic mapping from EIA technology labels to PJM ELCC classes is
+    approved in this version. Gas subtype, solar tracking, storage duration,
+    and resource-specific classes require additional source evidence.
+
+official_pjm_elcc_classes_2026_2027_3ia:
+  source_url: https://www.pjm.com/-/media/DotCom/planning/res-adeq/elcc/2026-27-3ia-elcc-class-ratings.pdf
+  source_vintage: 2026/2027 delivery year, third incremental auction
+  scope: PJM ELCC class ratings; Accredited UCAP, not a generic availability rate
+  classification: official
+  classes:
+    onshore_wind:
+      accredited_ucap_fraction: 0.38
+      source_class: Onshore Wind
+    offshore_wind:
+      accredited_ucap_fraction: 0.64
+      source_class: Offshore Wind
+    fixed_tilt_solar:
+      accredited_ucap_fraction: 0.10
+      source_class: Fixed-Tilt Solar
+    tracking_solar:
+      accredited_ucap_fraction: 0.13
+      source_class: Tracking Solar
+    intermittent_landfill_gas:
+      accredited_ucap_fraction: 0.49
+      source_class: Landfill Intermittent
+    intermittent_hydro:
+      accredited_ucap_fraction: 0.38
+      source_class: Hydro Intermittent
+    storage_4h:
+      accredited_ucap_fraction: 0.54
+      source_class: 4-hr Storage
+    storage_6h:
+      accredited_ucap_fraction: 0.61
+      source_class: 6-hr Storage
+    storage_8h:
+      accredited_ucap_fraction: 0.65
+      source_class: 8-hr Storage
+    storage_10h:
+      accredited_ucap_fraction: 0.73
+      source_class: 10-hr Storage
+    nuclear:
+      accredited_ucap_fraction: 0.95
+      source_class: Nuclear
+    coal:
+      accredited_ucap_fraction: 0.85
+      source_class: Coal
+    gas_combined_cycle:
+      accredited_ucap_fraction: 0.77
+      source_class: Gas Combined Cycle
+    gas_combustion_turbine:
+      accredited_ucap_fraction: 0.63
+      source_class: Gas Combustion Turbine
+    gas_combustion_turbine_dual_fuel:
+      accredited_ucap_fraction: 0.79
+      source_class: Gas Combustion Turbine Dual Fuel
+    diesel_utility:
+      accredited_ucap_fraction: 0.93
+      source_class: Diesel Utility
+    steam:
+      accredited_ucap_fraction: 0.75
+      source_class: Steam
+
+resource_specific_classes:
+  gas_combined_cycle_dual_fuel:
+    accredited_ucap_fraction: null
+    reason: PJM applies a resource-specific ELCC value; no class value may be assumed.
+  hydro_non_pumped_storage:
+    accredited_ucap_fraction: null
+    reason: PJM applies a resource-specific ELCC value; no class value may be assumed.
+  complex_hybrid:
+    accredited_ucap_fraction: null
+    reason: PJM applies a resource-specific ELCC value; no class value may be assumed.
+
+import_support:
+  baseline_mw: 0
+  classification: sensitivity_only
+  rationale: >-
+    No import capacity is credited until a separately sourced, non-overlapping
+    PJM import assumption is supplied. This prevents double counting with
+    generation or interchange inputs.
 
 requirements:
-  - Values must not be inferred directly from nameplate capacity.
-  - Each value must include source, vintage, season, and applicability notes.
-  - Sensitivity ranges must be separated from official or observed accreditation values.
+  - Each applied value must retain source URL, delivery-year vintage, scope, and capacity class.
+  - Official class ratings and sensitivity-only assumptions must remain distinct.
+  - Nameplate capacity may appear in a project-realization report but not as an accredited basis by default.
