@@ -1,0 +1,4 @@
+scenario,classification,component,is_large_load_proxy,2026_mw,2027_mw,2028_mw,2029_mw,2030_mw
+low,sensitivity_only,large_load_proxy_for_data_center_dominated_growth,true,0,2194,4906,7946,13668
+base,derived,large_load_proxy_for_data_center_dominated_growth,true,0,4387,9811,15892,27336
+high,derived,data_center_peak_growth_upper_path,false,0,7500,15000,22500,30000

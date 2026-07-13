@@ -1,23 +1,105 @@
-schema_version: 1
-status: placeholder_not_for_analysis
+schema_version: 2
+status: sourced_peak_paths_with_explicit_sensitivity
 
 region: PJM_RTO
 years: [2026, 2027, 2028, 2029, 2030]
 reserve_margin_target: null
 
+source_registry:
+  pjm_2026_large_load_adjustments:
+    source_url: https://www.pjm.com/-/media/DotCom/library/reports-notices/state-specific-reports/2025/maryland-dc.pdf
+    source_vintage: PJM 2026 Load Forecast
+    classification: official
+    unit: MW coincident summer peak adjustment
+    scope: PJM RTO total; includes existing 2025 and forecasted large-load adjustments
+    total_adjustment_mw_by_year:
+      2026: 11479
+      2027: 15866
+      2028: 21290
+      2029: 27371
+      2030: 38815
+
+  pjm_2025_data_center_upper:
+    source_url: https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2025/20251124/20251124-item-03---large-load-adjustment-requests-summary.pdf
+    source_vintage: 2025 Large Load Adjustment Requests Summary
+    classification: official
+    unit: MW peak growth
+    scope: PJM data-center growth up to approximately 30 GW between 2025 and 2030
+    endpoint_2030_mw: 30000
+
+  pjm_ramp_and_utilization_context:
+    source_url: https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2025/20251124/20251124-item-03---large-load-adjustment-requests-summary.pdf
+    classification: official
+    ramp_minimum_months: 36
+    utilization_rate: 0.70
+    note: >-
+      PJM imposed these minimum/rule-of-thumb controls while reviewing load
+      adjustment requests. They are context, not a direct conversion from TWh
+      to peak MW in this project.
+
+  lbl_2024_energy_context:
+    source_url: https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report
+    classification: official
+    unit: TWh energy
+    scope: United States, not PJM
+    used_in_peak_formula: false
+    note: National energy scenarios provide context only and are never allocated to PJM without a separate method.
+
 data_center_load:
   low:
-    incremental_peak_mw_by_year: null
-    realization_rate: null
-    source_id: null
+    classification: sensitivity_only
+    source_id: pjm_2026_large_load_adjustments
+    component: large_load_proxy_for_data_center_dominated_growth
+    is_large_load_proxy: true
+    incremental_coincident_peak_mw_by_year:
+      2026: 0
+      2027: 2194
+      2028: 4906
+      2029: 7946
+      2030: 13668
+    derivation: 50 percent of the derived 2026-Forecast base increment.
+    rationale: >-
+      Downside sensitivity for realized/deduplicated large-load growth. This is
+      not an official PJM low forecast and does not treat speculative projects
+      as committed load.
+
   base:
-    incremental_peak_mw_by_year: null
-    realization_rate: null
-    source_id: null
+    classification: derived
+    source_id: pjm_2026_large_load_adjustments
+    component: large_load_proxy_for_data_center_dominated_growth
+    is_large_load_proxy: true
+    incremental_coincident_peak_mw_by_year:
+      2026: 0
+      2027: 4387
+      2028: 9811
+      2029: 15892
+      2030: 27336
+    derivation: >-
+      PJM RTO total large-load adjustment for each year minus the 2026 total
+      (15,866-11,479; 21,290-11,479; 27,371-11,479; 38,815-11,479 MW).
+    rationale: >-
+      Official PJM adjustments are data-center dominated but also include other
+      large-load effects; this path is a proxy, not a claim of pure data-center
+      load. The 2026 anchor prevents double counting with a baseline already
+      calibrated to the 2026 PJM forecast.
+
   high:
-    incremental_peak_mw_by_year: null
-    realization_rate: null
-    source_id: null
+    classification: derived
+    source_id: pjm_2025_data_center_upper
+    component: data_center_peak_growth_upper_path
+    is_large_load_proxy: false
+    incremental_coincident_peak_mw_by_year:
+      2026: 0
+      2027: 7500
+      2028: 15000
+      2029: 22500
+      2030: 30000
+    derivation: >-
+      Linear interpolation from a zero 2026 anchor to PJM's published
+      approximately 30 GW 2030 data-center-growth upper estimate.
+    rationale: >-
+      Upside path from the prior PJM data-center estimate. Timing is a derived
+      sensitivity schedule; it is not a project-by-project commitment list.
 
 generator_pipeline:
   on_time:
@@ -31,5 +113,6 @@ generator_pipeline:
     completion_probability: null
 
 notes:
-  - Numerical assumptions remain null until sourced and reviewed.
-  - Every non-null assumption must reference a source vintage or be labeled as an explicit sensitivity parameter.
+  - All scenario outputs are incremental coincident peak MW, not annual energy.
+  - The current study does not convert LBNL national TWh to PJM MW.
+  - Each scenario must preserve source or sensitivity classification and derivation.

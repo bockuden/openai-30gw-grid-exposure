@@ -285,7 +285,7 @@ regulator reliability studies.
 - The resulting completion/delay values are descriptive nameplate-vintage
   observations only; system firm capacity remains intentionally uncalculated.
 
-### Phase 6 — Data-center load scenarios (`NEXT`)
+### Phase 6 — Data-center load scenarios (`DONE`)
 
 #### Tasks
 
@@ -312,7 +312,18 @@ regulator reliability studies.
 - Low/base/high scenarios represent coherent paths, not arbitrary multipliers.
 - Speculative project lists are not represented as committed load.
 
-### Phase 7 — Deterministic adequacy engine (`PENDING`)
+#### Completion note
+
+- Added a source registry that separates PJM RTO large-load-adjustment MW,
+  PJM's prior data-center upper estimate, ramp/utilization context, and LBNL
+  national TWh context.
+- Implemented and validated cumulative low/base/high coincident-peak paths for
+  2026-2030. The base path is an explicitly labeled PJM large-load proxy; the
+  high path reaches PJM's prior approximately 30-GW data-center upper estimate;
+  the low path is a declared 50% realization sensitivity.
+- No national TWh value is allocated to PJM or converted into peak MW.
+
+### Phase 7 — Deterministic adequacy engine (`NEXT`)
 
 #### Tasks
 
@@ -540,3 +551,6 @@ plan is a maintained project control document, not a frozen initial estimate.
 - Completed Phase 5 PJM ELCC registry, capacity-accounting safeguards, local
   generator-vintage persistence, and observed project-realization analysis.
 - Advanced Phase 6, data-center load scenarios, to the next implementation phase.
+- Completed Phase 6 sourced, unit-safe data-center/large-load peak scenario
+  paths, validation tests, and scenario rationale.
+- Advanced Phase 7, deterministic adequacy engine, to the next implementation phase.

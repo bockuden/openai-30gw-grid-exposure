@@ -9,10 +9,11 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**Stages 0-5 complete.** The methodology, data contracts, EIA-930 hourly-load
+**Stages 0-6 complete.** The methodology, data contracts, EIA-930 hourly-load
 and local-storage pipeline, EIA-860/EIA-860M generator-vintage adapter,
-leakage-safe demand baseline backtest, and firm-capacity safeguards are
-implemented and tested. No adequacy result has been published yet.
+leakage-safe demand baseline backtest, firm-capacity safeguards, and unit-safe
+data-center peak scenarios are implemented and tested. No adequacy result has
+been published yet.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
@@ -33,6 +34,9 @@ backtest results are in [docs/demand-backtest.md](docs/demand-backtest.md).
 
 The firm-capacity boundary, sourced PJM ELCC registry, and observed
 project-realization cohort are documented in [docs/firm-capacity.md](docs/firm-capacity.md).
+
+The sourced, unit-safe data-center peak scenarios are documented in
+[docs/data-center-scenarios.md](docs/data-center-scenarios.md).
 
 ## Research question
 
