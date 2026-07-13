@@ -10,14 +10,29 @@ Neither source can support a portfolio repository that another user can run.
 
 ## Verified public access (2026-07-13)
 
-The following ISO-NE endpoints returned HTTP 200 from the normal local network:
+The Phase 0 gate froze and tested 19 acquisition members from the normal local
+network, outside the execution sandbox. All 19 returned HTTP 200 plus the
+expected JSON, ZIP/XLSX, or PDF signature.
 
-- CELT 2025 workbook: `https://www.iso-ne.com/static-assets/documents/100023/2025_celt.xlsx`
+Key endpoints include:
+
+- CELT 2023-2026 workbooks, including current CELT 2026:
+  `https://www.iso-ne.com/static-assets/documents/100035/2026_celt.xlsx`
+- Forecast Data 2023-2026 workbooks, including current 2026 data:
+  `https://www.iso-ne.com/static-assets/documents/100035/forecast_data_2026.xlsx`
+- Historical ICR values:
+  `https://www.iso-ne.com/static-assets/documents/2016/12/summary_of_historical_icr_values.xlsx`
+- FCA capacity obligations:
+  `https://www.iso-ne.com/static-assets/documents/2018/02/fca_obligations.xlsx`
+- Retirement tracker and 2026 large-load material.
+- EIA-930 respondent `ISNE`, EIA-860/860M vintages, and NERC LTRA 2025.
 - CELT reports catalogue: `https://www.iso-ne.com/system-planning/system-plans-studies/celt/`
 - Installed Capacity Requirement catalogue: `https://www.iso-ne.com/system-planning/system-plans-studies/installed-capacity-requirement`
 - ISO Express hourly-data catalogue: `https://www.iso-ne.com/isoexpress/web/reports/pricing/-/tree/zone-info`
 
-The public CELT catalogue exposes annual forecast workbooks for 2021–2026.
+The exact frozen inventory, executable URLs, and evidence are in
+`configs/v3_source_registry.json`, `configs/v3_acquisition_targets.json`, and
+`docs/v3-source-access-report.md`.
 
 ## V3 scope
 

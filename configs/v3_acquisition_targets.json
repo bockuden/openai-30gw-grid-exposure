@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "registry_id": "v3-iso-ne-source-registry-2026-07-13",
+  "artifacts": {
+    "eia930_isne_hourly_2020_2025": {
+      "targets": [
+        {
+          "member_id": "isne_hourly_2020_2025",
+          "url": "https://api.eia.gov/v2/electricity/rto/region-data/data/",
+          "format": "json_api",
+          "mode": "eia930_api",
+          "respondent": "ISNE",
+          "start": "2020-01-01T00",
+          "end": "2025-12-31T23",
+          "data_types": ["D", "DF", "NG", "TI"],
+          "page_length": 5000
+        }
+      ]
+    },
+    "eia860_annual_2023": {
+      "targets": [{"member_id": "eia860_2023", "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602023.zip", "format": "zip_xlsx"}]
+    },
+    "eia860_annual_2024": {
+      "targets": [{"member_id": "eia860_2024", "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602024.zip", "format": "zip_xlsx"}]
+    },
+    "eia860m_2024_05": {
+      "targets": [{"member_id": "eia860m_2024_05", "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/may_generator2024.xlsx", "format": "xlsx"}]
+    },
+    "eia860m_2026_05": {
+      "targets": [{"member_id": "eia860m_2026_05", "url": "https://www.eia.gov/electricity/data/eia860m/xls/may_generator2026.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_celt_2023": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2023/05/2023_celt_report.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_celt_2024": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100011/2024_celt_report.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_celt_2025": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100023/2025_celt.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_celt_2026": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100035/2026_celt.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_forecast_data_2023": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2023/04/lf2023_forecastdata.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_forecast_data_2024": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100011/lf2024-forecast-data.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_forecast_data_2025": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100023/forecast_data_2025.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_forecast_data_2026": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/100035/forecast_data_2026.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_historical_icr_values": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2016/12/summary_of_historical_icr_values.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_representative_net_icr": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2020/10/rep-icr-vs-actual-icr5-year-summary-for-fcm.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_fca_obligations": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2018/02/fca_obligations.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_retirement_tracker": {
+      "targets": [{"member_id": "workbook", "url": "https://www.iso-ne.com/static-assets/documents/2016/08/retirement_tracker_external.xlsx", "format": "xlsx"}]
+    },
+    "iso_ne_large_loads_2026": {
+      "targets": [{"member_id": "report", "url": "https://www.iso-ne.com/static-assets/documents/100033/fx2026_large_loads.pdf", "format": "pdf"}]
+    },
+    "nerc_ltra_2025": {
+      "targets": [{"member_id": "report", "url": "https://prod.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf", "format": "pdf"}]
+    }
+  }
+}

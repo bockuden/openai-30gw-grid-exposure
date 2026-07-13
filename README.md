@@ -1,31 +1,33 @@
 # US Grid AI Load Stress Test
 
-> **V3 migration in progress:** the active research boundary is changing to
-> ISO New England because PJM and ERCOT public source endpoints were not
-> reproducibly accessible. See [the migration decision](docs/v3-iso-ne-migration.md).
+> **V3 is the active study:** the research boundary is ISO New England because
+> PJM and ERCOT public source endpoints were not reproducibly accessible. See
+> [the migration decision](docs/v3-iso-ne-migration.md).
 
 An open-data, reproducible resource-adequacy stress test for evaluating how
-uncertain data-center load growth and generator-project delays could affect the
-PJM system between 2026 and 2030.
+documented load growth, resource availability, and project realization could
+affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 > This project is a scenario-analysis tool, not a forecast of blackouts and not
-> a replacement for PJM, NERC, utility, or regulator reliability studies.
+> a replacement for ISO-NE, NERC, utility, or regulator reliability studies.
 
 ## Project status
 
-**V2 Phases 0–1 complete; Phase 2 in progress.** The V1 prototype implemented ingestion, local
-storage, backtests, scenarios, deterministic calculations, and Monte Carlo
-fixtures. V2 now revalidates every phase around one complete acquisition
-snapshot before any modeling. Existing illustrative outputs remain software
-demos; no source-backed PJM adequacy conclusion has been published yet.
+**V3 Phase 0 is complete; Phase 1 is next.** All 19 frozen source members passed
+the outside-sandbox access gate. No bulk V3 data has been downloaded yet and no
+source-backed adequacy conclusion has been published.
 
-The Phase 2 acquisition workflow and offline tests are implemented. The first
-full run preserved all six EIA artifacts but could not yet freeze the snapshot
-because PJM DNS resolution and NERC/LBNL HTTP access were unavailable from the
-execution environment. A partial snapshot is never treated as accepted data.
+See the [V3 execution plan](docs/execution-plan-v3.en.md),
+[frozen source registry](configs/v3_source_registry.json), and
+[source-access report](docs/v3-source-access-report.md).
 
-The detailed and continuously maintained implementation roadmap is in
-[docs/execution-plan.en.md](docs/execution-plan.en.md).
+## Archived V2 prototype
+
+The V1/V2 implementation below is retained as development evidence. Its PJM
+configs, partial snapshots, illustrative reports, and terminology are not V3
+model inputs. Phase 1 will quarantine reusable components behind V3 contracts.
+
+The previous V2 roadmap is in [docs/execution-plan.en.md](docs/execution-plan.en.md).
 The frozen V2 scope, unit rules, historical cutoffs, claim policy, and failure
 conditions are defined in [docs/v2-research-contract.md](docs/v2-research-contract.md)
 and [configs/v2_scope.json](configs/v2_scope.json).

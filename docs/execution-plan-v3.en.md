@@ -46,7 +46,7 @@ without revalidation against ISO-NE contracts:
 | Existing figures/reports | Phase 11 | Regenerate only from the frozen V3 analysis snapshot |
 | CLI/tests | Phase 12 | Consolidate into one acquisition and one offline build workflow |
 
-## Phase 0 — Source-access gate and V3 registry (`IN PROGRESS`)
+## Phase 0 — Source-access gate and V3 registry (`COMPLETE`)
 
 Create `configs/v3_source_registry.json` and
 `configs/v3_acquisition_targets.json`. Each candidate must have a direct HTTPS
@@ -84,6 +84,17 @@ Acceptance:
 - At least one accessible ICR/related-values source and one accessible CSO/FCA
   outcome source cover a common capacity commitment period.
 - The exact URL list is committed before any bulk acquisition.
+
+Completion record (2026-07-13):
+
+- Frozen 19 acquisition members in `configs/v3_source_registry.json` and
+  `configs/v3_acquisition_targets.json`.
+- Probed all members outside the sandbox: 19 passed, 0 failed.
+- Confirmed EIA respondent `ISNE`, CELT and forecast-data vintages 2023-2026,
+  and matching ICR/FCA coverage for FCA 14-18.
+- Added a reproducible bounded probe in `scripts/preflight_v3_sources.py` and
+  recorded evidence in `docs/v3-source-access-report.md`.
+- Performed no bulk acquisition; full downloads remain exclusively in Phase 2.
 
 ## Phase 1 — V3 contracts and migration quarantine (`PENDING`)
 
