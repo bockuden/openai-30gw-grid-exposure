@@ -19,7 +19,34 @@ The machine-readable inputs are:
 - `configs/v2_source_registry.json`: research purpose, scope, units, period,
   publication state, and downstream use;
 - `configs/v2_acquisition_targets.json`: exact downloadable members, formats,
-  and carefully checksummed local candidates that can be reused.
+and carefully checksummed local candidates that can be reused.
+
+## Public-source fallbacks
+
+The downloader validates received bytes rather than trusting an HTTP status or
+filename. An HTML access page presented as a PDF/XLSX is a download failure.
+NERC uses its public `prod.nerc.com` delivery endpoint first and retains the
+public `www.nerc.com` endpoint as a fallback.
+
+Some public sites, including PJM and eScholarship/LBNL, can require JavaScript
+or reject non-browser clients. The project does not bypass those controls. A
+reproducible browser fallback is supported instead:
+
+```powershell
+python -m grid_stress_test.cli acquisition-manual-plan > manual-acquisition-plan.json
+```
+
+For each affected row, open `source_page_url` in a normal browser, download the
+public file, and save it exactly at `staging_path` from that JSON (create parent
+folders if needed). Then rerun the standard command:
+
+```powershell
+python -m grid_stress_test.cli acquire --all --snapshot-id v2-YYYY-MM-DD
+```
+
+The staged files are ignored by Git, checked for PDF/XLSX signatures, copied
+into the checksummed immutable snapshot, and recorded as
+`manual_staged_source`. They are never silently treated as downloaded data.
 
 ## Snapshot layout
 
@@ -77,8 +104,9 @@ manifest URLs, and redacts credentials from failure reports.
 The 2026-07-13 run has verified all six EIA artifacts, including the 2020–2025
 EIA-930 payload, three annual EIA-860 archives, and May 2024/May 2026 EIA-860M
 vintages. It remains a partial local run because `www.pjm.com` did not resolve
-from the execution environment and NERC/LBNL returned HTTP 403. These are
-download failures, not permission to fabricate data or mark sources absent.
+from the execution environment and LBNL/eScholarship returned HTTP 403. The
+NERC delivery endpoint has been switched to its public `prod.nerc.com` host.
+These are download failures, not permission to fabricate data or mark sources absent.
 
 Phase 2 remains `IN PROGRESS` until a retry creates the complete immutable
 snapshot index. Phases 3–12 must not consume the partial directory.

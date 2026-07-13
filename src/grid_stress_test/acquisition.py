@@ -288,28 +288,81 @@ def _obtain_target(
     timeout_seconds: float,
     max_attempts: int,
 ) -> tuple[DownloadResponse, str]:
-    for candidate in target.get("local_candidates", []):
+    for candidate in _local_candidates(target, artifact):
         path = Path(candidate)
         if path.is_file():
             content = path.read_bytes()
             expected_sha256 = target.get("expected_sha256")
             if expected_sha256 and sha256(content).hexdigest() != expected_sha256:
                 continue
-            return DownloadResponse(content, target["url"], _guess_media_type(path.name)), "local_verified_source"
+            provenance = "local_verified_source" if expected_sha256 else "manual_staged_source"
+            return DownloadResponse(content, target["url"], _guess_media_type(path.name)), provenance
     if target.get("mode") == "eia930_api":
         return _download_eia930(target), "network_api"
     last_error: Exception | None = None
-    for attempt in range(1, max_attempts + 1):
-        try:
-            response = transport(target["url"], timeout_seconds)
-            if not response.content:
-                raise DownloadError("received an empty response")
-            return response, "network"
-        except (HTTPError, URLError, TimeoutError, DownloadError, OSError) as error:
-            last_error = error
-            if attempt < max_attempts:
-                sleep(min(8.0, 0.75 * (2 ** (attempt - 1))))
-    raise DownloadError(f"failed after {max_attempts} attempts: {target['url']}: {last_error}") from last_error
+    for candidate_url in _network_urls(target):
+        for attempt in range(1, max_attempts + 1):
+            try:
+                response = transport(candidate_url, timeout_seconds)
+                if not response.content:
+                    raise DownloadError("received an empty response")
+                return response, "network"
+            except (HTTPError, URLError, TimeoutError, DownloadError, OSError) as error:
+                last_error = error
+                if attempt < max_attempts:
+                    sleep(min(8.0, 0.75 * (2 ** (attempt - 1))))
+    raise DownloadError(f"failed after {max_attempts} attempts across official URLs: {_network_urls(target)}: {last_error}") from last_error
+
+
+def manual_source_path(artifact: dict[str, Any], target: dict[str, Any]) -> Path:
+    """Stable ignored staging path for a public file saved through a browser."""
+
+    expected_format = target.get("format") or artifact["format"]
+    extension = _extension(target["url"], expected_format)
+    return Path("data/raw/manual_sources") / artifact["id"] / f"{_safe_name(target['member_id'])}{extension}"
+
+
+def manual_acquisition_plan(
+    *,
+    registry_path: Path = Path("configs/v2_source_registry.json"),
+    targets_path: Path = Path("configs/v2_acquisition_targets.json"),
+) -> list[dict[str, str]]:
+    """List browser-staging locations for every published registry member."""
+
+    registry = json.loads(Path(registry_path).read_text(encoding="utf-8"))
+    target_config = json.loads(Path(targets_path).read_text(encoding="utf-8"))
+    if target_config.get("registry_id") != registry.get("registry_id"):
+        raise SnapshotIncompleteError("acquisition targets do not match the source registry id")
+    target_by_id = target_config.get("artifacts", {})
+    _validate_target_coverage(registry, target_by_id)
+    rows: list[dict[str, str]] = []
+    for artifact in registry["artifacts"]:
+        if artifact["availability"] == "not_yet_published":
+            continue
+        for target in _materialize_targets(artifact, target_by_id.get(artifact["id"])):
+            rows.append(
+                {
+                    "artifact_id": artifact["id"],
+                    "member_id": target["member_id"],
+                    "format": target.get("format") or artifact["format"],
+                    "source_page_url": artifact["source_page_url"],
+                    "download_url": target["url"],
+                    "staging_path": manual_source_path(artifact, target).as_posix(),
+                }
+            )
+    return rows
+
+
+def _local_candidates(target: dict[str, Any], artifact: dict[str, Any]) -> list[str]:
+    configured = [str(path) for path in target.get("local_candidates", [])]
+    manual = manual_source_path(artifact, target).as_posix()
+    return configured if manual in configured else [*configured, manual]
+
+
+def _network_urls(target: dict[str, Any]) -> list[str]:
+    """Deduplicate the primary and documented official fallback endpoints."""
+
+    return list(dict.fromkeys([target["url"], *target.get("fallback_urls", [])]))
 
 
 def _download_eia930(target: dict[str, Any]) -> DownloadResponse:

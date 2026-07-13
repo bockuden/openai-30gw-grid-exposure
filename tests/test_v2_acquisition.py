@@ -15,6 +15,7 @@ from grid_stress_test.acquisition import (
     SnapshotIncompleteError,
     SnapshotIntegrityError,
     acquire_snapshot,
+    manual_acquisition_plan,
     verify_snapshot,
 )
 
@@ -150,6 +151,47 @@ class V2AcquisitionTests(TestCase):
         )
         self.assertEqual(["https://example.test/table.xlsx"], calls)
         self.assertEqual("complete", index["state"])
+
+    def test_official_fallback_url_is_used_after_primary_failure(self) -> None:
+        self.targets["artifacts"]["direct_pdf"] = {
+            "targets": [{
+                "member_id": "report", "url": "https://blocked.example.test/report.pdf",
+                "fallback_urls": ["https://official.example.test/report.pdf"], "format": "pdf",
+            }]
+        }
+        self._write_inputs()
+        calls: list[str] = []
+
+        def transport(url: str, _timeout: float) -> DownloadResponse:
+            calls.append(url)
+            if "blocked" in url:
+                raise DownloadError("blocked")
+            return DownloadResponse(XLSX if url.endswith(".xlsx") else PDF, url)
+
+        index = acquire_snapshot(
+            "fallback-v2", registry_path=self.registry_path, targets_path=self.targets_path,
+            output_root=self.root / "snapshots", cache_root=self.root / "content-cache",
+            transport=transport, max_attempts=1,
+        )
+        self.assertEqual(["https://blocked.example.test/report.pdf", "https://official.example.test/report.pdf", "https://example.test/table.xlsx"], calls)
+        self.assertEqual("https://official.example.test/report.pdf", index["artifacts"][0]["members"][0]["final_url"])
+
+    def test_manual_staged_file_is_validated_and_marked_in_manifest(self) -> None:
+        manual_path = Path("data/raw/manual_sources/direct_pdf/direct_pdf.pdf")
+        manual_path.parent.mkdir(parents=True, exist_ok=True)
+        manual_path.write_bytes(PDF)
+        self.addCleanup(lambda: shutil.rmtree(manual_path.parent, ignore_errors=True))
+        index = acquire_snapshot(
+            "manual-v2", registry_path=self.registry_path, targets_path=self.targets_path,
+            output_root=self.root / "snapshots", cache_root=self.root / "content-cache",
+            transport=lambda url, _timeout: DownloadResponse(XLSX, url),
+        )
+        self.assertEqual("manual_staged_source", index["artifacts"][0]["members"][0]["acquisition_provenance"])
+
+    def test_manual_plan_has_stable_staging_paths(self) -> None:
+        plan = manual_acquisition_plan(registry_path=self.registry_path, targets_path=self.targets_path)
+        direct = next(row for row in plan if row["artifact_id"] == "direct_pdf")
+        self.assertEqual("data/raw/manual_sources/direct_pdf/direct_pdf.pdf", direct["staging_path"])
 
 
 class V2AcquisitionConfigurationTests(TestCase):

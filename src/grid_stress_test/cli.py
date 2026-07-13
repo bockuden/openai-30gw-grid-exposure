@@ -32,6 +32,9 @@ def main() -> None:
     acquire.add_argument("--targets", type=Path, default=Path("configs/v2_acquisition_targets.json"))
     acquire.add_argument("--output-root", type=Path, default=Path("data/raw/snapshots"))
     acquire.add_argument("--cache-root", type=Path, default=Path("data/cache/v2_acquisition"))
+    manual_plan = commands.add_parser("acquisition-manual-plan", help="list browser download staging paths for V2 sources")
+    manual_plan.add_argument("--registry", type=Path, default=Path("configs/v2_source_registry.json"))
+    manual_plan.add_argument("--targets", type=Path, default=Path("configs/v2_acquisition_targets.json"))
     verify = commands.add_parser("verify-snapshot", help="verify all files in an immutable V2 snapshot")
     verify.add_argument("index", type=Path)
     args = parser.parse_args()
@@ -90,6 +93,10 @@ def main() -> None:
 
         index = verify_snapshot(args.index)
         print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
+    elif args.command == "acquisition-manual-plan":
+        from grid_stress_test.acquisition import manual_acquisition_plan
+
+        print(json.dumps(manual_acquisition_plan(registry_path=args.registry, targets_path=args.targets), indent=2))
 
 
 if __name__ == "__main__":

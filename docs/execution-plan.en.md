@@ -149,9 +149,12 @@ This phase identifies every artifact before any full-study download begins.
   retries, partial-run resume, secret rejection, and offline verification.
 - Added aggregate failure reporting: a run continues with independent hosts but
   can never publish a final index while any registered artifact failed.
-- The first run preserved and checksummed all six EIA artifacts. It correctly
-  remains partial because this environment could not resolve `www.pjm.com` and
-  received HTTP 403 from NERC/LBNL downloads.
+  - The first run preserved and checksummed all six EIA artifacts. A follow-up
+    source-access revision added the verified public `prod.nerc.com` endpoint,
+    official URL fallbacks, byte-level HTML rejection, and a documented browser
+    staging path for JavaScript/anti-bot-protected public files. PJM DNS and
+    LBNL/eScholarship access still require a later successful retry or staged
+    public downloads.
 - Phase 2 is not accepted until the same snapshot ID finishes with every
   required artifact downloaded or explicitly registered as unavailable.
 
