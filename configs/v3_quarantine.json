@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "policy_id": "v3-migration-quarantine-2026-07-13",
+  "active_registry_id": "v3-iso-ne-source-registry-2026-07-13",
+  "v3_snapshot_id_pattern": "^v3-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[A-Za-z0-9._-]+)?$",
+  "active_input_paths": [
+    "configs/v3_source_registry.json",
+    "configs/v3_acquisition_targets.json",
+    "configs/v3_scope.json",
+    "configs/v3_data_contracts.json",
+    "configs/v3_quarantine.json",
+    "configs/v3_component_map.json"
+  ],
+  "archived_non_input_paths": [
+    "configs/v2_source_registry.json",
+    "configs/v2_acquisition_targets.json",
+    "configs/v2_scope.json",
+    "configs/v2_data_contracts.json",
+    "configs/scenarios.yaml",
+    "configs/deterministic_adequacy_illustrative.json",
+    "configs/probabilistic_illustrative.json",
+    "reports/tables/pjm_project_realization_may2024_to_may2026.json",
+    "reports/tables/deterministic_adequacy_results.json",
+    "reports/tables/deterministic_adequacy_results.csv",
+    "reports/tables/probabilistic_adequacy_summary.json",
+    "reports/tables/probabilistic_sensitivity.json"
+  ],
+  "forbidden_snapshot_id_prefixes": ["v1", "v2", "pjm", "ercot"],
+  "forbidden_artifact_terms": ["pjm", "ercot", "v1_", "v2_"],
+  "forbidden_source_hosts": ["pjm.com", "www.pjm.com", "ercot.com", "www.ercot.com"],
+  "permitted_source_hosts": ["api.eia.gov", "www.eia.gov", "www.iso-ne.com", "prod.nerc.com", "www.nerc.com"],
+  "forbidden_capacity_tokens": ["UCAP", "BRA", "FRR", "RPM", "PJM_RTO"],
+  "required_eia930_respondent": "ISNE",
+  "legacy_snapshot_path_patterns": [
+    "data/raw/snapshots/v1-*",
+    "data/raw/snapshots/v2-*",
+    "data/raw/snapshots/pjm-*",
+    "data/raw/snapshots/.v1-*.partial",
+    "data/raw/snapshots/.v2-*.partial"
+  ],
+  "policy": {
+    "legacy_files_may_remain_in_repository": true,
+    "legacy_files_may_be_v3_inputs": false,
+    "legacy_outputs_may_be_v3_findings": false,
+    "unknown_artifact_policy": "reject",
+    "unknown_capacity_unit_policy": "reject",
+    "unresolved_membership_policy": "exclude_from_capacity_totals",
+    "unsupported_year_policy": "not_assessable"
+  }
+}

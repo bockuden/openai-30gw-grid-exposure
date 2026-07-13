@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "map_id": "v1-v2-to-v3-component-map-2026-07-13",
+  "allowed_statuses": [
+    "approved_with_v3_guard",
+    "requires_v3_refactor",
+    "requires_v3_schema_extension",
+    "algorithm_only_pending_revalidation",
+    "regression_fixture_only",
+    "archived_non_input"
+  ],
+  "components": [
+    {
+      "id": "immutable_acquisition_engine",
+      "paths": ["src/grid_stress_test/acquisition.py"],
+      "v3_phase": 2,
+      "status": "approved_with_v3_guard",
+      "permitted_reuse": "checksum, immutable snapshot, retry, secret rejection, and integrity machinery",
+      "required_change": "V3 CLI defaults, V3 cache path, complete snapshot command, and final manifest review"
+    },
+    {
+      "id": "eia930_client",
+      "paths": ["src/grid_stress_test/ingestion/eia930.py"],
+      "v3_phase": 3,
+      "status": "requires_v3_refactor",
+      "permitted_reuse": "pagination, raw-payload sanitization, retry, and generic API transport",
+      "required_change": "remove PJM-only normalization and validate ISNE timestamps/boundary"
+    },
+    {
+      "id": "eia860_adapter",
+      "paths": ["src/grid_stress_test/ingestion/eia860.py"],
+      "v3_phase": 3,
+      "status": "requires_v3_refactor",
+      "permitted_reuse": "workbook discovery, typed capacity fields, and vintage handling",
+      "required_change": "replace PJM membership logic with explicit ISO-NE membership crosswalk"
+    },
+    {
+      "id": "sqlite_storage",
+      "paths": ["src/grid_stress_test/storage/sqlite.py"],
+      "v3_phase": 3,
+      "status": "requires_v3_schema_extension",
+      "permitted_reuse": "transactional local storage and existing generic tables where contracts match",
+      "required_change": "add CELT, period map, ICR, CSO, membership, retirement, large-load, lineage, and analysis-snapshot tables"
+    },
+    {
+      "id": "demand_backtest",
+      "paths": ["src/grid_stress_test/backtest/demand.py"],
+      "v3_phase": 5,
+      "status": "algorithm_only_pending_revalidation",
+      "permitted_reuse": "baseline algorithms and metric calculations",
+      "required_change": "use CELT vintages, ISO-NE seasons, declared cutoffs, and source lineage"
+    },
+    {
+      "id": "supply_backtest",
+      "paths": ["src/grid_stress_test/backtest/supply.py"],
+      "v3_phase": 6,
+      "status": "algorithm_only_pending_revalidation",
+      "permitted_reuse": "cohort-outcome comparison algorithm",
+      "required_change": "rebuild cohort using explicit ISO-NE membership and compatible capacity bases"
+    },
+    {
+      "id": "full_model_backtest",
+      "paths": ["src/grid_stress_test/backtest/full_model.py"],
+      "v3_phase": 10,
+      "status": "algorithm_only_pending_revalidation",
+      "permitted_reuse": "error-decomposition structure only",
+      "required_change": "use matched CELT/ICR/CSO historical vintages and block rolling-workbook leakage"
+    },
+    {
+      "id": "data_center_scenarios",
+      "paths": ["src/grid_stress_test/scenarios/data_center.py"],
+      "v3_phase": 7,
+      "status": "archived_non_input",
+      "permitted_reuse": "none as a substantive V3 input",
+      "required_change": "replace with generic ISO-NE large-load assumptions; use data-center label only when source-backed"
+    },
+    {
+      "id": "deterministic_adequacy_engine",
+      "paths": ["src/grid_stress_test/models/adequacy.py", "src/grid_stress_test/scenarios/runner.py"],
+      "v3_phase": 8,
+      "status": "algorithm_only_pending_revalidation",
+      "permitted_reuse": "pure arithmetic patterns after measure contracts are replaced",
+      "required_change": "replace generic firm-capacity arithmetic with reconciled ISO-NE ICR/CSO measures and not_assessable gates"
+    },
+    {
+      "id": "probabilistic_engine",
+      "paths": ["src/grid_stress_test/models/probabilistic.py", "src/grid_stress_test/scenarios/probabilistic_runner.py"],
+      "v3_phase": 9,
+      "status": "algorithm_only_pending_revalidation",
+      "permitted_reuse": "sampling and summary algorithms",
+      "required_change": "replace illustrative distributions, add calibration and convergence checks, and preserve conditional interpretation"
+    },
+    {
+      "id": "legacy_contract_models",
+      "paths": ["src/grid_stress_test/contracts/models.py", "src/grid_stress_test/contracts/enums.py", "src/grid_stress_test/contracts/validation.py"],
+      "v3_phase": 3,
+      "status": "requires_v3_refactor",
+      "permitted_reuse": "source-manifest and source-agnostic validation patterns",
+      "required_change": "replace PJM membership, timezone, region, capacity-measure, and result fields with V3 contracts"
+    },
+    {
+      "id": "legacy_reports_and_figures",
+      "paths": ["reports/tables", "reports/figures"],
+      "v3_phase": 11,
+      "status": "archived_non_input",
+      "permitted_reuse": "layout ideas only",
+      "required_change": "regenerate every substantive artifact from the frozen V3 analysis snapshot"
+    },
+    {
+      "id": "legacy_tests_and_fixtures",
+      "paths": ["tests/fixtures", "tests/test_adequacy.py", "tests/test_probabilistic.py"],
+      "v3_phase": 12,
+      "status": "regression_fixture_only",
+      "permitted_reuse": "software regression coverage clearly labeled as legacy/illustrative",
+      "required_change": "add V3 fixtures and ensure CI never treats legacy outputs as research findings"
+    },
+    {
+      "id": "cli",
+      "paths": ["src/grid_stress_test/cli.py"],
+      "v3_phase": 2,
+      "status": "requires_v3_refactor",
+      "permitted_reuse": "argument parsing structure",
+      "required_change": "make V3 acquisition defaults explicit and later provide one offline build command"
+    }
+  ]
+}

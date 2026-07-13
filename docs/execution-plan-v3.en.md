@@ -96,7 +96,7 @@ Completion record (2026-07-13):
   recorded evidence in `docs/v3-source-access-report.md`.
 - Performed no bulk acquisition; full downloads remain exclusively in Phase 2.
 
-## Phase 1 — V3 contracts and migration quarantine (`PENDING`)
+## Phase 1 — V3 contracts and migration quarantine (`COMPLETE`)
 
 - Create V3 scope, unit, claim, and data-contract files.
 - Create a V3 acceptance checklist, V1-to-V3 component map, and decision log.
@@ -107,6 +107,22 @@ Completion record (2026-07-13):
 
 Acceptance: automated tests reject PJM artifacts, PJM units, and V2 snapshot
 members in any V3 run; every reusable V1 component has an explicit V3 status.
+
+Completion record (2026-07-13):
+
+- Added machine-readable scope, unit, claim, time, failure, and normalized-table
+  contracts in `configs/v3_scope.json` and `configs/v3_data_contracts.json`.
+- Added `configs/v3_quarantine.json`; legacy configs, outputs, and snapshot path
+  patterns are explicitly archived/non-input.
+- Added the machine-readable component map, acceptance checklist, research
+  contract, component-map document, and append-only decision log.
+- Added a runtime V3 guard before acquisition and after snapshot verification.
+  It rejects legacy snapshot IDs/members, PJM/ERCOT sources, legacy capacity
+  terms, unknown artifacts, and EIA payloads whose respondent is not `ISNE`.
+- Fixed raw EIA acquisition to forward the configured respondent instead of
+  silently using the legacy default.
+- Full acquisition is still deferred to Phase 2; Phase 1 made no network calls
+  and created no V3 data snapshot.
 
 ## Phase 2 — One immutable V3 acquisition snapshot (`PENDING`)
 

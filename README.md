@@ -13,19 +13,26 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phase 0 is complete; Phase 1 is next.** All 19 frozen source members passed
-the outside-sandbox access gate. No bulk V3 data has been downloaded yet and no
-source-backed adequacy conclusion has been published.
+**V3 Phases 0-1 are complete; Phase 2 is next.** All 19 frozen source members
+passed the outside-sandbox access gate. ISO-NE scope, units, periods, claims,
+table contracts, and the legacy-input quarantine are now machine-enforced. No
+bulk V3 data has been downloaded yet and no source-backed adequacy conclusion
+has been published.
 
 See the [V3 execution plan](docs/execution-plan-v3.en.md),
 [frozen source registry](configs/v3_source_registry.json), and
-[source-access report](docs/v3-source-access-report.md).
+[source-access report](docs/v3-source-access-report.md). The formal boundary and
+failure rules are in the [V3 research contract](docs/v3-research-contract.md),
+with the current gates in the
+[V3 acceptance checklist](docs/v3-acceptance-checklist.md).
 
 ## Archived V2 prototype
 
 The V1/V2 implementation below is retained as development evidence. Its PJM
 configs, partial snapshots, illustrative reports, and terminology are not V3
-model inputs. Phase 1 will quarantine reusable components behind V3 contracts.
+model inputs. Phase 1 quarantines reusable components behind V3 contracts; their
+individual status is recorded in the
+[V3 component map](docs/v3-component-map.md).
 
 The previous V2 roadmap is in [docs/execution-plan.en.md](docs/execution-plan.en.md).
 The frozen V2 scope, unit rules, historical cutoffs, claim policy, and failure

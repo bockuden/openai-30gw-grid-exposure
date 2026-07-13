@@ -2,6 +2,7 @@
 
 from .models import AdequacyResult, GeneratorRecord, HourlyDemandRecord, ScenarioAssumption, SourceManifest
 from .validation import ContractValidationError
+from .v3 import V3ContractError
 
 __all__ = [
     "AdequacyResult",
@@ -10,4 +11,5 @@ __all__ = [
     "HourlyDemandRecord",
     "ScenarioAssumption",
     "SourceManifest",
+    "V3ContractError",
 ]

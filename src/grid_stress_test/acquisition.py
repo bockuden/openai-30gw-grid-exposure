@@ -1,4 +1,4 @@
-"""Registry-driven immutable acquisition snapshots for V2.
+"""Registry-driven immutable acquisition snapshots.
 
 Phase 2 is the only full-study workflow allowed to use the network.  This
 module deliberately stores source bytes before any parsing or normalization.
@@ -106,6 +106,14 @@ def acquire_snapshot(
     target_config = json.loads(targets_bytes)
     if target_config.get("registry_id") != registry.get("registry_id"):
         raise SnapshotIncompleteError("acquisition targets do not match the source registry id")
+    if str(registry.get("registry_id", "")).startswith("v3-"):
+        from grid_stress_test.contracts.v3 import validate_v3_registry_and_targets
+
+        validate_v3_registry_and_targets(
+            registry,
+            target_config,
+            snapshot_id=snapshot_id,
+        )
     target_by_id = target_config.get("artifacts", {})
     _validate_target_coverage(registry, target_by_id)
 
@@ -249,6 +257,10 @@ def verify_snapshot(index_path: Path, *, secret_values: Iterable[str] = ()) -> d
             member_total += 1
     if member_total != index.get("summary", {}).get("downloaded_members"):
         raise SnapshotIntegrityError("snapshot member count does not match summary")
+    if str(index.get("registry_id", "")).startswith("v3-"):
+        from grid_stress_test.contracts.v3 import validate_v3_snapshot_index
+
+        validate_v3_snapshot_index(index, snapshot_root=root)
     return index
 
 
@@ -333,6 +345,10 @@ def manual_acquisition_plan(
     target_config = json.loads(Path(targets_path).read_text(encoding="utf-8"))
     if target_config.get("registry_id") != registry.get("registry_id"):
         raise SnapshotIncompleteError("acquisition targets do not match the source registry id")
+    if str(registry.get("registry_id", "")).startswith("v3-"):
+        from grid_stress_test.contracts.v3 import validate_v3_registry_and_targets
+
+        validate_v3_registry_and_targets(registry, target_config)
     target_by_id = target_config.get("artifacts", {})
     _validate_target_coverage(registry, target_by_id)
     rows: list[dict[str, str]] = []
@@ -372,6 +388,7 @@ def _download_eia930(target: dict[str, Any]) -> DownloadResponse:
     payload = client.fetch_region_data(
         start=target["start"],
         end=target["end"],
+        respondent=target.get("respondent", "PJM"),
         data_types=tuple(target.get("data_types", ["D", "DF", "NG", "TI"])),
     )
     content = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -425,7 +442,11 @@ def _persist_member(
         "registered_url": target["url"],
         "final_url": _strip_query_secrets(response.final_url),
         "published_at": artifact.get("published_on"),
-        "publication_date_status": "registered" if artifact.get("published_on") else "not_provided_by_source_registry",
+        "publication_date_status": (
+            "registered"
+            if artifact.get("published_on")
+            else artifact.get("publication_date_status", "not_provided_by_source_registry")
+        ),
         "retrieved_at": retrieved_at,
         "sha256": digest,
         "content_length": len(response.content),

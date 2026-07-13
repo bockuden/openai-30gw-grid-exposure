@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "contract_id": "v3-iso-ne-research-contract-2026-07-13",
+  "region": {
+    "id": "ISO_NE_SYSTEM",
+    "operator": "ISO New England",
+    "demand_boundary": "ISO New England control-area coincident system demand; EIA-930 respondent ISNE is accepted only after reconciliation to an ISO-NE published series",
+    "capacity_boundary": "ISO-NE Forward Capacity Market system scope for one explicitly named Forward Capacity Auction and capacity commitment period",
+    "reporting_timezone": "America/New_York",
+    "eia930_respondent": "ISNE",
+    "excluded": [
+      "state-only aggregation as a system result",
+      "zonal or transmission-security adequacy claims",
+      "nodal congestion and dispatch",
+      "PJM, ERCOT, and CAISO inputs",
+      "generator membership inferred from state alone"
+    ]
+  },
+  "forward_horizon": {
+    "start_year": 2026,
+    "end_year": 2030,
+    "unsupported_year_policy": "not_assessable"
+  },
+  "time_contract": {
+    "summer_season": {
+      "label_pattern": "summer-YYYY",
+      "year_basis": "calendar year of the ISO-NE summer peak",
+      "source_definition_required": true
+    },
+    "winter_season": {
+      "label_pattern": "winter-YYYY-YYYY+1",
+      "year_basis": "winter start year and following calendar year",
+      "source_definition_required": true
+    },
+    "capacity_commitment_period": {
+      "label_pattern": "CCP YYYY-YYYY+1",
+      "start": "June 1 of the first year",
+      "end": "May 31 of the following year",
+      "required_keys": ["fca_number", "ccp_start_year", "ccp_end_year"]
+    },
+    "join_policy": "A calendar year, CELT target year, season, FCA number, and CCP are distinct keys and may be joined only through an explicit mapping table backed by the source workbook."
+  },
+  "historical_evaluations": [
+    {
+      "id": "V3-DEMAND-CELT-2023",
+      "kind": "seasonal_peak_forecast",
+      "forecast_artifacts": ["iso_ne_celt_2023", "iso_ne_forecast_data_2023"],
+      "targets": ["summer-2023", "winter-2023-2024"],
+      "strict_forecast_vintage": true,
+      "outcome_policy": "Later observations may be outcomes but never forecast features."
+    },
+    {
+      "id": "V3-DEMAND-CELT-2024",
+      "kind": "seasonal_peak_forecast",
+      "forecast_artifacts": ["iso_ne_celt_2024", "iso_ne_forecast_data_2024"],
+      "targets": ["summer-2024", "winter-2024-2025"],
+      "strict_forecast_vintage": true,
+      "outcome_policy": "Later observations may be outcomes but never forecast features."
+    },
+    {
+      "id": "V3-SUPPLY-2024-2026",
+      "kind": "generator_project_realization",
+      "source_artifact": "eia860m_2024_05",
+      "outcome_artifact": "eia860m_2026_05",
+      "strict_source_vintage": true,
+      "membership_policy": "Each included unit requires explicit ISO-NE membership evidence."
+    },
+    {
+      "id": "V3-FULL-HISTORICAL",
+      "kind": "end_to_end_adequacy",
+      "status": "not_assessable_pending_vintage_audit",
+      "required_truth": [
+        "dated CELT forecast vintage",
+        "matching dated ICR and related values",
+        "matching FCA or final CSO outcome",
+        "later observed demand outcome"
+      ],
+      "policy": "A rolling workbook retrieved later is not silently treated as a preserved pre-cutoff artifact."
+    }
+  ],
+  "measure_contracts": {
+    "coincident_peak_demand_mw": {
+      "unit": "MW",
+      "basis": "ISO-NE system coincident seasonal peak",
+      "compatible_with": ["same-boundary observed or forecast peak demand"]
+    },
+    "annual_energy_gwh": {
+      "unit": "GWh",
+      "basis": "annual system energy under the named CELT definition",
+      "compatible_with": ["same-boundary annual energy"]
+    },
+    "nameplate_mw": {
+      "unit": "MW nameplate",
+      "basis": "generator maximum nameplate rating",
+      "allowed_as_planning_capacity": false
+    },
+    "seasonal_capability_mw": {
+      "unit": "MW seasonal capability",
+      "basis": "EIA or ISO-NE capability under the named source definition",
+      "allowed_as_cso": false
+    },
+    "icr_mw": {
+      "unit": "MW ICR",
+      "basis": "ISO-NE Installed Capacity Requirement for one FCA/CCP"
+    },
+    "hqicc_mw": {
+      "unit": "MW HQICC",
+      "basis": "Hydro-Quebec Interconnection Capability Credits for the matching FCA/CCP"
+    },
+    "net_icr_mw": {
+      "unit": "MW net ICR",
+      "basis": "ISO-NE ICR minus matching HQICC under the published definition"
+    },
+    "representative_net_icr_mw": {
+      "unit": "MW representative net ICR",
+      "basis": "ISO-NE planning projection",
+      "allowed_as_actual_requirement": false
+    },
+    "cso_mw": {
+      "unit": "MW CSO",
+      "basis": "ISO-NE capacity supply obligation for one resource/FCA/CCP"
+    },
+    "capacity_requirement_surplus_mw": {
+      "unit": "MW",
+      "basis": "compatible system CSO total minus matching net ICR after documented import/HQICC reconciliation",
+      "requires_phase4_reconciliation": true
+    },
+    "screening_margin_fraction": {
+      "unit": "fraction",
+      "basis": "configured scenario screening metric with named numerator and denominator; not a blackout probability",
+      "requires_formula_id": true
+    }
+  },
+  "compatibility_rules": [
+    "Peak demand may be compared only with peak demand having the same system boundary, season, and definition.",
+    "Raw peak demand MW cannot be subtracted directly from ICR, net ICR, or CSO MW.",
+    "EIA nameplate or seasonal capability MW cannot populate ICR, net ICR, or CSO fields.",
+    "ICR, HQICC, net ICR, representative net ICR, and CSO remain separate measures.",
+    "CSO and net ICR may be compared only for the same FCA, CCP, system scope, auction state, and documented import/HQICC treatment.",
+    "Representative net ICR is a projection and cannot be labeled as an actual requirement or procured capacity.",
+    "NERC on-peak resources and reserve margins are context until an explicit bridge contract reconciles them to ISO-NE measures.",
+    "A generator enters the ISO-NE ledger only through explicit membership evidence; state location is insufficient.",
+    "A large-load increment is not called data-center load unless the source explicitly identifies that classification.",
+    "Calendar years, seasons, FCA numbers, and capacity commitment periods require an explicit mapping before a join."
+  ],
+  "claim_policy": {
+    "allowed": [
+      "A named scenario is above or below a declared screening threshold under stated sources and assumptions.",
+      "A reconciled official CSO total is above or below the matching official net ICR by a stated amount.",
+      "A historical forecast or project-realization evaluation has stated error under a declared source vintage.",
+      "A result is not_assessable because a named source, scope bridge, vintage, or compatible measure is missing."
+    ],
+    "prohibited": [
+      "ISO New England will experience a blackout.",
+      "Probability below a screening target equals probability of blackout or unserved energy.",
+      "One large-load class causes a future reliability event.",
+      "A generic large-load scenario is a data-center forecast without explicit source classification.",
+      "Illustrative fixture output is an ISO-NE finding.",
+      "Missing or unsupported years imply zero shortfall, safety, or absence of risk."
+    ]
+  },
+  "substantive_result_gate": {
+    "requires_v3_snapshot_id": true,
+    "requires_source_manifest_ids": true,
+    "requires_analysis_snapshot_id": true,
+    "requires_config_version": true,
+    "requires_source_cutoff": true,
+    "requires_scope_and_period_keys": true,
+    "requires_unit_compatibility": true,
+    "requires_assumption_classification": true,
+    "requires_nonillustrative_capacity_input": true,
+    "requires_reconciliation_status": "accepted"
+  },
+  "failure_conditions": [
+    "required source artifact is absent or fails checksum verification",
+    "source vintage is later than a historical cutoff",
+    "demand and capacity boundaries are not reconciled",
+    "season, FCA, CCP, units, or capacity bases are incompatible",
+    "ISO-NE generator membership is unresolved for a material unit",
+    "a rolling source cannot substantiate the claimed historical publication state",
+    "a material discrepancy remains unresolved",
+    "capacity input is illustrative or sensitivity-only where an official quantity is required"
+  ]
+}

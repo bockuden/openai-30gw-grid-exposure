@@ -57,3 +57,17 @@ The exact frozen inventory, executable URLs, and evidence are in
    values. V3 uses the native ISO-NE ICR/CSO terminology.
 4. No model conclusion is published until a complete V3 immutable snapshot
    exists.
+
+## Phase 1 quarantine
+
+The migration boundary is now executable rather than documentary only:
+
+- `configs/v3_quarantine.json` declares active V3 inputs and archived legacy
+  configs, outputs, and snapshot path patterns.
+- `configs/v3_scope.json` and `configs/v3_data_contracts.json` define the
+  permitted ISO-NE measures, periods, tables, and joins.
+- The runtime V3 guard runs before acquisition and after snapshot verification;
+  it rejects legacy snapshot IDs/members, PJM/ERCOT hosts and terms, unknown
+  artifacts, legacy capacity units, and non-`ISNE` EIA payloads.
+- Reusable code is not pre-approved: every component has an explicit status and
+  required change in `configs/v3_component_map.json`.

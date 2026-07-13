@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "contract_id": "v3-iso-ne-data-contracts-2026-07-13",
+  "scope_contract_id": "v3-iso-ne-research-contract-2026-07-13",
+  "contracts": {
+    "source_manifest": {
+      "primary_key": ["snapshot_id", "artifact_id", "member_id", "sha256"],
+      "required": ["snapshot_id", "registry_id", "artifact_id", "member_id", "registered_url", "final_url", "publication_date_status", "retrieved_at", "sha256", "content_length", "media_type", "format", "scope", "period", "units", "local_path", "availability"],
+      "rules": ["snapshot_id must start with v3-", "artifact_id must exist in the frozen V3 registry", "V1/V2/PJM/ERCOT snapshot members are prohibited"]
+    },
+    "hourly_system_demand": {
+      "primary_key": ["source_manifest_id", "respondent", "interval_end_utc", "revision_id"],
+      "required": ["respondent", "interval_end_local", "interval_end_utc", "reporting_timezone", "demand_mw", "revision_id", "source_manifest_id"],
+      "units": {"demand_mw": "MW-average derived from MWh in one hourly interval"},
+      "rules": ["respondent must equal ISNE", "local and UTC timestamps are both retained", "DST ambiguity and revisions are explicit"]
+    },
+    "celt_peak_forecast": {
+      "primary_key": ["source_manifest_id", "forecast_vintage", "region_id", "season", "target_year", "forecast_case"],
+      "required": ["forecast_vintage", "region_id", "season", "target_year", "forecast_case", "peak_mw", "peak_definition", "source_worksheet", "source_cells", "source_manifest_id"],
+      "units": {"peak_mw": "MW coincident or explicitly labeled non-coincident"},
+      "rules": ["season is summer or winter with the V3 label contract", "forecast and observation vintages are separate"]
+    },
+    "celt_energy_forecast": {
+      "primary_key": ["source_manifest_id", "forecast_vintage", "region_id", "target_year", "forecast_case"],
+      "required": ["forecast_vintage", "region_id", "target_year", "forecast_case", "energy_gwh", "energy_definition", "source_worksheet", "source_cells", "source_manifest_id"],
+      "units": {"energy_gwh": "GWh under the named CELT definition"}
+    },
+    "capacity_period_map": {
+      "primary_key": ["source_manifest_id", "fca_number", "ccp_start_year", "ccp_end_year"],
+      "required": ["fca_number", "capacity_commitment_period", "ccp_start_year", "ccp_end_year", "effective_start_date", "effective_end_date", "source_manifest_id"],
+      "rules": ["effective period is source-backed", "no join from calendar year to CCP without this table"]
+    },
+    "icr_related_values": {
+      "primary_key": ["source_manifest_id", "fca_number", "capacity_commitment_period", "calculation_stage", "region_id"],
+      "required": ["fca_number", "capacity_commitment_period", "calculation_stage", "region_id", "icr_mw", "hqicc_mw", "net_icr_mw", "value_status", "source_worksheet", "source_cells", "source_manifest_id"],
+      "optional": ["lsr_mw", "mcl_mw", "representative_net_icr_mw"],
+      "units": {"icr_mw": "MW ICR", "hqicc_mw": "MW HQICC", "net_icr_mw": "MW net ICR", "representative_net_icr_mw": "MW representative net ICR"},
+      "rules": ["actual and representative values use different value_status", "net ICR reconciliation is explicit"]
+    },
+    "fca_capacity_obligation": {
+      "primary_key": ["source_manifest_id", "fca_number", "capacity_commitment_period", "resource_id", "obligation_stage"],
+      "required": ["fca_number", "capacity_commitment_period", "resource_id", "resource_name", "capacity_zone", "resource_type", "obligation_stage", "cso_mw", "source_worksheet", "source_row", "source_manifest_id"],
+      "units": {"cso_mw": "MW CSO"},
+      "rules": ["resource-level CSO is not nameplate MW", "system totals retain included/excluded resource flags"]
+    },
+    "iso_ne_membership_crosswalk": {
+      "primary_key": ["source_manifest_id", "plant_id_eia", "generator_id", "effective_date"],
+      "required": ["plant_id_eia", "generator_id", "membership_status", "evidence_type", "evidence_value", "effective_date", "source_manifest_id"],
+      "allowed_membership_status": ["included", "excluded", "unresolved"],
+      "rules": ["state location alone is not membership evidence", "unresolved records cannot enter system capacity totals"]
+    },
+    "generator_vintage": {
+      "primary_key": ["source_manifest_id", "source_vintage_date", "plant_id_eia", "generator_id"],
+      "required": ["source_vintage_date", "plant_id_eia", "generator_id", "status", "technology", "nameplate_mw", "capacity_basis", "membership_status", "membership_crosswalk_id", "source_manifest_id"],
+      "optional": ["summer_capability_mw", "winter_capability_mw", "operating_date", "planned_operating_date", "retirement_date"],
+      "units": {"nameplate_mw": "MW nameplate", "summer_capability_mw": "MW summer capability", "winter_capability_mw": "MW winter capability"},
+      "rules": ["generator capacity fields cannot populate ICR, net ICR, or CSO columns"]
+    },
+    "resource_retirement": {
+      "primary_key": ["source_manifest_id", "resource_id", "request_or_bid_type", "capacity_commitment_period"],
+      "required": ["resource_id", "request_or_bid_type", "capacity_commitment_period", "status", "capacity_mw", "capacity_basis", "effective_date", "source_manifest_id"],
+      "rules": ["capacity basis is preserved", "request, bid, accepted retirement, and effective retirement are distinct states"]
+    },
+    "large_load_assumption": {
+      "primary_key": ["source_manifest_id", "scenario_id", "region_id", "target_year", "load_class"],
+      "required": ["scenario_id", "region_id", "target_year", "load_class", "incremental_peak_mw", "classification", "timing_rule", "realization_rule", "double_counting_rule", "source_manifest_id"],
+      "units": {"incremental_peak_mw": "MW coincident-peak increment or explicitly labeled proxy"},
+      "allowed_classification": ["official", "derived", "sensitivity_only"],
+      "rules": ["data_center label requires explicit source evidence", "sensitivity_only values cannot be presented as official forecasts"]
+    },
+    "nerc_resource_projection": {
+      "primary_key": ["source_manifest_id", "assessment_area", "season", "year", "resource_case"],
+      "required": ["assessment_area", "season", "year", "resource_case", "peak_demand_mw", "on_peak_resources_mw", "reserve_margin_fraction", "reference_margin_fraction", "extraction_method", "source_manifest_id"],
+      "units": {"peak_demand_mw": "MW", "on_peak_resources_mw": "MW on-peak under the NERC definition"},
+      "rules": ["context only until a documented bridge to ISO-NE measures exists"]
+    },
+    "analysis_snapshot": {
+      "primary_key": ["analysis_snapshot_id"],
+      "required": ["analysis_snapshot_id", "v3_acquisition_snapshot_id", "accepted_source_manifest_ids", "source_cutoff", "scope_contract_id", "data_contract_id", "reconciliation_status", "exclusions", "created_at"],
+      "rules": ["reconciliation_status must be accepted for substantive results", "the accepted source set is immutable"]
+    }
+  },
+  "permitted_joins": [
+    "CELT forecast to observed demand: identical region boundary, season definition, and target year; observation is not a forecast feature.",
+    "ICR related values to FCA obligations: identical FCA number, capacity commitment period, system scope, and documented calculation/obligation stage.",
+    "Generator vintage to membership crosswalk: plant ID, generator ID, and effective date covered by the evidence vintage.",
+    "Retirement tracker to capacity ledger: resource identity, capacity commitment period, status date, and capacity basis all reconcile.",
+    "Large-load assumption to demand scenario: identical region, target year, peak definition, and explicit double-counting rule.",
+    "Every normalized row joins to exactly one source manifest and every substantive result joins to one accepted analysis snapshot."
+  ],
+  "prohibited_joins": [
+    "Raw peak demand MW directly to ICR, net ICR, or CSO MW arithmetic.",
+    "EIA nameplate or capability MW into ISO-NE ICR, net ICR, or CSO columns.",
+    "Representative net ICR as actual ICR or procured CSO.",
+    "NERC on-peak resources as ISO-NE CSO without a bridge contract.",
+    "State geography as ISO-NE generator membership.",
+    "V1/V2 snapshot members, PJM artifacts, or legacy capacity units into any V3 table."
+  ]
+}
