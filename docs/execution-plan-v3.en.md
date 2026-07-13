@@ -1,0 +1,179 @@
+# ISO-NE Resource-Adequacy Stress Test — V3 Execution Plan
+
+## Status and decision record
+
+V3 replaces the active PJM V2 study boundary with ISO New England (ISO-NE).
+The reason is reproducibility: PJM public sources were unavailable from multiple
+networks (DNS/HTTP 403), and the same preflight found ERCOT CDR sources returned
+HTTP 403. V2 code, documents, and partial snapshots are historical evidence only
+and are prohibited from V3 model inputs.
+
+**Research question:** Under documented ISO-NE load-growth, resource-availability,
+and project-realization scenarios, when does the planning-capacity margin fall
+below a declared threshold between 2026 and 2030?
+
+This is a scenario analysis, not a blackout forecast or a replacement for ISO-NE,
+NERC, utility, or regulator studies.
+
+## Non-negotiable rules
+
+1. Boundary is the ISO-NE control area / explicitly matched FCM scope.
+2. Native terms stay native: ICR, CSO, FCA, and ISO-NE capacity values are never
+   relabeled as PJM UCAP, BRA, or FRR.
+3. Every model number must trace to a V3 snapshot member, field, vintage, unit,
+   scope, and transformation.
+4. National data-center energy figures never become ISO-NE coincident peak MW.
+5. No phase after acquisition may access the network.
+6. An unavailable or incompatible source makes the affected result
+   `not_assessable`; it is never replaced by an invented value.
+
+## Phase 0 — Source-access gate and V3 registry (`IN PROGRESS`)
+
+Create `configs/v3_source_registry.json` and
+`configs/v3_acquisition_targets.json`. Each candidate must have a direct HTTPS
+URL, source-page URL, format, publication date, scope, units, extraction fields,
+and required/context status.
+
+Required source families:
+
+- EIA-930 hourly ISO-NE respondent data, 2020–2025.
+- EIA-860 annual and monthly generator vintages used solely for unit-level
+  reconciliation; ISO-NE membership must be explicit.
+- ISO-NE CELT forecast workbooks for 2023, 2024, 2025, and 2026.
+- ISO-NE forecast-data workbooks for the same vintages where CELT does not carry
+  the required field.
+- ISO-NE Installed Capacity Requirement / related-values material for relevant
+  capacity commitment periods.
+- ISO-NE FCM capacity-supply-obligation and auction-result material.
+- ISO-NE capacity/outlook reports for dated resource availability and retirement
+  interpretation.
+- ISO-NE large-load treatment, if published; otherwise only labeled
+  sensitivity-only load increments.
+- NERC LTRA as context only.
+
+For **every direct artifact URL**, run outside the sandbox:
+
+```powershell
+curl.exe -L -sS --fail --max-time 90 -o NUL -w "%{http_code} %{content_type}\n" <URL>
+```
+
+Acceptance:
+
+- HTTP 200 and expected content type; download a representative byte stream and
+  verify PDF (`%PDF`) or XLSX/ZIP (`PK`) signature.
+- At least two historical CELT vintages and one current vintage are accessible.
+- At least one accessible ICR/related-values source and one accessible CSO/FCA
+  outcome source cover a common capacity commitment period.
+- The exact URL list is committed before any bulk acquisition.
+
+## Phase 1 — V3 contracts and migration quarantine (`PENDING`)
+
+- Create V3 scope, unit, claim, and data-contract files.
+- Define ISO-NE demand boundary, ICR/CSO capacity boundary, seasonal labels,
+  capacity commitment periods, and permitted joins.
+- Mark all V2 PJM configs and raw snapshot paths as archived/non-input.
+- Update README and English/Russian V3 plans.
+
+Acceptance: automated tests reject PJM artifacts, PJM units, and V2 snapshot
+members in any V3 run.
+
+## Phase 2 — One immutable V3 acquisition snapshot (`PENDING`)
+
+- Adapt the acquisition CLI to accept V3 registry/target defaults.
+- Download every preflight-approved artifact once into
+  `data/raw/snapshots/v3-YYYY-MM-DD/`.
+- Store each member's checksum, final URL, retrieval time, source vintage, scope,
+  units, and local path.
+- Cache by SHA-256; resume only byte-verified partial members.
+- Fail the snapshot when any required artifact fails or returns an HTML block page.
+
+Acceptance: a complete V3 index exists; a clean clone can verify it offline;
+partial directories are not model inputs.
+
+## Phase 3 — Offline normalization into SQLite (`PENDING`)
+
+- Parse EIA-930 ISO-NE hourly demand and retain local/UTC timestamps.
+- Normalize CELT and forecast-data worksheets into seasonal peak and annual
+  energy forecast tables with a source-vintage key.
+- Normalize ICR, CSO, auction, and capacity-outlook fields without collapsing
+  their distinct capacity bases.
+- Store lineage from every normalized row to snapshot member and worksheet/cell.
+
+Acceptance: all required tables reconcile to their raw artifacts; unknown unit
+or scope mappings fail loudly.
+
+## Phase 4 — Quality control and boundary reconciliation (`PENDING`)
+
+- Check hourly gaps, duplicates, DST transitions, revisions, and outliers.
+- Compare EIA-930 ISO-NE peaks to ISO-NE published values; document rather than
+  silently correct boundary differences.
+- Reconcile CELT forecast vintage, target year, seasonal definition, ICR, and
+  CSO scope before any adequacy calculation.
+
+Acceptance: a published reconciliation report lists all material differences and
+their treatment.
+
+## Phase 5 — Leakage-safe demand backtests (`PENDING`)
+
+- Use CELT 2023 and 2024 as historical cutoffs and later published/observed data
+  only as outcomes.
+- Benchmark seasonal naive, seasonal mean, and trend baselines against official
+  forecast vintages.
+- Report MAE, RMSE, MAPE, signed bias, peak-timing error, coverage, and missing
+  information.
+
+Acceptance: no post-cutoff observation or revision enters a forecast feature.
+
+## Phase 6 — ISO-NE capacity ledger and supply backtest (`PENDING`)
+
+- Build one ledger per capacity commitment period: ICR/related values, CSOs,
+  observed resource status, planned additions, retirements, and explicitly
+  qualified imports.
+- Keep ICR, CSO, nameplate MW, seasonal capability, and any resource credit as
+  separate fields until an official conversion is documented.
+- Backtest project realization using dated EIA/ISO-NE vintages.
+
+Acceptance: at least one common capacity commitment period reconciles to an
+official ISO-NE total; no nameplate total is presented as planning capacity.
+
+## Phase 7 — Large-load sensitivities (`PENDING`)
+
+- Extract ISO-NE-published large-load assumptions if available.
+- Otherwise model low/base/high increments as sensitivity-only assumptions with
+  no data-center attribution.
+- Specify timing, load shape, realization, and double-counting controls.
+
+Acceptance: every scenario parameter is source-backed or explicitly labeled
+`sensitivity_only`.
+
+## Phase 8 — Deterministic adequacy scenarios (`PENDING`)
+
+- Calculate seasonal demand, compatible capacity, margin, target shortfall, and
+  `not_assessable` status for 2026–2030.
+- Publish low/base/high scenario tables and component waterfalls.
+
+## Phase 9 — Probabilistic stress test (`PENDING`)
+
+- Add distributions only to uncertainties supported by Phase 6/7 evidence.
+- Use a fixed seed, calibration checks, probability below target, expected
+  shortfall, p95 shortfall, and tornado sensitivity.
+
+## Phase 10 — Historical end-to-end backtest (`PENDING`)
+
+- Freeze a past CELT/ICR/CSO vintage, reproduce the then-available view, and
+  compare with later outcomes.
+- Report errors separately for demand, capacity, project timing, and margin.
+
+## Phase 11 — Research package (`PENDING`)
+
+- Write methodology, data dictionary, limitations, and a source inventory.
+- Produce four reproducible figures: observed/forecast peaks, capacity waterfall,
+  year-by-scenario margin heatmap, and sensitivity chart.
+- State clearly that V3 is an ISO-NE scenario analysis, not an operational forecast.
+
+## Phase 12 — Release gate (`PENDING`)
+
+- Run all tests offline; CI must not download data or need an API key.
+- Verify complete snapshot, regeneration commands, licenses, README, and clean
+  clone instructions.
+- Pin the repository only after the first complete V3 run and results exist.
