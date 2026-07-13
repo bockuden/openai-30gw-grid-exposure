@@ -6,16 +6,18 @@ into an ISO-NE capacity-market measure.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import json
 from pathlib import Path
 import sqlite3
-from zoneinfo import ZoneInfo
 import re
 
 from openpyxl import load_workbook
 
-ISO_NE_TZ = ZoneInfo("America/New_York")
+# EIA-930's `period` series includes a spring-forward 02:00 label. It therefore
+# cannot be interpreted as an IANA civil-time sequence; treat the source label
+# as its reported fixed EST clock and retain that interpretation in every row.
+EIA930_REPORTED_TZ = timezone(timedelta(hours=-5), name="EST")
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -74,6 +76,12 @@ CREATE TABLE resource_retirement (
  capacity_mw REAL NOT NULL, capacity_basis TEXT NOT NULL, effective_date TEXT, source_worksheet TEXT NOT NULL, source_row INTEGER NOT NULL,
  PRIMARY KEY(source_manifest_id, resource_id, request_or_bid_type, capacity_commitment_period)
 );
+CREATE TABLE analysis_snapshot (
+ analysis_snapshot_id TEXT PRIMARY KEY, v3_acquisition_snapshot_id TEXT NOT NULL,
+ accepted_source_manifest_ids TEXT NOT NULL, source_cutoff TEXT NOT NULL,
+ scope_contract_id TEXT NOT NULL, data_contract_id TEXT NOT NULL,
+ reconciliation_status TEXT NOT NULL, exclusions TEXT NOT NULL, created_at TEXT NOT NULL
+);
 """
 
 def _cell(ws, row: int, col: int) -> str:
@@ -100,18 +108,14 @@ def _insert_manifest(conn: sqlite3.Connection, snapshot_root: Path, member: dict
 
 def _normalize_eia_demand(conn, root: Path, member: dict) -> int:
     rows = json.loads((root / member["local_path"]).read_text(encoding="utf-8"))["response"]["data"]
-    records=[]; local_occurrences={}
+    records=[]
     for row_no, row in enumerate(rows, 1):
         if row.get("respondent") != "ISNE" or row.get("type") != "D": continue
         if row.get("value-units") != "megawatthours": raise ValueError("EIA-930 demand must be hourly megawatthours")
         if row.get("value") is None: continue
-        naive = datetime.strptime(row["period"], "%Y-%m-%dT%H")
-        key=naive.isoformat(); fold=local_occurrences.get(key, 0); local_occurrences[key]=fold+1
-        # EIA's historical response has no UTC field. Preserve a repeated fall-back
-        # local hour with PEP 495 fold so the two intervals remain distinguishable.
-        local = naive.replace(tzinfo=ISO_NE_TZ, fold=fold)
+        local = datetime.strptime(row["period"], "%Y-%m-%dT%H").replace(tzinfo=EIA930_REPORTED_TZ)
         records.append((member["source_manifest_id"], "ISNE", local.isoformat(), local.astimezone(timezone.utc).isoformat(),
-                        "America/New_York", float(row["value"]), f"source-row-{row_no}", row_no))
+                        "EIA-reported EST (UTC-05:00)", float(row["value"]), f"source-row-{row_no}", row_no))
     conn.executemany("INSERT INTO hourly_system_demand VALUES (?,?,?,?,?,?,?,?)", records)
     return len(records)
 

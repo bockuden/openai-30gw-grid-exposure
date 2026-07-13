@@ -40,6 +40,10 @@ def main() -> None:
     normalize_v3 = commands.add_parser("normalize-v3", help="normalize a frozen V3 ISO-NE snapshot offline into SQLite")
     normalize_v3.add_argument("index", type=Path, help="path to snapshot-index.json")
     normalize_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    qc_v3 = commands.add_parser("quality-control-v3", help="run offline V3 quality control and freeze its reconciliation snapshot")
+    qc_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    qc_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    qc_v3.add_argument("--analysis-snapshot-id", default="v3-analysis-2026-07-13-qc1")
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -100,6 +104,10 @@ def main() -> None:
         from grid_stress_test.storage.v3_sqlite import normalize_v3_snapshot
 
         print(json.dumps(normalize_v3_snapshot(args.index, args.database_path), indent=2))
+    elif args.command == "quality-control-v3":
+        from grid_stress_test.quality.v3 import run_v3_quality_control
+
+        print(json.dumps(run_v3_quality_control(args.database_path, args.output_dir, analysis_snapshot_id=args.analysis_snapshot_id), indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 

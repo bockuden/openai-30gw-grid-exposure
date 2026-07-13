@@ -45,6 +45,20 @@ peaks/energy, ICR values, FCA obligations, and the retirement tracker. Sources
 without a safe bridge are explicitly marked `deferred`, never silently converted
 to capacity-market quantities.
 
+## V3 quality control
+
+After normalization, freeze the quality-control reconciliation snapshot:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli quality-control-v3 `
+  --database-path data/processed/v3_iso_ne.sqlite `
+  --output-dir reports/tables
+```
+
+This reports gaps, duplicates, fixed-EST timestamp treatment, outliers, and the
+documented EIA-930/CELT boundary difference. It does not authorize adequacy
+arithmetic until the later capacity-ledger phase.
+
 ## V3 acquisition
 
 Phase 2 uses one complete, checksummed ISO-NE snapshot. With `EIA_API_KEY` in

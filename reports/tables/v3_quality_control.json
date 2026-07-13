@@ -1,0 +1,80 @@
+{
+  "analysis_snapshot_id": "v3-analysis-2026-07-13-qc1",
+  "v3_acquisition_snapshot_id": "v3-2026-07-13",
+  "created_at": "2026-07-13T15:59:36.344054+00:00",
+  "checks": {
+    "hourly_rows": 52603,
+    "duplicate_utc_intervals": 0,
+    "utc_gap_count": 4,
+    "dst_repeated_local_labels": 0,
+    "six_sigma_outliers": 0,
+    "annual_eia930_calendar_maxima_mw": [
+      {
+        "year": "2020",
+        "peak_mw": 24697.0
+      },
+      {
+        "year": "2021",
+        "peak_mw": 25101.0
+      },
+      {
+        "year": "2022",
+        "peak_mw": 24233.0
+      },
+      {
+        "year": "2023",
+        "peak_mw": 23475.0
+      },
+      {
+        "year": "2024",
+        "peak_mw": 24255.0
+      },
+      {
+        "year": "2025",
+        "peak_mw": 25898.0
+      }
+    ]
+  },
+  "boundary_reconciliation": {
+    "year": 2025,
+    "eia930_calendar_max_mw": 25898.0,
+    "celt_published_summer_peak_mw": 25187.0,
+    "difference_mw": 711.0,
+    "difference_fraction_of_celt": 0.028228848215349187,
+    "treatment": "Not joined or substituted: calendar maximum and CELT seasonal peak use different published definitions until Phase 5 documents an outcome bridge."
+  },
+  "capacity_scope": {
+    "icr_rows": 18,
+    "fca_resource_rows": 7376,
+    "treatment": "Measures are stored separately; no adequacy arithmetic has been performed."
+  },
+  "reconciliation_status": "accepted_with_exclusions",
+  "accepted_source_manifest_ids": [
+    "v3-2026-07-13:eia860_annual_2023:eia860_2023:1447e23e608b",
+    "v3-2026-07-13:eia860_annual_2024:eia860_2024:0aaae04812cd",
+    "v3-2026-07-13:eia860m_2024_05:eia860m_2024_05:8086aaefdff5",
+    "v3-2026-07-13:eia860m_2026_05:eia860m_2026_05:46ff71d90723",
+    "v3-2026-07-13:eia930_isne_hourly_2020_2025:isne_hourly_2020_2025:7eea6c38ccf0",
+    "v3-2026-07-13:iso_ne_celt_2023:workbook:f880b728c7db",
+    "v3-2026-07-13:iso_ne_celt_2024:workbook:f40148de7196",
+    "v3-2026-07-13:iso_ne_celt_2025:workbook:3c4ed6ac549b",
+    "v3-2026-07-13:iso_ne_celt_2026:workbook:f799af42cce1",
+    "v3-2026-07-13:iso_ne_fca_obligations:workbook:d3898f3fef68",
+    "v3-2026-07-13:iso_ne_forecast_data_2023:workbook:814fbf0a77c9",
+    "v3-2026-07-13:iso_ne_forecast_data_2024:workbook:43b7334c53e8",
+    "v3-2026-07-13:iso_ne_forecast_data_2025:workbook:f6616c37bb04",
+    "v3-2026-07-13:iso_ne_forecast_data_2026:workbook:73de1ec7bc68",
+    "v3-2026-07-13:iso_ne_historical_icr_values:workbook:2b54e8b5b4fd",
+    "v3-2026-07-13:iso_ne_large_loads_2026:report:1e6957c4d60d",
+    "v3-2026-07-13:iso_ne_representative_net_icr:workbook:8b3069c07a76",
+    "v3-2026-07-13:iso_ne_retirement_tracker:workbook:350754325870",
+    "v3-2026-07-13:nerc_ltra_2025:report:a3217a96b26f"
+  ],
+  "exclusions": [
+    "EIA-930 demand is accepted for interval-quality checks and later observed outcomes only; it is not substituted for CELT seasonal coincident peak.",
+    "Deferred source members cannot enter substantive capacity or load calculations.",
+    "No CSO-versus-net-ICR arithmetic is accepted until Phase 6 documents matching FCA, CCP, scope, and HQICC treatment."
+  ],
+  "scope_contract_id": "v3-iso-ne-research-contract-2026-07-13",
+  "data_contract_id": "v3-iso-ne-data-contracts-2026-07-13"
+}

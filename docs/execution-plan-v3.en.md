@@ -166,13 +166,13 @@ or scope mappings fail loudly.
 
 Completed with the separate `data/processed/v3_iso_ne.sqlite` database and the
 offline `normalize-v3` CLI. The initial snapshot imports all 19 manifests, 52,603
-ISNE demand intervals, 88 CELT seasonal peaks, CELT annual energy rows, 18
+ISNE demand intervals, 132 CELT seasonal peaks, CELT annual energy rows, 18
 FCA/ICR period mappings, 7,376 FCA resource records, and 365 retirement records.
 Every imported workbook value retains worksheet and cell/row lineage. Eleven
 members remain explicitly `deferred` for their dedicated later phase rather than
 being assigned an invented capacity basis.
 
-## Phase 4 — Quality control and boundary reconciliation (`PENDING`)
+## Phase 4 — Quality control and boundary reconciliation (`COMPLETE`)
 
 - Check hourly gaps, duplicates, DST transitions, revisions, and outliers.
 - Compare EIA-930 ISO-NE peaks to ISO-NE published values; document rather than
@@ -184,6 +184,16 @@ being assigned an invented capacity basis.
 
 Acceptance: a published reconciliation report lists all material differences and
 their treatment; later phases consume only the frozen analysis snapshot.
+
+Completed offline through `quality-control-v3`. It freezes
+`v3-analysis-2026-07-13-qc1` in the V3 SQLite database and writes the
+reconciliation report to `reports/tables/v3_quality_control.{md,json}`. The
+audit found 52,603 rows, no duplicate UTC intervals, four source-hour gaps, and
+no six-sigma outliers. EIA-930's fixed-EST period labels are preserved as such;
+they are not silently treated as an IANA DST civil-time series. The 2025 EIA
+calendar maximum (25,898 MW) differs from CELT's published 2025 summer peak
+(25,187 MW) by 711 MW (2.82%); they remain separate measures. The snapshot is
+accepted with exclusions for QC/backtest work only, not for adequacy arithmetic.
 
 ## Phase 5 — Leakage-safe demand backtests (`PENDING`)
 
