@@ -37,6 +37,9 @@ def main() -> None:
     manual_plan.add_argument("--targets", type=Path, default=Path("configs/v3_acquisition_targets.json"))
     verify = commands.add_parser("verify-snapshot", help="verify all files in an immutable snapshot")
     verify.add_argument("index", type=Path)
+    normalize_v3 = commands.add_parser("normalize-v3", help="normalize a frozen V3 ISO-NE snapshot offline into SQLite")
+    normalize_v3.add_argument("index", type=Path, help="path to snapshot-index.json")
+    normalize_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -93,6 +96,10 @@ def main() -> None:
 
         index = verify_snapshot(args.index)
         print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
+    elif args.command == "normalize-v3":
+        from grid_stress_test.storage.v3_sqlite import normalize_v3_snapshot
+
+        print(json.dumps(normalize_v3_snapshot(args.index, args.database_path), indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 

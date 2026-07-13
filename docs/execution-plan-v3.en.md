@@ -152,7 +152,7 @@ Completion record (2026-07-13):
 - The snapshot index, manifests, raw files, cache, and `.env` remain ignored by
   Git. The tracked run record is `docs/v3-acquisition-run.md`.
 
-## Phase 3 — Offline normalization into SQLite (`PENDING`)
+## Phase 3 — Offline normalization into SQLite (`COMPLETE`)
 
 - Parse EIA-930 ISO-NE hourly demand and retain local/UTC timestamps.
 - Normalize CELT and forecast-data worksheets into seasonal peak and annual
@@ -163,6 +163,14 @@ Completion record (2026-07-13):
 
 Acceptance: all required tables reconcile to their raw artifacts; unknown unit
 or scope mappings fail loudly.
+
+Completed with the separate `data/processed/v3_iso_ne.sqlite` database and the
+offline `normalize-v3` CLI. The initial snapshot imports all 19 manifests, 52,603
+ISNE demand intervals, 88 CELT seasonal peaks, CELT annual energy rows, 18
+FCA/ICR period mappings, 7,376 FCA resource records, and 365 retirement records.
+Every imported workbook value retains worksheet and cell/row lineage. Eleven
+members remain explicitly `deferred` for their dedicated later phase rather than
+being assigned an invented capacity basis.
 
 ## Phase 4 — Quality control and boundary reconciliation (`PENDING`)
 

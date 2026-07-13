@@ -13,7 +13,7 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phases 0-2 are complete; Phase 3 is next.** All 19 frozen source members
+**V3 Phases 0-3 are complete.** All 19 frozen source members
 were downloaded into the complete immutable snapshot `v3-2026-07-13` and
 verified offline. ISO-NE scope, units, periods, claims, table contracts, and the
 legacy-input quarantine are machine-enforced. No source-backed adequacy
@@ -27,6 +27,23 @@ with the current gates in the
 [V3 acceptance checklist](docs/v3-acceptance-checklist.md). See the
 [first acquisition run](docs/v3-acquisition-run.md) for the accepted raw
 snapshot record.
+
+## V3 offline normalization
+
+Phase 3 runs without network access. It builds a separate ISO-NE SQLite database
+from the verified immutable snapshot and retains source-member plus worksheet/cell
+lineage:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli normalize-v3 `
+  data/raw/snapshots/v3-2026-07-13/snapshot-index.json `
+  --database-path data/processed/v3_iso_ne.sqlite
+```
+
+The command rejects non-V3 snapshots. It normalizes ISNE EIA-930 demand, CELT
+peaks/energy, ICR values, FCA obligations, and the retirement tracker. Sources
+without a safe bridge are explicitly marked `deferred`, never silently converted
+to capacity-market quantities.
 
 ## V3 acquisition
 
