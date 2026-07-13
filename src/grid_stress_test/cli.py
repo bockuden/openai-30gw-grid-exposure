@@ -44,6 +44,12 @@ def main() -> None:
     qc_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
     qc_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
     qc_v3.add_argument("--analysis-snapshot-id", default="v3-analysis-2026-07-13-qc1")
+    demand_bt_v3 = commands.add_parser("demand-backtest-v3", help="run V3 leakage-safe demand backtests against preserved CELT vintages")
+    demand_bt_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    demand_bt_v3.add_argument("--registry-path", type=Path, default=Path("configs/v3_source_registry.json"))
+    demand_bt_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    demand_bt_v3.add_argument("--forecast-vintage", action="append", dest="forecast_vintages", help="repeat for each CELT vintage to include; default is 2023 and 2024")
+    demand_bt_v3.add_argument("--min-coverage-ratio", type=float, default=0.98)
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -108,6 +114,18 @@ def main() -> None:
         from grid_stress_test.quality.v3 import run_v3_quality_control
 
         print(json.dumps(run_v3_quality_control(args.database_path, args.output_dir, analysis_snapshot_id=args.analysis_snapshot_id), indent=2))
+    elif args.command == "demand-backtest-v3":
+        from grid_stress_test.backtest.v3_demand import run_v3_demand_backtest, write_v3_demand_backtest_outputs, write_v3_mae_chart
+
+        rows, summary = run_v3_demand_backtest(
+            args.database_path,
+            registry_path=args.registry_path,
+            forecast_vintages=tuple(args.forecast_vintages or ("2023", "2024")),
+            min_coverage_ratio=args.min_coverage_ratio,
+        )
+        rows_path, summary_path, report_path = write_v3_demand_backtest_outputs(rows, summary, output_dir=args.output_dir)
+        chart_path = write_v3_mae_chart(summary, path=args.output_dir.parent / "figures" / "v3_demand_backtest_mae.svg")
+        print(json.dumps({"rows_path": str(rows_path), "summary_path": str(summary_path), "report_path": str(report_path), "chart_path": str(chart_path)}, indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 

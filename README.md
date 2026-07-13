@@ -13,11 +13,12 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phases 0-3 are complete.** All 19 frozen source members
+**V3 Phases 0-5 are complete.** All 19 frozen source members
 were downloaded into the complete immutable snapshot `v3-2026-07-13` and
 verified offline. ISO-NE scope, units, periods, claims, table contracts, and the
-legacy-input quarantine are machine-enforced. No source-backed adequacy
-conclusion has been published.
+legacy-input quarantine are machine-enforced. Offline normalization, quality
+control, and the leakage-safe demand backtest are complete. No source-backed
+adequacy conclusion has been published.
 
 See the [V3 execution plan](docs/execution-plan-v3.en.md),
 [frozen source registry](configs/v3_source_registry.json), and
@@ -58,6 +59,23 @@ After normalization, freeze the quality-control reconciliation snapshot:
 This reports gaps, duplicates, fixed-EST timestamp treatment, outliers, and the
 documented EIA-930/CELT boundary difference. It does not authorize adequacy
 arithmetic until the later capacity-ledger phase.
+
+## V3 demand backtest
+
+Phase 5 evaluates preserved CELT 2023 and 2024 vintages against post-cutoff
+EIA-930 seasonal proxy outcomes:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli demand-backtest-v3 `
+  --database-path data/processed/v3_iso_ne.sqlite `
+  --output-dir reports/tables
+```
+
+The command writes machine-readable rows plus a markdown summary and SVG chart.
+The current observed window contains 8 eligible target seasons, all completed
+without leakage. The outcome bridge remains explicit and limited:
+official CELT peaks are compared against EIA-930 seasonal proxy outcomes only.
+See [docs/demand-backtest.md](docs/demand-backtest.md).
 
 ## V3 acquisition
 

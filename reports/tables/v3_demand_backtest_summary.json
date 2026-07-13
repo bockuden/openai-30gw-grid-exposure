@@ -1,0 +1,110 @@
+{
+  "study_boundary": "ISO_NE_SYSTEM",
+  "forecast_vintages": [
+    "2023",
+    "2024"
+  ],
+  "cutoff_basis": "registry_published_on_end_of_day_utc",
+  "outcome_bridge_status": "proxy_only_eia930_seasonal_peak",
+  "min_coverage_ratio": 0.98,
+  "eligibility": {
+    "eligible_official_targets": 8,
+    "completed_proxy_targets": 8,
+    "proxy_target_coverage_ratio": 1.0,
+    "pre_cutoff_excluded_targets": 4,
+    "post_observation_window_excluded_targets": 32,
+    "missing_proxy_outcomes": 0,
+    "baseline_unavailable_rows": 0
+  },
+  "decision": {
+    "status": "accepted_with_proxy_only_exclusions",
+    "statement": "Leakage-safe demand backtest is complete for preserved CELT vintages against EIA-930 seasonal proxy outcomes. It is not yet an adequacy-grade official-vs-official validation."
+  },
+  "metrics": [
+    {
+      "evaluator_id": "linear_trend",
+      "season": "summer",
+      "comparison_count": 5,
+      "mae_mw": 2244.9800000000005,
+      "rmse_mw": 2647.033305797266,
+      "mape_pct": 9.0407406705725,
+      "bias_mw": -1471.7800000000002,
+      "mean_peak_timing_error_hours": 316.8
+    },
+    {
+      "evaluator_id": "linear_trend",
+      "season": "winter",
+      "comparison_count": 3,
+      "mae_mw": 1164.6666666666667,
+      "rmse_mw": 1236.2229437551573,
+      "mape_pct": 6.159973312188818,
+      "bias_mw": 543.6666666666666,
+      "mean_peak_timing_error_hours": 184.0
+    },
+    {
+      "evaluator_id": "naive_last_season",
+      "season": "summer",
+      "comparison_count": 5,
+      "mae_mw": 1846.6,
+      "rmse_mw": 2171.518685160227,
+      "mape_pct": 7.479664346768719,
+      "bias_mw": -1065.4,
+      "mean_peak_timing_error_hours": 316.8
+    },
+    {
+      "evaluator_id": "naive_last_season",
+      "season": "winter",
+      "comparison_count": 3,
+      "mae_mw": 870.0,
+      "rmse_mw": 1028.9395835843166,
+      "mape_pct": 4.589921815470052,
+      "bias_mw": -63.333333333333336,
+      "mean_peak_timing_error_hours": 272.0
+    },
+    {
+      "evaluator_id": "official_celt",
+      "season": "summer",
+      "comparison_count": 5,
+      "mae_mw": 2079.2,
+      "rmse_mw": 2455.0651315189175,
+      "mape_pct": 8.804270727146008,
+      "bias_mw": 2079.2,
+      "mean_peak_timing_error_hours": null
+    },
+    {
+      "evaluator_id": "official_celt",
+      "season": "winter",
+      "comparison_count": 3,
+      "mae_mw": 3019.0,
+      "rmse_mw": 3072.264148799709,
+      "mape_pct": 15.876163460466664,
+      "bias_mw": 3019.0,
+      "mean_peak_timing_error_hours": null
+    },
+    {
+      "evaluator_id": "seasonal_mean",
+      "season": "summer",
+      "comparison_count": 5,
+      "mae_mw": 1207.5,
+      "rmse_mw": 1466.9193314562326,
+      "mape_pct": 4.994467448609016,
+      "bias_mw": -79.9,
+      "mean_peak_timing_error_hours": 316.8
+    },
+    {
+      "evaluator_id": "seasonal_mean",
+      "season": "winter",
+      "comparison_count": 3,
+      "mae_mw": 620.0,
+      "rmse_mw": 683.3861768185443,
+      "mape_pct": 3.2877152736209316,
+      "bias_mw": 46.666666666666664,
+      "mean_peak_timing_error_hours": 184.0
+    }
+  ],
+  "limitations": [
+    "Official CELT seasonal peaks and EIA-930 seasonal proxy outcomes remain different published measures.",
+    "Cutoffs use registry published_on dates at end-of-day UTC because the frozen registry records dates, not intraday publication timestamps.",
+    "Targets without a full post-cutoff EIA proxy outcome remain missing rather than imputed."
+  ]
+}

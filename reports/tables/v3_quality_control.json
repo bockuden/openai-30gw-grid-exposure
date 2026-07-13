@@ -1,7 +1,7 @@
 {
   "analysis_snapshot_id": "v3-analysis-2026-07-13-qc1",
   "v3_acquisition_snapshot_id": "v3-2026-07-13",
-  "created_at": "2026-07-13T15:59:36.344054+00:00",
+  "created_at": "2026-07-13T19:39:26.769635+00:00",
   "checks": {
     "hourly_rows": 52603,
     "duplicate_utc_intervals": 0,
@@ -41,7 +41,7 @@
     "celt_published_summer_peak_mw": 25187.0,
     "difference_mw": 711.0,
     "difference_fraction_of_celt": 0.028228848215349187,
-    "treatment": "Not joined or substituted: calendar maximum and CELT seasonal peak use different published definitions until Phase 5 documents an outcome bridge."
+    "treatment": "Not joined or substituted: calendar maximum and CELT seasonal peak use different published definitions. Phase 5 documents a proxy-only bridge for backtesting, not an official outcome substitution."
   },
   "capacity_scope": {
     "icr_rows": 18,

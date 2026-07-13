@@ -195,7 +195,7 @@ calendar maximum (25,898 MW) differs from CELT's published 2025 summer peak
 (25,187 MW) by 711 MW (2.82%); they remain separate measures. The snapshot is
 accepted with exclusions for QC/backtest work only, not for adequacy arithmetic.
 
-## Phase 5 — Leakage-safe demand backtests (`PENDING`)
+## Phase 5 — Leakage-safe demand backtests (`COMPLETE`)
 
 - Use CELT 2023 and 2024 as historical cutoffs and later published/observed data
   only as outcomes.
@@ -205,6 +205,29 @@ accepted with exclusions for QC/backtest work only, not for adequacy arithmetic.
   information.
 
 Acceptance: no post-cutoff observation or revision enters a forecast feature.
+
+Completion record (2026-07-13):
+
+- Added `demand-backtest-v3` to the CLI and a dedicated V3 backtest module that
+  reads preserved CELT vintages plus normalized ISNE hourly demand from the V3
+  SQLite database.
+- Fixed backtest cutoffs to registry `published_on` dates, applied as
+  end-of-day UTC because the frozen registry preserves publication dates rather
+  than intraday timestamps.
+- Declared and enforced a `proxy_only_eia930_seasonal_peak` outcome bridge:
+  CELT remains the official forecast measure and EIA-930 seasonal maxima remain
+  observed proxy outcomes only.
+- Restricted evaluation to target seasons fully inside the observed EIA window.
+  Results: 8 eligible targets, 8 completed proxy outcomes, 4 pre-cutoff
+  exclusions, and 32 post-observation-window exclusions.
+- Wrote `reports/tables/v3_demand_backtest_rows.csv`,
+  `reports/tables/v3_demand_backtest_summary.json`,
+  `reports/tables/v3_demand_backtest.md`, and
+  `reports/figures/v3_demand_backtest_mae.svg`.
+- Current proxy-window metrics show `seasonal_mean` outperforming preserved
+  official CELT values on both seasons:
+  summer MAE 1,207.5 MW vs 2,079.2 MW for `official_celt`, winter MAE 620.0 MW
+  vs 3,019.0 MW for `official_celt`.
 
 ## Phase 6 — ISO-NE capacity ledger and supply backtest (`PENDING`)
 

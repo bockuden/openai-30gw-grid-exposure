@@ -34,3 +34,4 @@ reports/local/
 
 # Local Russian working plan (maintained alongside the English plan, not published)
 docs/execution-plan-v3.ru.md
+tests/.tmp/
