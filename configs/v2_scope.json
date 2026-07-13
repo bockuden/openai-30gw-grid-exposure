@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "contract_id": "v2-research-contract-2026-07-13",
+  "region": {
+    "id": "PJM_RTO",
+    "demand_boundary": "PJM balancing authority / RTO coincident system demand",
+    "capacity_boundary": "PJM RTO including explicitly reported FRR commitments",
+    "excluded": ["state-only aggregation", "individual LDA adequacy", "ERCOT", "CAISO"]
+  },
+  "forward_horizon": {
+    "start_year": 2026,
+    "end_year": 2030,
+    "unsupported_year_policy": "not_assessable"
+  },
+  "historical_evaluations": [
+    {
+      "id": "V2-DEMAND-01",
+      "kind": "demand_peak",
+      "source_cutoff_utc": "2022-12-31T23:59:59Z",
+      "targets": ["summer-2023", "winter-2023-2024"],
+      "strict_source_vintage_required": false,
+      "limitation": "Retrospective observation backtest; later-retrieved EIA archive may contain revisions."
+    },
+    {
+      "id": "V2-DEMAND-02",
+      "kind": "demand_peak",
+      "source_cutoff_utc": "2023-12-31T23:59:59Z",
+      "targets": ["summer-2024", "winter-2024-2025"],
+      "strict_source_vintage_required": false,
+      "limitation": "Retrospective observation backtest; later-retrieved EIA archive may contain revisions."
+    },
+    {
+      "id": "V2-SUPPLY-01",
+      "kind": "generator_project_realization",
+      "source_cutoff_utc": "2024-06-01T00:00:00Z",
+      "source_vintage": "EIA-860M May 2024",
+      "outcome_vintage": "EIA-860M May 2026",
+      "strict_source_vintage_required": true
+    },
+    {
+      "id": "V2-FULL-01",
+      "kind": "full_adequacy",
+      "source_cutoff_utc": "2024-12-31T23:59:59Z",
+      "target_delivery_year": "2025/2026",
+      "strict_source_vintage_required": true,
+      "required_truth": ["observed_peak", "final_procured_or_committed_ucap", "official_reliability_requirement_ucap"],
+      "missing_artifact_policy": "blocked_with_exact_artifact_name"
+    }
+  ],
+  "measure_contracts": {
+    "peak_demand_mw": {"unit": "MW", "basis": "coincident system peak"},
+    "nameplate_mw": {"unit": "MW ICAP", "basis": "generator maximum rating", "allowed_as_firm_capacity": false},
+    "icap_mw": {"unit": "MW ICAP", "basis": "installed capacity"},
+    "ucap_mw": {"unit": "MW UCAP", "basis": "PJM accredited/unforced capacity"},
+    "reliability_requirement_ucap_mw": {"unit": "MW UCAP", "basis": "PJM delivery-year requirement"},
+    "reserve_margin_pct": {"unit": "percent", "basis": "must use an explicitly documented PJM-compatible formula"}
+  },
+  "compatibility_rules": [
+    "UCAP surplus equals procured UCAP minus reliability-requirement UCAP for the same RTO scope and delivery year.",
+    "Peak MW cannot be subtracted directly from UCAP MW.",
+    "EIA nameplate MW cannot be substituted for PJM accredited or firm capacity.",
+    "FRR is included only when the corresponding PJM total and scope explicitly include it.",
+    "Calendar-year load scenarios must be mapped explicitly to PJM delivery years."
+  ],
+  "claim_policy": {
+    "allowed": [
+      "A declared scenario is above or below an explicitly configured threshold.",
+      "Official procured UCAP exceeds or falls short of the matching official requirement by a stated amount.",
+      "A result is conditional on named sources, cutoffs, configurations, and assumptions.",
+      "A historical model has stated error on a defined vintage-aware evaluation."
+    ],
+    "prohibited": [
+      "PJM will experience a blackout.",
+      "Probability below a screening target equals probability of blackout.",
+      "A single factor causes a future reliability event.",
+      "Illustrative fixture output is a PJM forecast.",
+      "Unsupported years have zero shortfall or benign risk."
+    ]
+  },
+  "substantive_result_gate": {
+    "requires_source_manifest_ids": true,
+    "requires_config_version": true,
+    "requires_source_cutoff": true,
+    "requires_unit_compatibility": true,
+    "requires_nonillustrative_capacity_input": true
+  }
+}

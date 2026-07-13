@@ -48,7 +48,7 @@ manifests and small representative samples are tracked.
 
 ## 5. V2 phase plan
 
-### Phase 0 — Scope, claims, and acceptance contract (`NEXT`)
+### Phase 0 — Scope, claims, and acceptance contract (`DONE`)
 
 #### Work
 
@@ -63,6 +63,14 @@ manifests and small representative samples are tracked.
 - Research question, units, temporal rules, and prohibited claims are explicit.
 - Every later phase has inputs, outputs, and failure conditions.
 - README describes the V2 restart honestly.
+
+#### Completion note (2026-07-13)
+
+- Added a machine-readable V2 scope contract, research/claim contract,
+  acceptance checklist, decision log, explicit historical evaluation pairs,
+  and V1-to-V2 component map.
+- Separated peak MW, ICAP/nameplate, UCAP, and requirement UCAP comparisons.
+- Defined substantive-result gates and `not_assessable`/`BLOCKED` conditions.
 
 ### Phase 1 — Complete source registry and data contracts (`PENDING`)
 
@@ -302,5 +310,5 @@ V1 implementations are starting material:
 
 ## 7. Immediate next action
 
-Execute Phase 0, then Phase 1. Do not download another full-study artifact until
-the Phase 1 source registry is complete.
+Execute Phase 1. Do not download another full-study artifact until the complete
+source registry and data contracts have been accepted.

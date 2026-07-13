@@ -9,7 +9,7 @@ PJM system between 2026 and 2030.
 
 ## Project status
 
-**V2 restart in progress.** The V1 prototype implemented ingestion, local
+**V2 Phase 0 complete; Phase 1 next.** The V1 prototype implemented ingestion, local
 storage, backtests, scenarios, deterministic calculations, and Monte Carlo
 fixtures. V2 now revalidates every phase around one complete acquisition
 snapshot before any modeling. Existing illustrative outputs remain software
@@ -17,6 +17,9 @@ demos; no source-backed PJM adequacy conclusion has been published yet.
 
 The detailed and continuously maintained implementation roadmap is in
 [docs/execution-plan.en.md](docs/execution-plan.en.md).
+The frozen V2 scope, unit rules, historical cutoffs, claim policy, and failure
+conditions are defined in [docs/v2-research-contract.md](docs/v2-research-contract.md)
+and [configs/v2_scope.json](configs/v2_scope.json).
 
 Stage 1 defines the project boundary and canonical contracts before data
 ingestion. See the [methodology](docs/methodology.md),
