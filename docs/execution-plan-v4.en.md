@@ -1,0 +1,316 @@
+# OpenAI 30 GW U.S. Grid Exposure Screen — V4 Execution Plan
+
+## Status and decision record
+
+**Status:** `PLANNED` — no V4 source, result, or implementation has yet been
+accepted.
+
+V4 is a new national, balancing-authority (BA) level study. It does not extend,
+replace, or reinterpret the completed ISO-NE V3 prototype. V3 remains a
+single-region methodology and data-lineage demonstration.
+
+**Research question:** Under transparent allocations of OpenAI's publicly
+reported 30 GW compute ambition for 2030, which U.S. balancing authorities show
+the greatest exposure in peak demand, observed generation, planned generator
+capacity, and historical interchange dependence?
+
+The result is a **feasibility and exposure screen**, not a blackout forecast,
+an interconnection study, a power-flow study, a transmission transfer-capability
+assessment, or a claim that a BA can import a stated number of MW.
+
+## Evidence classification and claim boundary
+
+| Statement | Treatment in V4 |
+|---|---|
+| OpenAI reported a plan for 30 GW of compute by 2030 | `company_target`, scenario budget; geographic allocation is not published |
+| OpenAI's initial U.S. Stargate goal was 10 GW by 2029 | `company_target`, context and known-site floor |
+| Publicly named Stargate locations | `company_site`; site existence does not imply a published MW allocation |
+| EIA-930 demand, generation, and interchange | `observed` historical operating measure |
+| EIA-860M existing/proposed/retired unit capacity | `observed_or_reported`; nameplate is not firm capacity |
+| Planned generator operating dates | `reported_plan`; never treated as a commitment |
+| Historical interchange | `observed_flow`; never treated as a transfer limit |
+| Scenario allocation to a BA | `derived` or `sensitivity_only` |
+
+The model must never claim that all 30 GW is U.S. electrical demand at a named
+site. It must retain an explicit `unallocated_or_geographically_unknown_mw`
+bucket whenever the public evidence cannot support a location.
+
+## Non-negotiable rules
+
+1. The analytical boundary is an EIA-930 balancing authority, not a state.
+2. State and county are only geographic attributes used to map a named site to
+   a BA or to mark that mapping unresolved.
+3. Nameplate MW, hourly net generation, planned MW, and firm capacity are
+   distinct measures and must remain distinct in every table.
+4. A historical import or export is evidence of observed dependency, not of
+   available future transmission capacity.
+5. V4 must use one automated acquisition command; offline phases never access
+   the network.
+6. Every remote artifact must pass a normal, non-sandbox HTTP download test
+   before it becomes a required source.
+7. An unavailable source, unknown location, unresolved BA mapping, or missing
+   year produces `not_assessable`, not an assumed zero or favourable result.
+8. Company pages that return HTTP 403 are not runtime dependencies. A stable,
+   directly downloadable official artifact or a documented manual-source
+   exception is required before any claim based on them is accepted.
+9. No V3 source, database table, report, or result becomes a V4 model input.
+
+## Target geography
+
+V4 begins with every contiguous-U.S. BA that is present in EIA-930. The
+scenario allocation layer has two scopes:
+
+- **known-site BAs:** BAs to which public OpenAI site evidence can be mapped;
+- **candidate BAs:** all BAs eligible for explicitly labelled residual
+  allocation scenarios.
+
+This avoids an unjustified assumption that known Texas, New Mexico, Michigan,
+Wisconsin, or other public locations account for the full 30 GW target.
+
+## Phase 0 — Source-access and scope gate (`PLANNED`)
+
+Create `configs/v4_source_registry.json`, `configs/v4_acquisition_targets.json`,
+and `configs/v4_scope.json`.
+
+Required automatic sources:
+
+- EIA-930 API: hourly actual demand, net generation, total interchange, and
+  bilateral interchange where reported, for all target BAs and 2019–latest
+  complete calendar year;
+- EIA-860M: a current monthly generator inventory plus a declared historical
+  vintage for project-realization checks;
+- EIA-930A/reference tables needed to interpret BA/generator coverage;
+- directly downloadable official OpenAI artifacts sufficient to preserve the
+  10-GW and 30-GW statements and publicly named sites.
+
+Context-only sources may include NERC, RTO, utility, Anthropic, Google, or
+news material. A context source cannot become an arithmetic input unless it
+passes the same reproducibility test.
+
+For every automatic source, test an actual non-sandbox GET request, validate
+the media type and minimum payload size, calculate SHA-256, and record final
+URL, retrieval timestamp, license/terms note, and failure response.
+
+Acceptance:
+
+- all required V4 artifacts download programmatically outside the sandbox;
+- no API key, token, raw response, or downloaded artifact is tracked in Git;
+- every source is classified `required`, `optional`, `context_only`, or
+  `manual_exception`;
+- the 30-GW company target has an explicit source-confidence label.
+
+## Phase 1 — V4 contracts and quarantine (`PLANNED`)
+
+Define versioned contracts for:
+
+- `company_capacity_target` — company, target year, MW, scope,
+  classification, source and confidence;
+- `company_site` — site name, state/county, lifecycle status, source,
+  location precision, and BA mapping status;
+- `ba_hourly_balance` — demand, net generation, total interchange, timestamp,
+  reporting timezone, source revision;
+- `generator_vintage` — unit, BA, state, status, nameplate/capability,
+  planned operating date, source vintage;
+- `ba_year_exposure` — scenario, year, peak, load addition, observed
+  generation reference, planned additions/retirements, import-dependence
+  measures, status and lineage;
+- `allocation_assumption` — source/derived/sensitivity-only classification,
+  allocation rule and residual handling.
+
+Create an explicit V4 quarantine list covering V1–V3 source tables,
+illustrative fixtures, and region-specific capacity-market logic.
+
+Acceptance: contract tests reject cross-version inputs, unknown units, state
+aggregation presented as a BA result, and a missing residual allocation bucket.
+
+## Phase 2 — Immutable automated acquisition (`PLANNED`)
+
+Implement one command:
+
+```powershell
+python -m grid_stress_test.cli acquire-v4 --all --snapshot-id v4-YYYY-MM-DD
+```
+
+The command downloads each registered artifact into an immutable snapshot,
+stores source metadata and checksums in `snapshot-index.json`, and fails the
+whole acquisition if any required artifact is unavailable or content validation
+fails. It must cache successful downloads, enforce sensible retries/timeouts,
+and support a `--verify` mode without network access.
+
+Acceptance: a clean non-sandbox run creates one complete, verified snapshot;
+re-running it reproduces checksums or records a declared source revision.
+
+## Phase 3 — Offline normalization and BA geography (`PLANNED`)
+
+Normalize the snapshot into a new SQLite database:
+
+- EIA-930 hourly BA demand, generation and interchange;
+- EIA-860M generator records and reported BA code;
+- BA reference/crosswalk records;
+- company targets, site evidence, site-to-BA mappings and unresolved mappings;
+- source manifest, field lineage, units, and snapshot membership.
+
+Preserve source timestamps as reported, including EIA-930 fixed-EST semantics.
+Do not infer a BA from state alone. A county-to-BA mapping requires explicit
+source evidence; otherwise it is `unresolved` and the site remains outside
+known-site arithmetic.
+
+Acceptance: normalized counts reconcile to source rows; every model row has
+source lineage; no network access is attempted.
+
+## Phase 4 — Historical data quality and BA boundary audit (`PLANNED`)
+
+For each BA and year, calculate coverage, duplicate intervals, gaps, negative
+or impossible values, daylight-saving label behaviour, peak demand, peak net
+generation, and import/export observations.
+
+Publish a BA eligibility table:
+
+- `accepted_for_historical_screening`;
+- `accepted_with_exclusions`;
+- `not_assessable`.
+
+Do not compare sums of BA generation to national EIA generation without
+explaining coverage differences. EIA-930 measures BA-reported operations; it
+is not a complete substitute for all plant-level generation statistics.
+
+Acceptance: every BA/year entering a scenario passes declared coverage and
+quality thresholds; excluded records are machine-readable.
+
+## Phase 5 — Baseline BA exposure metrics (`PLANNED`)
+
+Build descriptive, historical metrics for every eligible BA:
+
+- annual and seasonal peak demand;
+- peak demand growth and trailing-year growth;
+- net-generation-to-demand ratio at peak and annual level;
+- total-interchange distribution and peak-period net-import share;
+- bilateral neighbour concentration where bilateral data are reported;
+- planned and retired generator nameplate by operating year and technology.
+
+These are exposure metrics. They must not be relabelled as reserve margin,
+firm capacity, available transfer capability, or reliability risk.
+
+Acceptance: all metrics include a denominator, time window, measure definition,
+and `not_assessable` treatment for incomplete BAs.
+
+## Phase 6 — OpenAI evidence ledger and location mapping (`PLANNED`)
+
+Create a source-backed ledger for the 30-GW target and public sites. Record
+each statement verbatim within copyright limits or as a short paraphrase with
+source URL, date, scope, confidence, and machine-readable extraction notes.
+
+Map locations in two stages:
+
+1. `site → county/state` only where the official announcement supports it;
+2. `county/state → BA` only where a reproducible crosswalk supports it.
+
+Do not force a mapping merely because a site is geographically near a BA. Keep
+the exact `unallocated_or_geographically_unknown_mw` amount visible in every
+scenario and report.
+
+Acceptance: named sites, target amounts, mappings, and unknowns are visibly
+separated; company target total never changes through mapping.
+
+## Phase 7 — Allocation scenarios (`PLANNED`)
+
+Implement configuration-driven scenarios totaling exactly 30,000 MW before any
+curtailment assumption:
+
+- `known_sites_floor`: only named, BA-mapped sites receive MW; all remaining
+  MW stays unallocated;
+- `balanced_candidate_ba`: allocate the residual across eligible candidate
+  BAs under a published, neutral rule;
+- `texas_concentrated`: allocate a higher residual share to Texas-connected
+  BAs;
+- `midwest_concentrated`: allocate a higher residual share to Midwest BAs;
+- `import_exposed_stress`: allocate residual to BAs with historically high
+  peak-period net-import dependence;
+- `geographically_unknown`: retain the entire 30,000 MW as unallocated,
+  proving the model does not need invented locations to run.
+
+Every allocation must have MW, allocation share, target year/path, load factor
+or peak-coincidence assumption, classification, and a double-counting check.
+
+Acceptance: each scenario reconciles exactly to 30,000 MW across allocated plus
+unallocated buckets; no site gets a nonzero MW solely from its state label.
+
+## Phase 8 — Deterministic exposure engine (`PLANNED`)
+
+For each eligible BA/year/scenario, calculate:
+
+```text
+scenario_peak_mw = baseline_peak_mw + AI_incremental_peak_mw
+peak_growth_pct = AI_incremental_peak_mw / baseline_peak_mw
+
+historical_net_import_mw = demand_mw - net_generation_mw
+historical_import_dependency_pct = historical_net_import_mw / demand_mw
+
+planned_nameplate_delta_mw = reported_additions_mw - reported_retirements_mw
+```
+
+Publish a component waterfall and a status-aware table. `planned_nameplate_delta`
+is a reported-inventory measure, not a claim of firm capacity. Do not construct
+a false surplus by adding nameplate MW to historical net generation.
+
+The engine may emit `exposure_level` only from declared descriptive thresholds,
+for example relative peak growth and historical import dependence. It must not
+emit `adequate`, `safe`, blackout probability, or available import MW.
+
+Acceptance: arithmetic reconciles; all affected BA-years have a data-quality
+status; unknown mapping and missing capacity cases remain `not_assessable`.
+
+## Phase 9 — Robustness and retrospective checks (`PLANNED`)
+
+Run checks that test model sensitivity rather than invent precision:
+
+- repeat historical metrics over multiple weather years;
+- compare current EIA-860M proposed cohorts with later vintages to estimate
+  completion/cancellation/delay rates by BA and technology;
+- vary allocation concentration, peak coincidence, generator realization, and
+  import-dependence windows;
+- test whether rankings change materially under each sensitivity;
+- freeze a past snapshot/cutoff and reproduce historical exposure rankings
+  without temporal leakage.
+
+Acceptance: report rank stability, missing-data sensitivity, and realization
+outcomes separately from the main scenario table.
+
+## Phase 10 — Research package and visual outputs (`PLANNED`)
+
+Publish:
+
+- methodology, data dictionary, limitations, source inventory and acquisition
+  reproducibility note;
+- OpenAI evidence ledger and BA mapping audit;
+- machine-readable scenario, exposure, and quality tables;
+- map of BA exposure (only for accepted BA geometries);
+- 30-GW allocated versus unallocated waterfall;
+- BA-by-scenario heatmap of peak-growth and import-dependence exposure;
+- planned-additions/retirements versus AI-load comparison;
+- robustness/rank-stability chart.
+
+Every figure must state its metric and limitation. No chart may visually imply
+physical transmission capability or firm resource adequacy.
+
+## Phase 11 — Release gate (`PLANNED`)
+
+Before publishing or pinning:
+
+- run all tests offline; CI cannot download data or require an API key;
+- provide one documented acquisition command and one offline regeneration
+  command;
+- validate source checksums, schemas, units, allocation reconciliation, and
+  deterministic report checksums;
+- verify a clean clone, MIT license, README, source terms, secret scan, commit
+  attribution, and exclusion of raw data/credentials;
+- confirm V3 and V4 are distinct in CLI names, databases, reports and docs;
+- state prominently: **V4 is a BA-level feasibility and exposure screen, not a
+  transmission or resource-adequacy determination.**
+
+## Completion definition
+
+V4 is complete only when a clean user can acquire all required automatic
+sources outside a sandbox, reproduce all tracked outputs offline, identify
+which share of 30 GW is geographically supported versus unallocated, and see
+every limitation in the report itself.
