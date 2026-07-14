@@ -294,11 +294,19 @@ Completion record (2026-07-14):
   source combines one explicit data-center project with one general-
   electrification project in one published waterfall treatment.
 
-## Phase 8 — Deterministic adequacy scenarios (`PENDING`)
+## Phase 8 — Deterministic adequacy scenarios (`COMPLETE — SCREENING ONLY`)
 
-- Calculate seasonal demand, compatible capacity, margin, target shortfall, and
-  `not_assessable` status for 2026–2030.
-- Publish low/base/high scenario tables and component waterfalls.
+- Joined the latest preserved CELT summer peak, the matching published FCA
+  qualified-capacity/net-ICR period, and the Phase 7 large-load scenarios.
+- Derived the incremental capacity requirement as `large-load MW × (net ICR /
+  CELT peak)` for the matching period. This is explicitly a screening
+  translation, not a reproduction of ISO-NE's ICR process.
+- Published low/base/high tables with qualified capacity, requirement, surplus,
+  margin change, target shortfall, and component-level audit fields.
+- Retained `not_assessable` for every substantive adequacy result because the
+  frozen analysis snapshot is `accepted_with_exclusions`, not `accepted`.
+- Retained missing late FCA/net-ICR periods as missing; no 2028–2030 capacity
+  assumption is silently invented merely to complete a chart.
 
 ## Phase 9 — Probabilistic stress test (`PENDING`)
 

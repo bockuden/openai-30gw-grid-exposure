@@ -119,6 +119,26 @@ Current active paths are:
 
 The active Phase 7 description is [docs/data-center-scenarios.md](docs/data-center-scenarios.md).
 
+## V3 deterministic adequacy screening
+
+Phase 8 joins the latest preserved CELT summer peaks, official FCA qualified
+capacity/net ICR, and the Phase 7 large-load paths without converting generator
+nameplate into planning capacity:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli adequacy-scenarios-v3 `
+  --database-path data/processed/v3_iso_ne.sqlite `
+  --output-dir reports/tables
+```
+
+The incremental load is translated through the matching published
+`net ICR / CELT peak` ratio. This is a derived screening sensitivity, not an
+ISO-NE ICR calculation or an adequacy conclusion. The current frozen snapshot
+is accepted with exclusions, so every output stays `not_assessable` for a
+substantive adequacy claim.
+
+The active Phase 8 result is [reports/tables/v3_adequacy_scenarios.md](reports/tables/v3_adequacy_scenarios.md).
+
 ## V3 acquisition
 
 Phase 2 uses one complete, checksummed ISO-NE snapshot. With `EIA_API_KEY` in

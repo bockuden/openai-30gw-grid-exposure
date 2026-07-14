@@ -57,6 +57,11 @@ def main() -> None:
     phase7_v3 = commands.add_parser("large-loads-v3", help="run Phase 7 ISO-NE large-load assumptions and sensitivity paths")
     phase7_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
     phase7_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase8_v3 = commands.add_parser("adequacy-scenarios-v3", help="run Phase 8 ISO-NE deterministic adequacy screening")
+    phase8_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    phase8_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase8_v3.add_argument("--forecast-vintage", default="2026")
+    phase8_v3.add_argument("--analysis-snapshot-id", default="v3-analysis-2026-07-13-qc1")
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -144,6 +149,14 @@ def main() -> None:
         from grid_stress_test.scenarios.v3_large_load import run_phase7_large_loads
 
         print(json.dumps(run_phase7_large_loads(args.database_path, args.output_dir), indent=2))
+    elif args.command == "adequacy-scenarios-v3":
+        from grid_stress_test.adequacy.v3 import run_phase8_adequacy
+
+        print(json.dumps(run_phase8_adequacy(
+            args.database_path, args.output_dir,
+            forecast_vintage=args.forecast_vintage,
+            analysis_snapshot_id=args.analysis_snapshot_id,
+        ), indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 
