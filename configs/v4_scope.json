@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "contract_id": "v4-openai-30gw-ba-exposure-contract-2026-07-14",
+  "study": {
+    "id": "OPENAI_30GW_US_BA_EXPOSURE",
+    "question": "Under transparent allocations of OpenAI's publicly reported 30 GW compute ambition for 2030, which EIA-930 balancing authorities show the greatest exposure in peak demand, observed generation, reported generator plans, and historical interchange dependence?",
+    "result_type": "balancing-authority feasibility and exposure screen",
+    "not_a": [
+      "blackout forecast",
+      "resource-adequacy determination",
+      "power-flow study",
+      "transfer-capability assessment",
+      "claim of available future import megawatts"
+    ]
+  },
+  "boundary": {
+    "geography": "contiguous United States EIA-930 balancing authorities",
+    "unit_of_result": "balancing authority",
+    "state_role": "geographic attribute only; a state aggregate is never a balancing-authority result",
+    "site_mapping_policy": "A named company site enters known-site arithmetic only after a reproducible source-backed mapping to a balancing authority. State-only inference is prohibited."
+  },
+  "horizon": {
+    "historical_start_year": 2019,
+    "last_complete_historical_year": 2025,
+    "scenario_target_year": 2030,
+    "missing_year_policy": "not_assessable"
+  },
+  "company_target": {
+    "company": "OpenAI",
+    "target_year": 2030,
+    "compute_mw": 30000,
+    "classification": "company_target",
+    "source_confidence": "platform_capture_of_official_company_account",
+    "geographic_scope": "not published in the captured statement",
+    "electrical_scope": "compute capacity; it is not silently equated to U.S. site-metered electrical demand",
+    "allocation_reconciliation": "allocated_mw + unallocated_or_geographically_unknown_mw must equal 30000.0 for every V4 scenario"
+  },
+  "measure_contracts": {
+    "demand_mw": "EIA-930 hourly BA-reported demand; after normalization an hourly average MW measure",
+    "net_generation_mw": "EIA-930 hourly BA-reported net generation; not generator nameplate",
+    "total_interchange_mw": "EIA-930 reported interchange; observed flow, not future transfer capability",
+    "nameplate_mw": "EIA-860M generator maximum rating; prohibited as firm capacity or direct surplus",
+    "planned_nameplate_delta_mw": "reported proposed nameplate additions minus reported retirement nameplate; not a commitment or firm capacity",
+    "ai_incremental_peak_mw": "declared scenario input; source, derived, or sensitivity-only classification is mandatory"
+  },
+  "claim_policy": {
+    "allowed": [
+      "A named BA has a stated historical peak-growth or import-dependence exposure under a declared scenario.",
+      "A named BA/year is not_assessable because a source, BA mapping, or measure is absent.",
+      "A scenario assigns a stated share of the 30,000 MW company target and retains the residual unknown share."
+    ],
+    "prohibited": [
+      "A BA is adequate, safe, or will experience a blackout.",
+      "Historical interchange proves a stated future import capability.",
+      "EIA-860M nameplate proves available firm capacity.",
+      "The full 30,000 MW is United States demand at published OpenAI sites.",
+      "An unresolved company site belongs to a BA because it is in a named state."
+    ]
+  },
+  "source_access_policy": {
+    "automatic_required": "Required source must pass an actual non-sandbox GET, media-type, and minimum-payload check before Phase 2.",
+    "manual_exception": "May be recorded for context or an explicitly not_assessable scenario; it cannot silently enter automatic arithmetic.",
+    "offline_policy": "Only Phase 2 may download bulk data. All later phases operate from an immutable V4 snapshot."
+  },
+  "substantive_result_gate": {
+    "requires_v4_snapshot_id": true,
+    "requires_source_manifest_ids": true,
+    "requires_config_version": true,
+    "requires_unit_compatibility": true,
+    "requires_allocation_reconciliation": true,
+    "requires_explicit_unallocated_bucket": true,
+    "forbids_transfer_capability_claim": true,
+    "forbids_resource_adequacy_claim": true
+  }
+}

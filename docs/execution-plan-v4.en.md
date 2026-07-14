@@ -67,7 +67,7 @@ scenario allocation layer has two scopes:
 This avoids an unjustified assumption that known Texas, New Mexico, Michigan,
 Wisconsin, or other public locations account for the full 30 GW target.
 
-## Phase 0 — Source-access and scope gate (`PLANNED`)
+## Phase 0 — Source-access and scope gate (`COMPLETE WITH DOCUMENTED EXCLUSIONS`)
 
 Create `configs/v4_source_registry.json`, `configs/v4_acquisition_targets.json`,
 and `configs/v4_scope.json`.
@@ -98,6 +98,24 @@ Acceptance:
 - every source is classified `required`, `optional`, `context_only`, or
   `manual_exception`;
 - the 30-GW company target has an explicit source-confidence label.
+
+### Result (2026-07-14)
+
+- Registered the automatic EIA-930 API core and May 2024/May 2026 EIA-860M
+  generator vintages. Each passed a non-sandbox GET check; both workbooks were
+  also downloaded to `NUL` and passed media-type and payload-size checks.
+- Registered the 30-GW statement through the public X oEmbed capture of the
+  official OpenAI Newsroom account. It is classified as a platform capture,
+  not as a directly downloadable OpenAI document.
+- The OpenAI Stargate Community page returned HTTP 403 to an ordinary
+  non-sandbox programmatic GET. Named-site evidence is therefore a
+  `manual_exception` and cannot enter automatic V4 arithmetic. Until resolved,
+  `known_sites_floor` is `not_assessable`; the automatic core retains the
+  geographic residual explicitly.
+- EIA's Grid Monitor reference page is available, but no stable static
+  EIA-930A artifact URL was found through the public page. It remains context
+  only; EIA-930 API metadata and EIA-860M reported BA codes form the automatic
+  V4 core.
 
 ## Phase 1 — V4 contracts and quarantine (`PLANNED`)
 

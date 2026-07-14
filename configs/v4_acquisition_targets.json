@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "registry_id": "v4-openai-30gw-source-registry-2026-07-14",
+  "artifacts": {
+    "eia930_ba_hourly_2019_2025": {
+      "targets": [{
+        "member_id": "all_ba_hourly_operations",
+        "url": "https://api.eia.gov/v2/electricity/rto/region-data/data/",
+        "format": "json_api",
+        "mode": "eia930_api",
+        "start": "2019-01-01T00",
+        "end": "2025-12-31T23",
+        "data_types": ["D", "NG", "TI"],
+        "all_respondents": true,
+        "page_length": 5000,
+        "api_key_environment_variable": "EIA_API_KEY"
+      }]
+    },
+    "eia860m_2024_05": {
+      "targets": [{"member_id": "generator_inventory", "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/may_generator2024.xlsx", "format": "xlsx"}]
+    },
+    "eia860m_2026_05": {
+      "targets": [{"member_id": "generator_inventory", "url": "https://www.eia.gov/electricity/data/eia860m/xls/may_generator2026.xlsx", "format": "xlsx"}]
+    },
+    "openai_30gw_2030_official_account_capture": {
+      "targets": [{"member_id": "official_account_capture", "url": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FOpenAINewsroom%2Fstatus%2F2046951726683455866&omit_script=true", "format": "json"}]
+    }
+  }
+}
