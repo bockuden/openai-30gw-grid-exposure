@@ -13,13 +13,14 @@ affect the ISO New England planning-capacity margin between 2026 and 2030.
 
 ## Project status
 
-**V3 Phases 0-6 are complete.** All 19 frozen source members
+**V3 Phases 0-7 are complete.** All 19 frozen source members
 were downloaded into the complete immutable snapshot `v3-2026-07-13` and
 verified offline. ISO-NE scope, units, periods, claims, table contracts, and the
 legacy-input quarantine are machine-enforced. Offline normalization, quality
 control, leakage-safe demand backtest, official capacity ledger, and ISO-NE
-project-realization backtest are complete. No source-backed adequacy conclusion
-has been published.
+project-realization backtest are complete. ISO-NE large-load sensitivities are
+now source-backed where possible and otherwise explicitly labeled
+`sensitivity_only`. No source-backed adequacy conclusion has been published.
 
 See the [V3 execution plan](docs/execution-plan-v3.en.md),
 [frozen source registry](configs/v3_source_registry.json), and
@@ -98,6 +99,25 @@ inventory into planning capacity. Current outputs show:
 - The observed completion rate of completed-or-canceled outcomes is `84.29%`.
 
 The active Phase 6 report is [reports/tables/v3_capacity_ledger.md](reports/tables/v3_capacity_ledger.md).
+
+## V3 large-load sensitivities
+
+Phase 7 extracts the ISO-NE 2026 large-load presentation and writes one
+official near-term zero path plus derived/sensitivity screening paths:
+
+```powershell
+.\.venv\Scripts\python.exe -m grid_stress_test.cli large-loads-v3 `
+  --database-path data/processed/v3_iso_ne.sqlite `
+  --output-dir reports/tables
+```
+
+Current active paths are:
+
+- official near-term zero for `2026` and `2027`;
+- derived base path `135 MW` for `2028-2030`;
+- sensitivity-only low/high paths `90 MW` and `180 MW` for `2028-2030`.
+
+The active Phase 7 description is [docs/data-center-scenarios.md](docs/data-center-scenarios.md).
 
 ## V3 acquisition
 

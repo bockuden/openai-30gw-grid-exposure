@@ -264,7 +264,7 @@ Completion record (2026-07-13):
   completion rate of completed-or-canceled outcomes is 84.29% and the mean
   delay of completed units is 2.92 months.
 
-## Phase 7 — Large-load sensitivities (`PENDING`)
+## Phase 7 — Large-load sensitivities (`COMPLETE`)
 
 - Extract ISO-NE-published large-load assumptions if available.
 - Otherwise model low/base/high increments as sensitivity-only assumptions with
@@ -273,6 +273,26 @@ Completion record (2026-07-13):
 
 Acceptance: every scenario parameter is source-backed or explicitly labeled
 `sensitivity_only`.
+
+Completion record (2026-07-14):
+
+- Extracted source-backed assumptions from the ISO-NE `Final Draft 2026 Large
+  Load Forecast` presentation preserved in the V3 snapshot.
+- Added the V3 table `large_load_assumption` and the CLI command
+  `large-loads-v3`.
+- Preserved the official near-term statement that large-load impacts are zero
+  for winter 2026/2027 and summer 2026 and 2027 because no listed project is
+  under construction.
+- Recorded the published included-project inventory: one 200 MW NEMA data
+  center through 2027 and one 85 MW general-electrification project through
+  2040.
+- Derived a base screening path for 2028-2030 from the reported inventory, the
+  explicit 70% data-center utilization factor, and the source's medium-
+  uncertainty 40-80% effective-nameplate range; the resulting base is 135 MW.
+- Added `sensitivity_only` low/high paths of 90 MW and 180 MW for 2028-2030.
+- Kept the aggregate label `large_load` rather than `data_center` because the
+  source combines one explicit data-center project with one general-
+  electrification project in one published waterfall treatment.
 
 ## Phase 8 — Deterministic adequacy scenarios (`PENDING`)
 

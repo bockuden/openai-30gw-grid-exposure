@@ -54,6 +54,9 @@ def main() -> None:
     phase6_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
     phase6_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
     phase6_v3.add_argument("--cutoff-utc", default="2024-06-01T00:00:00+00:00")
+    phase7_v3 = commands.add_parser("large-loads-v3", help="run Phase 7 ISO-NE large-load assumptions and sensitivity paths")
+    phase7_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    phase7_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
     args = parser.parse_args()
 
     if args.command == "deterministic":
@@ -137,6 +140,10 @@ def main() -> None:
 
         cutoff = datetime.fromisoformat(args.cutoff_utc.replace("Z", "+00:00"))
         print(json.dumps(run_phase6_capacity_ledger(args.database_path, args.output_dir, cutoff_utc=cutoff), indent=2))
+    elif args.command == "large-loads-v3":
+        from grid_stress_test.scenarios.v3_large_load import run_phase7_large_loads
+
+        print(json.dumps(run_phase7_large_loads(args.database_path, args.output_dir), indent=2))
     elif args.command == "acquisition-manual-plan":
         from grid_stress_test.acquisition import manual_acquisition_plan
 
