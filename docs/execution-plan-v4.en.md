@@ -153,7 +153,7 @@ aggregation presented as a BA result, and a missing residual allocation bucket.
   region-specific capacity-market logic remain in the repository as historical
   work only; they cannot enter V4 inputs or results.
 
-## Phase 2 — Immutable automated acquisition (`PLANNED`)
+## Phase 2 — Immutable automated acquisition (`IMPLEMENTED; FULL SNAPSHOT IN PROGRESS`)
 
 Implement one command:
 
@@ -169,6 +169,30 @@ and support a `--verify` mode without network access.
 
 Acceptance: a clean non-sandbox run creates one complete, verified snapshot;
 re-running it reproduces checksums or records a declared source revision.
+
+### Result (2026-07-14)
+
+- Added `python -m grid_stress_test.cli acquire-v4 --all --snapshot-id
+  v4-YYYY-MM-DD`. It downloads every required automatic V4 artifact into an
+  immutable snapshot, records SHA-256 hashes and source manifests, and reuses
+  verified content-addressed cache entries.
+- `verify-snapshot` works offline for V4 and verifies member hashes plus the
+  required-versus-excluded source boundary.
+- Manual-exception and context-only sources are recorded as `excluded` in the
+  snapshot index; they cannot silently block or enter the automatic core.
+- EIA-930 is acquired as independently verified monthly all-BA members rather
+  than one seven-year API response, so an interruption can resume from the
+  last completed month.
+
+### Acquisition observation (2026-07-14)
+
+The non-sandbox API run successfully persisted January and February 2019 as
+verified local members (about 44 MB and 40 MB respectively). It also measured
+roughly three minutes per monthly all-BA member, which is too slow for a
+practical full historical snapshot. The official EIA Grid Monitor documents
+downloadable six-month balance CSV files; their stable direct URLs must be
+registered and access-tested before replacing the slow API member layout.
+Phase 2 is not accepted until a complete snapshot passes offline verification.
 
 ## Phase 3 — Offline normalization and BA geography (`PLANNED`)
 

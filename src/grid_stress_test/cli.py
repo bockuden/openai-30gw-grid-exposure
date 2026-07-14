@@ -32,6 +32,11 @@ def main() -> None:
     acquire.add_argument("--targets", type=Path, default=Path("configs/v3_acquisition_targets.json"))
     acquire.add_argument("--output-root", type=Path, default=Path("data/raw/snapshots"))
     acquire.add_argument("--cache-root", type=Path, default=Path("data/cache/v3_acquisition"))
+    acquire_v4 = commands.add_parser("acquire-v4", help="create or verify the complete automatic V4 BA-level snapshot")
+    acquire_v4.add_argument("--all", action="store_true", dest="acquire_all", help="acquire every required automatic V4 artifact")
+    acquire_v4.add_argument("--snapshot-id", required=True)
+    acquire_v4.add_argument("--output-root", type=Path, default=Path("data/raw/snapshots"))
+    acquire_v4.add_argument("--cache-root", type=Path, default=Path("data/cache/v4_acquisition"))
     manual_plan = commands.add_parser("acquisition-manual-plan", help="list browser download staging paths for V3 ISO-NE sources")
     manual_plan.add_argument("--registry", type=Path, default=Path("configs/v3_source_registry.json"))
     manual_plan.add_argument("--targets", type=Path, default=Path("configs/v3_acquisition_targets.json"))
@@ -117,6 +122,13 @@ def main() -> None:
         from grid_stress_test.acquisition import verify_snapshot
 
         index = verify_snapshot(args.index)
+        print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
+    elif args.command == "acquire-v4":
+        if not args.acquire_all:
+            parser.error("acquire-v4 requires --all so partial V4 snapshots cannot be mistaken for complete ones")
+        from grid_stress_test.acquisition_v4 import acquire_v4_snapshot
+
+        index = acquire_v4_snapshot(args.snapshot_id, output_root=args.output_root, cache_root=args.cache_root)
         print(json.dumps({"snapshot_id": index["snapshot_id"], "state": index["state"], "summary": index["summary"]}, indent=2))
     elif args.command == "normalize-v3":
         from grid_stress_test.storage.v3_sqlite import normalize_v3_snapshot

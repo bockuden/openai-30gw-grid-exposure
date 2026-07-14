@@ -114,6 +114,10 @@ def acquire_snapshot(
             target_config,
             snapshot_id=snapshot_id,
         )
+    if str(registry.get("registry_id", "")).startswith("v4-"):
+        from grid_stress_test.contracts.v4 import validate_v4_registry_and_targets
+
+        validate_v4_registry_and_targets(registry, target_config, snapshot_id=snapshot_id)
     target_by_id = target_config.get("artifacts", {})
     _validate_target_coverage(registry, target_by_id)
 
@@ -128,8 +132,12 @@ def acquire_snapshot(
     failed_hosts: set[str] = set()
 
     try:
+        is_v4_registry = str(registry.get("registry_id", "")).startswith("v4-")
         for artifact in registry["artifacts"]:
             artifact_id = artifact["id"]
+            if is_v4_registry and artifact.get("requirement") != "required":
+                artifact_entries.append(_excluded_entry(snapshot_id, artifact, retrieved_at))
+                continue
             if artifact["availability"] == "not_yet_published":
                 artifact_entries.append(_unavailable_entry(snapshot_id, artifact, retrieved_at))
                 continue
@@ -238,6 +246,10 @@ def verify_snapshot(index_path: Path, *, secret_values: Iterable[str] = ()) -> d
     member_total = 0
     for artifact in index.get("artifacts", []):
         availability = artifact.get("availability")
+        if availability == "excluded":
+            if artifact.get("requirement") == "required":
+                raise SnapshotIntegrityError(f"required artifact cannot be excluded: {artifact.get('artifact_id')}")
+            continue
         if availability == "unavailable":
             if artifact.get("registered_state") != "not_yet_published":
                 raise SnapshotIntegrityError(f"unregistered unavailable state for {artifact.get('artifact_id')}")
@@ -261,12 +273,19 @@ def verify_snapshot(index_path: Path, *, secret_values: Iterable[str] = ()) -> d
         from grid_stress_test.contracts.v3 import validate_v3_snapshot_index
 
         validate_v3_snapshot_index(index, snapshot_root=root)
+    if str(index.get("registry_id", "")).startswith("v4-"):
+        from grid_stress_test.contracts.v4 import validate_v4_snapshot_index
+
+        validate_v4_snapshot_index(index)
     return index
 
 
 def _validate_target_coverage(registry: dict[str, Any], target_by_id: dict[str, Any]) -> None:
     missing: list[str] = []
+    is_v4_registry = str(registry.get("registry_id", "")).startswith("v4-")
     for artifact in registry["artifacts"]:
+        if is_v4_registry and artifact.get("requirement") != "required":
+            continue
         if artifact["availability"] == "not_yet_published":
             continue
         if artifact.get("format") == "json_api":
@@ -285,11 +304,38 @@ def _materialize_targets(artifact: dict[str, Any], specification: dict[str, Any]
     if specification:
         targets = specification.get("targets", [])
         if targets:
-            return targets
+            return [expanded for target in targets for expanded in _expand_partitioned_target(target)]
     url = artifact.get("artifact_url")
     if url and artifact.get("format") != "artifact_bundle":
         return [{"member_id": artifact["id"], "url": url, "format": artifact["format"]}]
     raise SnapshotIncompleteError(f"artifact {artifact['id']} has no acquisition targets")
+
+
+def _expand_partitioned_target(target: dict[str, Any]) -> list[dict[str, Any]]:
+    """Turn a compact monthly EIA definition into independently resumable members."""
+    if target.get("partition") != "monthly":
+        return [target]
+    try:
+        start = datetime.strptime(target["start_month"], "%Y-%m")
+        end = datetime.strptime(target["end_month"], "%Y-%m")
+    except (KeyError, ValueError) as error:
+        raise SnapshotIncompleteError("monthly target requires YYYY-MM start_month and end_month") from error
+    if start > end:
+        raise SnapshotIncompleteError("monthly target start_month must not be after end_month")
+    prefix = str(target.get("member_id_prefix", "")).strip()
+    if not prefix:
+        raise SnapshotIncompleteError("monthly target requires member_id_prefix")
+    expanded: list[dict[str, Any]] = []
+    current = start
+    while current <= end:
+        next_month = datetime(current.year + (current.month == 12), 1 if current.month == 12 else current.month + 1, 1)
+        row = {key: value for key, value in target.items() if key not in {"partition", "start_month", "end_month", "member_id_prefix"}}
+        row["member_id"] = f"{prefix}_{current:%Y_%m}"
+        row["start"] = f"{current:%Y-%m-01T00}"
+        row["end"] = f"{next_month - datetime.resolution:%Y-%m-%dT%H}"
+        expanded.append(row)
+        current = next_month
+    return expanded
 
 
 def _obtain_target(
@@ -388,7 +434,7 @@ def _download_eia930(target: dict[str, Any]) -> DownloadResponse:
     payload = client.fetch_region_data(
         start=target["start"],
         end=target["end"],
-        respondent=target.get("respondent", "PJM"),
+        respondent=target.get("respondent"),
         data_types=tuple(target.get("data_types", ["D", "DF", "NG", "TI"])),
     )
     content = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -453,7 +499,7 @@ def _persist_member(
         "media_type": media_type,
         "format": target.get("format") or artifact["format"],
         "scope": artifact["scope"],
-        "period": artifact["period"],
+        "period": artifact.get("period", artifact.get("scope", "not_declared")),
         "units": artifact["units"],
         "local_path": relative_path.as_posix(),
         "acquisition_provenance": provenance,
@@ -497,6 +543,19 @@ def _unavailable_entry(snapshot_id: str, artifact: dict[str, Any], retrieved_at:
     }
 
 
+def _excluded_entry(snapshot_id: str, artifact: dict[str, Any], retrieved_at: str) -> dict[str, Any]:
+    """Record an intentional non-network source boundary in the snapshot index."""
+    return {
+        "snapshot_id": snapshot_id,
+        "artifact_id": artifact["id"],
+        "availability": "excluded",
+        "requirement": artifact["requirement"],
+        "checked_at": retrieved_at,
+        "source_page_url": artifact["source_page_url"],
+        "reason": artifact.get("policy") or artifact.get("classification") or "not a required automatic artifact",
+    }
+
+
 def _build_index(
     *,
     snapshot_id: str,
@@ -508,6 +567,7 @@ def _build_index(
 ) -> dict[str, Any]:
     downloaded = [row for row in artifacts if row["availability"] == "downloaded"]
     unavailable = [row for row in artifacts if row["availability"] == "unavailable"]
+    excluded = [row for row in artifacts if row["availability"] == "excluded"]
     required = [row for row in artifacts if row["requirement"] == "required"]
     return {
         "schema_version": 1,
@@ -524,6 +584,7 @@ def _build_index(
             "downloaded_artifacts": len(downloaded),
             "downloaded_members": sum(row["member_count"] for row in downloaded),
             "explicitly_unavailable_artifacts": len(unavailable),
+            "excluded_non_required_artifacts": len(excluded),
         },
         "artifacts": artifacts,
     }

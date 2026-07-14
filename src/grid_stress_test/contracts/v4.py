@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from math import isclose, isfinite
@@ -13,6 +14,7 @@ from typing import Literal
 DEFAULT_DATA_CONTRACTS_PATH = Path("configs/v4_data_contracts.json")
 DEFAULT_QUARANTINE_PATH = Path("configs/v4_quarantine.json")
 V4_VERSION = "v4"
+V4_SNAPSHOT_ID_RE = re.compile(r"^v4-[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[A-Za-z0-9._-]+)?$")
 
 
 class V4ContractError(ValueError):
@@ -187,3 +189,37 @@ def validate_v4_contract_files(*, data_contracts_path: Path = DEFAULT_DATA_CONTR
     _require(quarantine.get("policy", {}).get("unallocated_bucket_required_for_every_scenario") is True, "V4 quarantine must require an unallocated residual bucket")
     _require("MW nameplate" in quarantine.get("allowed_units", []), "V4 unit contract must preserve nameplate separately")
     _require("firm capacity" not in quarantine.get("allowed_units", []), "firm capacity is not a V4 measure")
+
+
+def validate_v4_registry_and_targets(registry: dict, targets: dict, *, snapshot_id: str | None = None) -> None:
+    """Validate V4 acquisition inputs before any network request is made."""
+    validate_v4_contract_files()
+    _require(str(registry.get("registry_id", "")).startswith("v4-"), "V4 acquisition requires a V4 registry")
+    _require(targets.get("registry_id") == registry.get("registry_id"), "V4 acquisition targets do not match the registry")
+    if snapshot_id is not None:
+        _require(V4_SNAPSHOT_ID_RE.fullmatch(snapshot_id) is not None, "V4 snapshot_id must match v4-YYYY-MM-DD")
+    artifact_ids = [str(artifact.get("id", "")) for artifact in registry.get("artifacts", [])]
+    _require(bool(artifact_ids) and len(artifact_ids) == len(set(artifact_ids)), "V4 artifact IDs must be present and unique")
+    required_ids = {artifact["id"] for artifact in registry["artifacts"] if artifact.get("requirement") == "required"}
+    _require(required_ids == set(targets.get("artifacts", {})), "V4 targets must cover exactly the required automatic artifacts")
+    for artifact in registry["artifacts"]:
+        _require(artifact.get("requirement") in {"required", "context_only", "manual_exception"}, "unknown V4 requirement level")
+        if artifact.get("requirement") != "required":
+            continue
+        _require(artifact.get("availability", "").startswith("automatically_accessible"), "required V4 artifact is not automatically accessible")
+        specification = targets["artifacts"][artifact["id"]]
+        members = specification.get("targets", [])
+        _require(bool(members), f"required V4 artifact has no target: {artifact['id']}")
+        for member in members:
+            _require(str(member.get("url", "")).startswith("https://"), "V4 target must use HTTPS")
+
+
+def validate_v4_snapshot_index(index: dict) -> None:
+    """Validate V4's required/exception boundary after offline verification."""
+    _require(str(index.get("registry_id", "")).startswith("v4-"), "V4 snapshot registry_id is required")
+    _require(V4_SNAPSHOT_ID_RE.fullmatch(str(index.get("snapshot_id", ""))) is not None, "V4 snapshot_id must match v4-YYYY-MM-DD")
+    for artifact in index.get("artifacts", []):
+        if artifact.get("requirement") == "required":
+            _require(artifact.get("availability") == "downloaded", "a required V4 artifact was not downloaded")
+        else:
+            _require(artifact.get("availability") == "excluded", "non-required V4 artifact must remain outside automatic acquisition")

@@ -114,7 +114,7 @@ class Eia930Client:
         *,
         start: str,
         end: str,
-        respondent: str = PJM_BA_CODE,
+        respondent: str | None = PJM_BA_CODE,
         data_types: tuple[str, ...] = ("D", "DF", "NG", "TI"),
     ) -> dict[str, Any]:
         """Fetch and combine every API page for one BA/time range.
@@ -133,7 +133,6 @@ class Eia930Client:
                 ("api_key", self.api_key),
                 ("frequency", "hourly"),
                 ("data[]", "value"),
-                ("facets[respondent][]", respondent),
                 ("start", start),
                 ("end", end),
                 ("sort[0][column]", "period"),
@@ -141,6 +140,8 @@ class Eia930Client:
                 ("length", str(self.page_length)),
                 ("offset", str(offset)),
             ]
+            if respondent:
+                params.append(("facets[respondent][]", respondent))
             params.extend(("facets[type][]", data_type) for data_type in data_types)
             payload = self._get_json(f"{API_ROUTE}?{urlencode(params)}")
             response = payload.get("response")
