@@ -117,7 +117,7 @@ Acceptance:
   only; EIA-930 API metadata and EIA-860M reported BA codes form the automatic
   V4 core.
 
-## Phase 1 — V4 contracts and quarantine (`PLANNED`)
+## Phase 1 — V4 contracts and quarantine (`COMPLETE`)
 
 Define versioned contracts for:
 
@@ -140,6 +140,18 @@ illustrative fixtures, and region-specific capacity-market logic.
 
 Acceptance: contract tests reject cross-version inputs, unknown units, state
 aggregation presented as a BA result, and a missing residual allocation bucket.
+
+### Result (2026-07-14)
+
+- Added a versioned V4 contract bundle for company targets and sites, hourly BA
+  balance observations, generator vintages, allocation assumptions, and annual
+  BA exposure results.
+- Added machine-enforced boundaries: a result must be BA-level, must carry V4
+  source lineage, cannot be labelled as a state aggregate, and allocation
+  scenarios must reconcile with an explicit geographic-residual bucket.
+- Added a V4 quarantine policy. V1–V3 inputs, illustrative fixtures, and
+  region-specific capacity-market logic remain in the repository as historical
+  work only; they cannot enter V4 inputs or results.
 
 ## Phase 2 — Immutable automated acquisition (`PLANNED`)
 

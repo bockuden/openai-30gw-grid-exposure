@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_id": "v4-cross-version-quarantine-2026-07-14",
+  "active_contract_bundle_id": "v4-openai-30gw-ba-contracts-2026-07-14",
+  "active_input_paths": ["configs/v4_scope.json", "configs/v4_source_registry.json", "configs/v4_acquisition_targets.json", "configs/v4_data_contracts.json", "configs/v4_quarantine.json"],
+  "quarantined_versions": ["v1", "v2", "v3"],
+  "forbidden_input_tokens": ["v1_", "v2_", "v3_", "pjm", "iso_ne", "ercot", "illustrative"],
+  "forbidden_result_geographies": ["state", "county", "iso_ne_system", "pjm_system"],
+  "unknown_unit_policy": "reject",
+  "allowed_units": ["MW compute", "MW nameplate", "MW summer capability", "MW winter capability", "hourly-average MW", "percent", "dimensionless"],
+  "policy": {"legacy_files_may_remain_in_repository": true, "legacy_files_may_be_v4_inputs": false, "illustrative_fixtures_may_be_v4_inputs": false, "regional_capacity_market_logic_may_be_v4_inputs": false, "state_may_be_geographic_attribute": true, "state_may_be_result_aggregation": false, "unallocated_bucket_required_for_every_scenario": true}
+}

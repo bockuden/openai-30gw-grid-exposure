@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "contract_bundle_id": "v4-openai-30gw-ba-contracts-2026-07-14",
+  "study_version": "v4",
+  "result_geography": "balancing_authority",
+  "contracts": {
+    "company_capacity_target": {"required_fields": ["company", "target_year", "compute_mw", "scope", "classification", "source_manifest_id", "source_confidence"], "units": {"compute_mw": "MW compute"}, "allowed_classifications": ["company_target"]},
+    "company_site": {"required_fields": ["site_id", "site_name", "state", "lifecycle_status", "source_manifest_id", "location_precision", "ba_mapping_status"], "ba_mapping_rule": "A BA code is permitted only with a source-backed mapping; state-only mapping is prohibited."},
+    "ba_hourly_balance": {"required_fields": ["ba_code", "interval_end", "reporting_timezone", "demand_mw", "net_generation_mw", "total_interchange_mw", "source_manifest_id", "source_revision"], "units": {"demand_mw": "hourly-average MW", "net_generation_mw": "hourly-average MW", "total_interchange_mw": "hourly-average MW"}},
+    "generator_vintage": {"required_fields": ["plant_id_eia", "generator_id", "ba_code", "state", "generator_status", "nameplate_mw", "source_manifest_id", "source_vintage"], "units": {"nameplate_mw": "MW nameplate", "summer_capability_mw": "MW summer capability", "winter_capability_mw": "MW winter capability"}, "prohibited_interpretation": "No generator field is firm capacity."},
+    "allocation_assumption": {"required_fields": ["scenario_id", "classification", "allocation_rule", "total_target_mw", "allocated_mw", "unallocated_or_geographically_unknown_mw"], "reconciliation": "allocated_mw + unallocated_or_geographically_unknown_mw == total_target_mw"},
+    "ba_year_exposure": {"required_fields": ["ba_code", "year", "scenario_id", "status", "source_manifest_ids", "config_version"], "prohibited_claims": ["firm capacity", "reserve margin", "available transfer capability", "resource adequacy", "blackout probability"]}
+  },
+  "permitted_joins": ["ba_hourly_balance.ba_code -> ba_year_exposure.ba_code", "generator_vintage.ba_code -> ba_year_exposure.ba_code", "company_site.ba_code -> allocation_assumption.ba_code only when ba_mapping_status is mapped"],
+  "prohibited_joins": ["company_site.state -> ba_year_exposure.ba_code", "state aggregate -> ba_year_exposure", "legacy v1/v2/v3 table -> any v4 input"]
+}
