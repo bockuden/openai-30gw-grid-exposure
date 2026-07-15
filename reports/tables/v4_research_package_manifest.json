@@ -1,0 +1,17 @@
+{
+  "docs": [
+    "docs/v4-methodology.md",
+    "docs/v4-data-dictionary.md",
+    "docs/v4-limitations.md",
+    "docs/v4-source-inventory.md",
+    "docs/v4-research-package.md"
+  ],
+  "figures": [
+    "reports/figures/v4_allocated_unallocated_waterfall.svg",
+    "reports/figures/v4_scenario_heatmap.svg",
+    "reports/figures/v4_planned_vs_ai_load.svg",
+    "reports/figures/v4_rank_stability.svg",
+    "reports/figures/v4_top_ba_exposure.svg"
+  ],
+  "geometry_map_status": "not_published_no_accepted_ba_geometry_source_in_v4_automatic_core"
+}

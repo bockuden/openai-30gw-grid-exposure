@@ -40,7 +40,16 @@ def test_unknown_or_wrong_unit_is_rejected() -> None:
 
 def test_unallocated_residual_bucket_is_required_and_reconciled() -> None:
     with pytest.raises(V4ContractError, match="residual bucket"):
-        AllocationAssumption("balanced", "derived", "neutral allocation", 30000.0, 29999.0, 0.0)
+        AllocationAssumption(
+            scenario_id="balanced",
+            classification="derived",
+            allocation_rule="neutral allocation",
+            target_year=2030,
+            peak_coincidence_factor=1.0,
+            total_target_mw=30000.0,
+            allocated_mw=29999.0,
+            unallocated_or_geographically_unknown_mw=0.0,
+        )
 
 
 def test_state_only_site_mapping_is_rejected() -> None:

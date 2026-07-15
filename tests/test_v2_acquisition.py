@@ -152,6 +152,39 @@ class V2AcquisitionTests(TestCase):
         self.assertEqual(["https://example.test/table.xlsx"], calls)
         self.assertEqual("complete", index["state"])
 
+    def test_keyboard_interrupt_writes_failure_record_and_resume_reuses_partial_members(self) -> None:
+        def first_transport(url: str, _timeout: float) -> DownloadResponse:
+            if url.endswith(".xlsx"):
+                raise KeyboardInterrupt()
+            return DownloadResponse(PDF, url)
+
+        with self.assertRaises(KeyboardInterrupt):
+            acquire_snapshot(
+                "resume-after-ctrlc-v2", registry_path=self.registry_path, targets_path=self.targets_path,
+                output_root=self.root / "snapshots", cache_root=self.root / "content-cache",
+                transport=first_transport, max_attempts=1,
+            )
+
+        failure = json.loads((self.root / "snapshots" / ".resume-after-ctrlc-v2.partial" / "acquisition-failure.json").read_text())
+        self.assertEqual("KeyboardInterrupt", failure["error_type"])
+        self.assertEqual("interrupted by user", failure["message"])
+        self.assertEqual(["direct_pdf"], failure["completed_artifacts"])
+
+        calls: list[str] = []
+
+        def resumed_transport(url: str, _timeout: float) -> DownloadResponse:
+            calls.append(url)
+            self.assertTrue(url.endswith(".xlsx"), "the completed PDF must be reused after Ctrl+C")
+            return DownloadResponse(XLSX, url)
+
+        index = acquire_snapshot(
+            "resume-after-ctrlc-v2", registry_path=self.registry_path, targets_path=self.targets_path,
+            output_root=self.root / "snapshots", cache_root=self.root / "content-cache",
+            transport=resumed_transport, max_attempts=1,
+        )
+        self.assertEqual(["https://example.test/table.xlsx"], calls)
+        self.assertEqual("complete", index["state"])
+
     def test_official_fallback_url_is_used_after_primary_failure(self) -> None:
         self.targets["artifacts"]["direct_pdf"] = {
             "targets": [{

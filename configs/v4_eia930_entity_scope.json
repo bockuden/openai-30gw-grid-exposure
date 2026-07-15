@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "classification_id": "eia930-entity-scope-2026-07-15",
+  "source_url": "https://www.eia.gov/electricity/gridmonitor/about",
+  "source_statement": "EIA calculates regional and Lower-48 aggregates from reported balancing-authority data.",
+  "region_aggregate_codes": [
+    "CAL", "CAR", "CENT", "FLA", "MIDA", "MIDW", "NE", "NW", "NY", "SE", "SW", "TEN", "TEX"
+  ],
+  "us_aggregate_codes": ["US48"],
+  "policy": "Only respondents outside these aggregate sets enter BA-level arithmetic. All codes remain classified in eia930_entity for auditability."
+}

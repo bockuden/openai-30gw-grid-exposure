@@ -135,6 +135,8 @@ class AllocationAssumption:
     scenario_id: str
     classification: Literal["source", "derived", "sensitivity_only"]
     allocation_rule: str
+    target_year: int
+    peak_coincidence_factor: float
     total_target_mw: float
     allocated_mw: float
     unallocated_or_geographically_unknown_mw: float
@@ -142,6 +144,11 @@ class AllocationAssumption:
 
     def __post_init__(self) -> None:
         _require(bool(self.scenario_id.strip()) and bool(self.allocation_rule.strip()), "scenario_id and allocation_rule are required")
+        _require(self.target_year == 2030, "V4 allocation target_year must be 2030")
+        _require(
+            isfinite(self.peak_coincidence_factor) and 0 < self.peak_coincidence_factor <= 1,
+            "peak_coincidence_factor must be in (0, 1]",
+        )
         for value, field in ((self.total_target_mw, "total_target_mw"), (self.allocated_mw, "allocated_mw"), (self.unallocated_or_geographically_unknown_mw, "unallocated_or_geographically_unknown_mw")):
             _finite_nonnegative(value, field)
         _require(isclose(self.allocated_mw + self.unallocated_or_geographically_unknown_mw, self.total_target_mw, abs_tol=1e-6), "allocation must reconcile including the unallocated residual bucket")

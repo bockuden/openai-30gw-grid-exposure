@@ -45,6 +45,45 @@ def main() -> None:
     normalize_v3 = commands.add_parser("normalize-v3", help="normalize a frozen V3 ISO-NE snapshot offline into SQLite")
     normalize_v3.add_argument("index", type=Path, help="path to snapshot-index.json")
     normalize_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
+    normalize_v4 = commands.add_parser("normalize-v4", help="normalize a frozen V4 BA-level snapshot offline into SQLite")
+    normalize_v4.add_argument("index", type=Path, help="path to snapshot-index.json")
+    normalize_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    qc_v4 = commands.add_parser("quality-control-v4", help="run offline V4 historical quality and BA boundary audit")
+    qc_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    qc_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    qc_v4.add_argument("--audit-id", default="v4-quality-2026-07-15")
+    phase5_v4 = commands.add_parser("baseline-metrics-v4", help="run Phase 5 V4 baseline BA exposure metrics")
+    phase5_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    phase5_v4.add_argument("--eligibility-path", type=Path, default=Path("reports/tables/v4_ba_year_eligibility.json"))
+    phase5_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase6_v4 = commands.add_parser("openai-ledger-v4", help="run Phase 6 V4 OpenAI evidence ledger and site-mapping audit")
+    phase6_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    phase6_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase7_v4 = commands.add_parser("allocation-scenarios-v4", help="run Phase 7 V4 allocation scenarios")
+    phase7_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    phase7_v4.add_argument("--baseline-metrics-path", type=Path, default=Path("reports/tables/v4_baseline_ba_metrics.json"))
+    phase7_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase8_v4 = commands.add_parser("deterministic-exposure-v4", help="run Phase 8 V4 deterministic descriptive exposure engine")
+    phase8_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    phase8_v4.add_argument("--baseline-metrics-path", type=Path, default=Path("reports/tables/v4_baseline_ba_metrics.json"))
+    phase8_v4.add_argument("--allocation-scenarios-path", type=Path, default=Path("reports/tables/v4_allocation_scenarios.json"))
+    phase8_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase9_v4 = commands.add_parser("robustness-checks-v4", help="run Phase 9 V4 robustness and retrospective checks")
+    phase9_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    phase9_v4.add_argument("--baseline-metrics-path", type=Path, default=Path("reports/tables/v4_baseline_ba_metrics.json"))
+    phase9_v4.add_argument("--allocation-scenarios-path", type=Path, default=Path("reports/tables/v4_allocation_scenarios.json"))
+    phase9_v4.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
+    phase10_v4 = commands.add_parser("research-package-v4", help="run Phase 10 V4 research package and visual outputs")
+    phase10_v4.add_argument("--tables-dir", type=Path, default=Path("reports/tables"))
+    phase10_v4.add_argument("--figures-dir", type=Path, default=Path("reports/figures"))
+    phase10_v4.add_argument("--docs-dir", type=Path, default=Path("docs"))
+    build_v4 = commands.add_parser("build-v4", help="verify a frozen snapshot and rebuild every V4 output offline")
+    build_v4.add_argument("index", type=Path, help="path to the complete V4 snapshot-index.json")
+    build_v4.add_argument("--database-path", type=Path, default=Path("data/processed/v4_openai_30gw.sqlite"))
+    build_v4.add_argument("--tables-dir", type=Path, default=Path("reports/tables"))
+    build_v4.add_argument("--figures-dir", type=Path, default=Path("reports/figures"))
+    build_v4.add_argument("--docs-dir", type=Path, default=Path("docs"))
+    build_v4.add_argument("--audit-id", default="v4-quality-release")
     qc_v3 = commands.add_parser("quality-control-v3", help="run offline V3 quality control and freeze its reconciliation snapshot")
     qc_v3.add_argument("--database-path", type=Path, default=Path("data/processed/v3_iso_ne.sqlite"))
     qc_v3.add_argument("--output-dir", type=Path, default=Path("reports/tables"))
@@ -134,6 +173,75 @@ def main() -> None:
         from grid_stress_test.storage.v3_sqlite import normalize_v3_snapshot
 
         print(json.dumps(normalize_v3_snapshot(args.index, args.database_path), indent=2))
+    elif args.command == "normalize-v4":
+        from grid_stress_test.storage.v4_sqlite import normalize_v4_snapshot
+
+        print(json.dumps(normalize_v4_snapshot(args.index, args.database_path), indent=2))
+    elif args.command == "quality-control-v4":
+        from grid_stress_test.quality.v4 import run_v4_quality_control
+
+        print(json.dumps(run_v4_quality_control(args.database_path, args.output_dir, audit_id=args.audit_id), indent=2))
+    elif args.command == "baseline-metrics-v4":
+        from grid_stress_test.metrics.v4 import run_v4_baseline_metrics
+
+        print(json.dumps(run_v4_baseline_metrics(args.database_path, args.eligibility_path, args.output_dir), indent=2))
+    elif args.command == "openai-ledger-v4":
+        from grid_stress_test.evidence.v4 import run_v4_openai_evidence_ledger
+
+        print(json.dumps(run_v4_openai_evidence_ledger(args.database_path, args.output_dir), indent=2))
+    elif args.command == "allocation-scenarios-v4":
+        from grid_stress_test.scenarios.v4 import run_v4_allocation_scenarios
+
+        print(json.dumps(run_v4_allocation_scenarios(args.database_path, args.baseline_metrics_path, args.output_dir), indent=2))
+    elif args.command == "deterministic-exposure-v4":
+        from grid_stress_test.exposure.v4 import run_v4_deterministic_exposure
+
+        print(json.dumps(
+            run_v4_deterministic_exposure(
+                args.database_path,
+                args.baseline_metrics_path,
+                args.allocation_scenarios_path,
+                args.output_dir,
+            ),
+            indent=2,
+        ))
+    elif args.command == "robustness-checks-v4":
+        from grid_stress_test.robustness.v4 import run_v4_robustness_checks
+
+        print(json.dumps(
+            run_v4_robustness_checks(
+                args.database_path,
+                args.baseline_metrics_path,
+                args.allocation_scenarios_path,
+                args.output_dir,
+            ),
+            indent=2,
+        ))
+    elif args.command == "research-package-v4":
+        from grid_stress_test.publish.v4 import build_v4_research_package
+
+        print(json.dumps(
+            build_v4_research_package(
+                tables_dir=args.tables_dir,
+                figures_dir=args.figures_dir,
+                docs_dir=args.docs_dir,
+            ),
+            indent=2,
+        ))
+    elif args.command == "build-v4":
+        from grid_stress_test.workflows.v4 import build_v4_offline
+
+        print(json.dumps(
+            build_v4_offline(
+                args.index,
+                database_path=args.database_path,
+                tables_dir=args.tables_dir,
+                figures_dir=args.figures_dir,
+                docs_dir=args.docs_dir,
+                audit_id=args.audit_id,
+            ),
+            indent=2,
+        ))
     elif args.command == "quality-control-v3":
         from grid_stress_test.quality.v3 import run_v3_quality_control
 

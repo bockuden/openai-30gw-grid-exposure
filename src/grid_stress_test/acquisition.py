@@ -220,17 +220,14 @@ def acquire_snapshot(
         output_root.mkdir(parents=True, exist_ok=True)
         partial_dir.replace(final_dir)
         return verify_snapshot(final_dir / "snapshot-index.json")
-    except Exception as error:
-        _write_json(
-            partial_dir / "acquisition-failure.json",
-            {
-                "snapshot_id": snapshot_id,
-                "failed_at": datetime.now(UTC).isoformat(),
-                "error_type": type(error).__name__,
-                "message": _redact(str(error), secret_values),
-                "completed_artifacts": [entry["artifact_id"] for entry in artifact_entries],
-                "failures": run_failures,
-            },
+    except BaseException as error:
+        _write_failure_record(
+            partial_dir=partial_dir,
+            snapshot_id=snapshot_id,
+            error=error,
+            artifact_entries=artifact_entries,
+            run_failures=run_failures,
+            secret_values=secret_values,
         )
         raise
 
@@ -554,6 +551,29 @@ def _excluded_entry(snapshot_id: str, artifact: dict[str, Any], retrieved_at: st
         "source_page_url": artifact["source_page_url"],
         "reason": artifact.get("policy") or artifact.get("classification") or "not a required automatic artifact",
     }
+
+
+def _write_failure_record(
+    *,
+    partial_dir: Path,
+    snapshot_id: str,
+    error: BaseException,
+    artifact_entries: list[dict[str, Any]],
+    run_failures: list[dict[str, str]],
+    secret_values: Iterable[str],
+) -> None:
+    message = str(error).strip() or ("interrupted by user" if isinstance(error, KeyboardInterrupt) else type(error).__name__)
+    _write_json(
+        partial_dir / "acquisition-failure.json",
+        {
+            "snapshot_id": snapshot_id,
+            "failed_at": datetime.now(UTC).isoformat(),
+            "error_type": type(error).__name__,
+            "message": _redact(message, secret_values),
+            "completed_artifacts": [entry["artifact_id"] for entry in artifact_entries],
+            "failures": run_failures,
+        },
+    )
 
 
 def _build_index(

@@ -1,0 +1,377 @@
+ba_code,year,expected_hours,raw_rows_present,usable_rows_present,raw_coverage_ratio,usable_coverage_ratio,duplicate_local_labels,gap_count,negative_demand_issue_count,peak_demand_mw,peak_net_generation_mw,peak_net_import_mw,status,rationale
+AEC,2019,8760,8682,8682,0.9910958904109589,0.9910958904109589,0,78,0,995.0,1532.0,366.0,not_assessable,78 missing local-hour labels
+AEC,2020,8784,8761,8761,0.9973816029143898,0.9973816029143898,0,23,0,1296.0,1601.0,471.0,accepted_with_exclusions,23 missing local-hour labels
+AEC,2021,8760,5838,5838,0.6664383561643835,0.6664383561643835,0,2922,0,1077.0,1288.0,432.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 2922 missing local-hour labels
+AECI,2019,8760,8760,8760,1.0,1.0,0,0,0,4958.0,4277.0,1206.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AECI,2020,8784,8773,8773,0.998747723132969,0.998747723132969,0,11,0,4779.0,4247.0,1435.0,accepted_with_exclusions,11 missing local-hour labels
+AECI,2021,8760,8760,8760,1.0,1.0,0,0,0,5990.0,4342.0,2287.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AECI,2022,8760,8760,8760,1.0,1.0,0,0,0,6292.0,4738.0,1862.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AECI,2023,8760,8760,8760,1.0,1.0,0,0,0,4922.0,4291.0,2222.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AECI,2024,8784,8784,8784,1.0,1.0,0,0,0,6057.0,4731.0,1776.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AECI,2025,8760,8760,8760,1.0,1.0,0,0,0,5758.0,4788.0,2152.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AVA,2019,8760,8736,8735,0.9972602739726028,0.9971461187214612,0,24,1,41267.0,40531.0,1397.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+AVA,2020,8784,8784,8783,1.0,0.9998861566484517,0,0,1,41175.0,40731.0,1128.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+AVA,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,2378.0,1710.0,1197.0,accepted_with_exclusions,1 missing local-hour labels
+AVA,2022,8760,8760,8760,1.0,1.0,0,0,0,2514.0,1671.0,1464.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AVA,2023,8760,8760,8760,1.0,1.0,0,0,0,2395.0,1709.0,1361.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AVA,2024,8784,8784,8783,1.0,0.9998861566484517,0,0,1,11615.0,11101.0,1709.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+AVA,2025,8760,8760,8760,1.0,1.0,0,0,0,2525.0,1748.0,1536.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AZPS,2019,8760,8760,8744,1.0,0.9981735159817352,0,0,16,9993.0,12187.0,2223.0,accepted_with_exclusions,16 negative-demand rows preserved as exclusions
+AZPS,2020,8784,8760,8760,0.9972677595628415,0.9972677595628415,0,24,0,101412.0,19486.0,99615.0,accepted_with_exclusions,24 missing local-hour labels
+AZPS,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,9331.0,7767.0,3770.0,accepted_with_exclusions,1 missing local-hour labels
+AZPS,2022,8760,8760,8760,1.0,1.0,0,0,0,8531.0,6923.0,4392.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AZPS,2023,8760,8760,8758,1.0,0.9997716894977169,0,0,2,9854.0,8020.0,4643.0,accepted_with_exclusions,2 negative-demand rows preserved as exclusions
+AZPS,2024,8784,8784,8784,1.0,1.0,0,0,0,11308.0,9947.0,4564.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+AZPS,2025,8760,8760,8760,1.0,1.0,0,0,0,10529.0,8913.0,7122.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BANC,2019,8760,8758,8534,0.9997716894977169,0.9742009132420091,0,2,224,3298757.0,3298153.0,68229.0,accepted_with_exclusions,224 negative-demand rows preserved as exclusions; 2 missing local-hour labels; coverage below the accepted-without-exclusions threshold
+BANC,2020,8784,8782,8780,0.9997723132969034,0.9995446265938069,0,2,2,34380.0,33918.0,2376.0,accepted_with_exclusions,2 negative-demand rows preserved as exclusions; 2 missing local-hour labels
+BANC,2021,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,14547.0,13882.0,1891.0,accepted_with_exclusions,3 missing local-hour labels
+BANC,2022,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,3297048.0,3296358.0,2365.0,accepted_with_exclusions,1 missing local-hour labels
+BANC,2023,8760,8760,8760,1.0,1.0,0,0,0,10314.0,10105.0,1747.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BANC,2024,8784,8784,8784,1.0,1.0,0,0,0,7069.0,5755.0,1936.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BANC,2025,8760,8760,8760,1.0,1.0,0,0,0,4239.0,3600.0,2422.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BPAT,2019,8760,8760,8760,1.0,1.0,0,0,0,10275.0,15450.0,436.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BPAT,2020,8784,8784,8784,1.0,1.0,0,0,0,11742.0,16782.0,-314.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BPAT,2021,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,10123.0,16599.0,15.0,not_assessable,25 missing local-hour labels
+BPAT,2022,8760,8760,8760,1.0,1.0,0,0,0,11068.0,17858.0,10.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BPAT,2023,8760,8736,8736,0.9972602739726028,0.9972602739726028,0,24,0,10693.0,15543.0,1584.0,accepted_with_exclusions,24 missing local-hour labels
+BPAT,2024,8784,8784,8784,1.0,1.0,0,0,0,11496.0,14883.0,2176.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+BPAT,2025,8760,8760,8760,1.0,1.0,0,0,0,11537.0,16317.0,1386.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CHPD,2019,8760,8738,8738,0.9974885844748859,0.9974885844748859,0,22,0,463.0,1511.0,206.0,accepted_with_exclusions,22 missing local-hour labels
+CHPD,2020,8784,8763,8763,0.9976092896174863,0.9976092896174863,0,21,0,463.0,1472.0,74.0,accepted_with_exclusions,21 missing local-hour labels
+CHPD,2021,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,490.0,1547.0,85.0,not_assessable,25 missing local-hour labels
+CHPD,2022,8760,8760,8760,1.0,1.0,0,0,0,556.0,1556.0,110.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CHPD,2023,8760,8760,8760,1.0,1.0,0,0,0,486.0,1537.0,126.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CHPD,2024,8784,8784,8784,1.0,1.0,0,0,0,583.0,1519.0,257.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CHPD,2025,8760,8760,8760,1.0,1.0,0,0,0,525.0,1719.0,183.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CISO,2019,8760,8750,8750,0.9988584474885844,0.9988584474885844,0,10,0,43849.0,36872.0,16910.0,accepted_with_exclusions,10 missing local-hour labels
+CISO,2020,8784,8781,8781,0.9996584699453552,0.9996584699453552,0,3,0,46643.0,38119.0,17836.0,accepted_with_exclusions,3 missing local-hour labels
+CISO,2021,8760,8754,8754,0.9993150684931507,0.9993150684931507,0,6,0,43615.0,41754.0,13255.0,accepted_with_exclusions,6 missing local-hour labels
+CISO,2022,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,51104.0,43767.0,13684.0,accepted_with_exclusions,3 missing local-hour labels
+CISO,2023,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,44007.0,43709.0,23965.0,accepted_with_exclusions,2 missing local-hour labels
+CISO,2024,8784,8784,8784,1.0,1.0,0,0,0,47571.0,44766.0,10034.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CISO,2025,8760,8760,8760,1.0,1.0,0,0,0,43860.0,43952.0,17647.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLE,2019,8760,8713,8713,0.9946347031963471,0.9946347031963471,0,47,0,12664.0,2154031.0,2352.0,not_assessable,47 missing local-hour labels
+CPLE,2020,8784,8784,8784,1.0,1.0,0,0,0,12470.0,12444.0,2253.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLE,2021,8760,8760,8760,1.0,1.0,0,0,0,12219.0,11782.0,3173.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLE,2022,8760,8737,8737,0.9973744292237443,0.9973744292237443,0,23,0,12808.0,12723.0,2948.0,accepted_with_exclusions,23 missing local-hour labels
+CPLE,2023,8760,8760,8760,1.0,1.0,0,0,0,12268.0,12171.0,2890.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLE,2024,8784,8784,8784,1.0,1.0,0,0,0,13228.0,12438.0,2649.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLE,2025,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,14209.0,12329.0,2909.0,accepted_with_exclusions,1 missing local-hour labels
+CPLW,2019,8760,8713,8713,0.9946347031963471,0.9946347031963471,0,47,0,1121.0,794.0,647.0,not_assessable,47 missing local-hour labels
+CPLW,2020,8784,8784,8784,1.0,1.0,0,0,0,1080.0,923.0,427.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLW,2021,8760,8760,8760,1.0,1.0,0,0,0,1004.0,958.0,410.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLW,2022,8760,8760,8760,1.0,1.0,0,0,0,1325.0,1003.0,535.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLW,2023,8760,8760,8760,1.0,1.0,0,0,0,1010.0,999.0,427.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLW,2024,8784,8784,8784,1.0,1.0,0,0,0,1263.0,1022.0,501.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+CPLW,2025,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,1284.0,1018.0,538.0,accepted_with_exclusions,1 missing local-hour labels
+DOPD,2019,8760,8640,8640,0.9863013698630136,0.9863013698630136,0,120,0,386.0,724.0,194.0,not_assessable,120 missing local-hour labels
+DOPD,2020,8784,7488,7488,0.8524590163934426,0.8524590163934426,0,1296,0,388.0,729.0,129.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 1296 missing local-hour labels
+DOPD,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,467.0,714.0,163.0,accepted_with_exclusions,2 missing local-hour labels
+DOPD,2022,8760,8760,8760,1.0,1.0,0,0,0,517.0,734.0,217.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DOPD,2023,8760,8760,8760,1.0,1.0,0,0,0,442.0,770.0,258.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DOPD,2024,8784,8784,8784,1.0,1.0,0,0,0,553.0,741.0,365.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DOPD,2025,8760,8760,8760,1.0,1.0,0,0,0,509.0,740.0,275.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2019,8760,8737,8737,0.9973744292237443,0.9973744292237443,0,23,0,20597.0,21667.0,3020.0,accepted_with_exclusions,23 missing local-hour labels
+DUK,2020,8784,8784,8784,1.0,1.0,0,0,0,20383.0,20980.0,2328.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2021,8760,8760,8760,1.0,1.0,0,0,0,20310.0,20860.0,2200.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2022,8760,8760,8760,1.0,1.0,0,0,0,21265.0,21516.0,2620.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2023,8760,8760,8760,1.0,1.0,0,0,0,21133.0,21218.0,2390.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2024,8784,8784,8784,1.0,1.0,0,0,0,21587.0,21935.0,2536.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+DUK,2025,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,21931.0,22213.0,3436.0,accepted_with_exclusions,1 missing local-hour labels
+EPE,2019,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,1985.0,1706.0,988.0,accepted_with_exclusions,1 missing local-hour labels
+EPE,2020,8784,8782,8782,0.9997723132969034,0.9997723132969034,0,2,0,2173.0,1256.0,1125.0,accepted_with_exclusions,2 missing local-hour labels
+EPE,2021,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,2052.0,1468.0,1016.0,accepted_with_exclusions,3 missing local-hour labels
+EPE,2022,8760,8760,8760,1.0,1.0,0,0,0,2201.0,1344.0,1051.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+EPE,2023,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,2384.0,1350.0,1136.0,accepted_with_exclusions,1 missing local-hour labels
+EPE,2024,8784,8784,8784,1.0,1.0,0,0,0,2314.0,1569.0,1098.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+EPE,2025,8760,8760,8760,1.0,1.0,0,0,0,2409.0,1901.0,1022.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2019,8760,8760,8760,1.0,1.0,0,0,0,74533.0,73717.0,1210.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2020,8784,8784,8784,1.0,1.0,0,0,0,74166.0,73602.0,1095.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,73476.0,72775.0,1197.0,accepted_with_exclusions,1 missing local-hour labels
+ERCO,2022,8760,8760,8760,1.0,1.0,0,0,0,79830.0,79406.0,1193.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2023,8760,8760,8760,1.0,1.0,0,0,0,85432.0,84618.0,1095.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2024,8784,8784,8784,1.0,1.0,0,0,0,85544.0,85000.0,1143.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ERCO,2025,8760,8760,8760,1.0,1.0,0,0,0,83597.0,83572.0,6849.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FMPP,2019,8760,8737,8737,0.9973744292237443,0.9973744292237443,0,23,0,50426.0,50447.0,700.0,accepted_with_exclusions,23 missing local-hour labels
+FMPP,2020,8784,8736,8736,0.994535519125683,0.994535519125683,0,48,0,330463.0,330376.0,590.0,not_assessable,48 missing local-hour labels
+FMPP,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,90264.0,90251.0,825.0,accepted_with_exclusions,1 missing local-hour labels
+FMPP,2022,8760,8741,8741,0.9978310502283105,0.9978310502283105,0,19,0,3723.0,3807.0,522.0,accepted_with_exclusions,19 missing local-hour labels
+FMPP,2023,8760,8753,8753,0.9992009132420091,0.9992009132420091,0,7,0,4004.0,3877.0,756.0,accepted_with_exclusions,7 missing local-hour labels
+FMPP,2024,8784,8784,8784,1.0,1.0,0,0,0,3765.0,3418.0,1203.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FMPP,2025,8760,8760,8760,1.0,1.0,0,0,0,3978.0,3984.0,672.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2019,8760,8737,8737,0.9973744292237443,0.9973744292237443,0,23,0,12606.0,10919.0,3040.0,accepted_with_exclusions,23 missing local-hour labels
+FPC,2020,8784,8784,8784,1.0,1.0,0,0,0,11555.0,9407.0,3052.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2021,8760,8760,8760,1.0,1.0,0,0,0,11549.0,114153.0,3883.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2022,8760,8760,8760,1.0,1.0,0,0,0,11914.0,9956.0,2895.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2023,8760,8760,8760,1.0,1.0,0,0,0,12559.0,9700.0,3736.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2024,8784,8784,8784,1.0,1.0,0,0,0,11956.0,10529.0,3136.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+FPC,2025,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,12583.0,10857.0,3351.0,accepted_with_exclusions,1 missing local-hour labels
+FPL,2019,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,24991.0,23474.0,1750.0,accepted_with_exclusions,3 missing local-hour labels
+FPL,2020,8784,8768,8767,0.9981785063752276,0.9980646630236795,0,16,1,25340.0,25622.0,1388.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 16 missing local-hour labels
+FPL,2021,8760,8755,8754,0.9994292237442922,0.9993150684931507,0,5,1,31076.0,31298.0,1544.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 5 missing local-hour labels
+FPL,2022,8760,8205,8205,0.9366438356164384,0.9366438356164384,0,555,0,32666.0,33263.0,1584.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 555 missing local-hour labels
+FPL,2023,8760,8661,8660,0.9886986301369863,0.9885844748858448,0,99,1,72201.0,72259.0,1837.0,not_assessable,99 missing local-hour labels
+FPL,2024,8784,8735,8735,0.9944216757741348,0.9944216757741348,0,49,0,32218.0,32674.0,1362.0,not_assessable,49 missing local-hour labels
+FPL,2025,8760,8760,8760,1.0,1.0,0,0,0,28963.0,29330.0,1652.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GCPD,2019,8760,8760,8760,1.0,1.0,0,0,0,846.0,1717.0,434.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GCPD,2020,8784,8784,8784,1.0,1.0,0,0,0,859.0,2361.0,231.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GCPD,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,947.0,1802.0,407.0,accepted_with_exclusions,2 missing local-hour labels
+GCPD,2022,8760,8760,8760,1.0,1.0,0,0,0,990.0,2342.0,364.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GCPD,2023,8760,8760,8760,1.0,1.0,0,0,0,978.0,1719.0,447.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GCPD,2024,8784,8783,8783,0.9998861566484517,0.9998861566484517,0,1,0,1058.0,1655.0,507.0,accepted_with_exclusions,1 missing local-hour labels
+GCPD,2025,8760,8760,8760,1.0,1.0,0,0,0,1053.0,1791.0,641.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GVL,2019,8760,7719,7719,0.8811643835616438,0.8811643835616438,0,1041,0,681.0,636.0,217.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 1041 missing local-hour labels
+GVL,2020,8784,8693,8693,0.9896402550091075,0.9896402550091075,0,91,0,450.0,429.0,182.0,not_assessable,91 missing local-hour labels
+GVL,2021,8760,8745,8745,0.9982876712328768,0.9982876712328768,0,15,0,565.0,543.0,186.0,accepted_with_exclusions,15 missing local-hour labels
+GVL,2022,8760,8740,8739,0.997716894977169,0.9976027397260274,0,20,1,2006.0,1865.0,220.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 20 missing local-hour labels
+GVL,2023,8760,8760,8760,1.0,1.0,0,0,0,468.0,449.0,203.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GVL,2024,8784,8784,8784,1.0,1.0,0,0,0,461.0,430.0,216.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+GVL,2025,8760,8760,8760,1.0,1.0,0,0,0,560.0,472.0,211.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+HST,2019,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,115.0,5.0,115.0,accepted_with_exclusions,3 missing local-hour labels
+HST,2020,8784,8745,8745,0.9955601092896175,0.9955601092896175,0,39,0,311.0,31.0,311.0,not_assessable,39 missing local-hour labels
+HST,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,116.0,2.0,116.0,accepted_with_exclusions,1 missing local-hour labels
+HST,2022,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,119.0,1.0,119.0,accepted_with_exclusions,3 missing local-hour labels
+HST,2023,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,125.0,3.0,125.0,accepted_with_exclusions,2 missing local-hour labels
+HST,2024,8784,8783,8783,0.9998861566484517,0.9998861566484517,0,1,0,126.0,2.0,125.0,accepted_with_exclusions,1 missing local-hour labels
+HST,2025,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,147.0,1.0,147.0,accepted_with_exclusions,1 missing local-hour labels
+IID,2019,8760,8760,8760,1.0,1.0,0,0,0,1067.0,992.0,526.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IID,2020,8784,8760,8760,0.9972677595628415,0.9972677595628415,0,24,0,1123.0,1079.0,674.0,accepted_with_exclusions,24 missing local-hour labels
+IID,2021,8760,8760,8760,1.0,1.0,0,0,0,1133.0,1075.0,399.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IID,2022,8760,8760,8760,1.0,1.0,0,0,0,1090.0,1351.0,216.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IID,2023,8760,8712,8712,0.9945205479452055,0.9945205479452055,0,48,0,1152.0,1255.0,412.0,not_assessable,48 missing local-hour labels
+IID,2024,8784,8736,8724,0.994535519125683,0.9931693989071039,0,48,12,1177.0,1153.0,615.0,not_assessable,48 missing local-hour labels
+IID,2025,8760,8760,8760,1.0,1.0,0,0,0,1133.0,1317.0,268.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2019,8760,8760,8760,1.0,1.0,0,0,0,3515.0,2708.0,1471.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2020,8784,8784,8784,1.0,1.0,0,0,0,3651.0,2585.0,1698.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,4067.0,2586.0,2136.0,accepted_with_exclusions,2 missing local-hour labels
+IPCO,2022,8760,8760,8760,1.0,1.0,0,0,0,3889.0,2759.0,1898.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2023,8760,8760,8760,1.0,1.0,0,0,0,3932.0,2991.0,1656.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2024,8784,8784,8784,1.0,1.0,0,0,0,4111.0,3082.0,1909.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+IPCO,2025,8760,8760,8760,1.0,1.0,0,0,0,3932.0,3070.0,1677.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ISNE,2019,8760,8760,8760,1.0,1.0,0,0,0,23973.0,20617.0,4314.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ISNE,2020,8784,8784,8784,1.0,1.0,0,0,0,24697.0,21524.0,4014.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ISNE,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,25101.0,22529.0,12307.0,accepted_with_exclusions,2 missing local-hour labels
+ISNE,2022,8760,8760,8760,1.0,1.0,0,0,0,24233.0,22933.0,4206.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ISNE,2023,8760,8760,8760,1.0,1.0,0,0,0,23475.0,20347.0,4386.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+ISNE,2024,8784,8781,8781,0.9996584699453552,0.9996584699453552,0,3,0,24255.0,20986.0,4637.0,accepted_with_exclusions,3 missing local-hour labels
+ISNE,2025,8760,8760,8760,1.0,1.0,0,0,0,25898.0,22928.0,4788.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+JEA,2019,8760,8665,8665,0.9891552511415526,0.9891552511415526,0,95,0,2644.0,2128.0,987.0,not_assessable,95 missing local-hour labels
+JEA,2020,8784,8640,8640,0.9836065573770492,0.9836065573770492,0,144,0,2658.0,2416.0,922.0,not_assessable,144 missing local-hour labels
+JEA,2021,8760,8754,8754,0.9993150684931507,0.9993150684931507,0,6,0,2582.0,2131.0,993.0,accepted_with_exclusions,6 missing local-hour labels
+JEA,2022,8760,8760,8760,1.0,1.0,0,0,0,2816.0,2260.0,953.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+JEA,2023,8760,8760,8760,1.0,1.0,0,0,0,2816.0,2214.0,1095.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+JEA,2024,8784,8712,8712,0.9918032786885246,0.9918032786885246,0,72,0,2765.0,2243.0,1099.0,not_assessable,72 missing local-hour labels
+JEA,2025,8760,8760,8760,1.0,1.0,0,0,0,2968.0,2336.0,1713.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LDWP,2019,8760,8712,8712,0.9945205479452055,0.9945205479452055,0,48,0,6212.0,5796.0,1329.0,not_assessable,48 missing local-hour labels
+LDWP,2020,8784,8738,8738,0.9947632058287796,0.9947632058287796,0,46,0,6286.0,5895.0,1255.0,not_assessable,46 missing local-hour labels
+LDWP,2021,8760,8739,8739,0.9976027397260274,0.9976027397260274,0,21,0,5526.0,5630.0,2579.0,accepted_with_exclusions,21 missing local-hour labels
+LDWP,2022,8760,8760,8760,1.0,1.0,0,0,0,6170.0,5674.0,2187.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LDWP,2023,8760,8711,8711,0.994406392694064,0.994406392694064,0,49,0,5510.0,5018.0,1978.0,not_assessable,49 missing local-hour labels
+LDWP,2024,8784,8784,8784,1.0,1.0,0,0,0,6158.0,5738.0,1834.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LDWP,2025,8760,8760,8760,1.0,1.0,0,0,0,5823.0,5302.0,3523.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LGEE,2019,8760,8712,8711,0.9945205479452055,0.994406392694064,0,48,1,1681732.0,8122.0,1677703.0,not_assessable,48 missing local-hour labels
+LGEE,2020,8784,8720,8719,0.9927140255009107,0.9926001821493625,0,64,1,6391.0,6599.0,404.0,not_assessable,64 missing local-hour labels
+LGEE,2021,8760,8700,8699,0.9931506849315068,0.9930365296803653,0,60,1,7153.0,7110.0,4161.0,not_assessable,60 missing local-hour labels
+LGEE,2022,8760,8760,8760,1.0,1.0,0,0,0,7544.0,7025.0,1515.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LGEE,2023,8760,8760,8760,1.0,1.0,0,0,0,7381.0,6716.0,985.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LGEE,2024,8784,8784,8784,1.0,1.0,0,0,0,7651.0,7341.0,1044.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+LGEE,2025,8760,8760,8760,1.0,1.0,0,0,0,7858.0,10528.0,1537.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+MISO,2019,8760,8754,8754,0.9993150684931507,0.9993150684931507,0,6,0,116600.0,110684.0,11488.0,accepted_with_exclusions,6 missing local-hour labels
+MISO,2020,8784,8784,8784,1.0,1.0,0,0,0,112940.0,108643.0,11195.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+MISO,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,114226.0,114032.0,10689.0,accepted_with_exclusions,2 missing local-hour labels
+MISO,2022,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,116392.0,117290.0,8704.0,accepted_with_exclusions,3 missing local-hour labels
+MISO,2023,8760,8760,8760,1.0,1.0,0,0,0,120781.0,118316.0,9797.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+MISO,2024,8784,8760,8760,0.9972677595628415,0.9972677595628415,0,24,0,121560.0,114113.0,9021.0,accepted_with_exclusions,24 missing local-hour labels
+MISO,2025,8760,8760,8760,1.0,1.0,0,0,0,118661.0,115691.0,11095.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NEVP,2019,8760,8751,8751,0.998972602739726,0.998972602739726,0,9,0,8292.0,6635.0,2173.0,accepted_with_exclusions,9 missing local-hour labels
+NEVP,2020,8784,8775,8775,0.9989754098360656,0.9989754098360656,0,9,0,8657.0,6339.0,3255.0,accepted_with_exclusions,9 missing local-hour labels
+NEVP,2021,8760,8760,8760,1.0,1.0,0,0,0,9357.0,6764.0,3818.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NEVP,2022,8760,8760,8760,1.0,1.0,0,0,0,8970.0,7218.0,3192.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NEVP,2023,8760,8760,8760,1.0,1.0,0,0,0,9249.0,7195.0,3507.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NEVP,2024,8784,8784,8784,1.0,1.0,0,0,0,68633.0,66918.0,3065.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NEVP,2025,8760,8760,8760,1.0,1.0,0,0,0,9239.0,9284.0,4953.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NSB,2019,8760,8327,8327,0.9505707762557077,0.9505707762557077,0,433,0,8693.0,0.0,8693.0,not_assessable,433 missing local-hour labels
+NSB,2020,8784,120,120,0.01366120218579235,0.01366120218579235,0,8664,0,69.0,0.0,69.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 8664 missing local-hour labels
+NWMT,2019,8760,8736,8735,0.9972602739726028,0.9971461187214612,0,24,1,5157.0,3109.0,2357.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+NWMT,2020,8784,8783,8783,0.9998861566484517,0.9998861566484517,0,1,0,12219.0,12746.0,843.0,accepted_with_exclusions,1 missing local-hour labels
+NWMT,2021,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,2871.0,2545.0,1023.0,accepted_with_exclusions,3 missing local-hour labels
+NWMT,2022,8760,8760,8760,1.0,1.0,0,0,0,1977.0,2686.0,338.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NWMT,2023,8760,8760,8759,1.0,0.9998858447488584,0,0,1,1992.0,3031.0,304.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+NWMT,2024,8784,8784,8783,1.0,0.9998861566484517,0,0,1,21967.0,22867.0,1165.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+NWMT,2025,8760,8760,8760,1.0,1.0,0,0,0,2738.0,3434.0,719.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2019,8760,8760,8760,1.0,1.0,0,0,0,30397.0,27622.0,5697.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2020,8784,8784,8784,1.0,1.0,0,0,0,30660.0,28836.0,5417.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,30919.0,27790.0,6037.0,accepted_with_exclusions,2 missing local-hour labels
+NYIS,2022,8760,8760,8760,1.0,1.0,0,0,0,30505.0,27057.0,6334.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2023,8760,8760,8760,1.0,1.0,0,0,0,30206.0,26753.0,5929.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2024,8784,8784,8784,1.0,1.0,0,0,0,28990.0,27099.0,5662.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+NYIS,2025,8760,8760,8760,1.0,1.0,0,0,0,31857.0,29346.0,5872.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2019,8760,8760,8760,1.0,1.0,0,0,0,8713.0,8360.0,2508.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2020,8784,8784,8784,1.0,1.0,0,0,0,8590.0,8506.0,2561.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2021,8760,8760,8760,1.0,1.0,0,0,0,12566.0,13583.0,2490.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2022,8760,8760,8760,1.0,1.0,0,0,0,9494.0,9653.0,2103.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2023,8760,8760,8760,1.0,1.0,0,0,0,65826.0,9324.0,57280.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2024,8784,8784,8784,1.0,1.0,0,0,0,9562.0,9954.0,2355.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACE,2025,8760,8760,8760,1.0,1.0,0,0,0,9717.0,10929.0,2072.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2019,8760,8760,8760,1.0,1.0,0,0,0,3874.0,2755.0,2297.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2020,8784,8784,8784,1.0,1.0,0,0,0,3703.0,2388.0,2367.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2021,8760,8760,8760,1.0,1.0,0,0,0,5446.0,4125.0,2645.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2022,8760,8760,8760,1.0,1.0,0,0,0,3972.0,2540.0,3494.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2023,8760,8760,8760,1.0,1.0,0,0,0,3984.0,1453.0,3594.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2024,8784,8784,8784,1.0,1.0,0,0,0,4005.0,1394.0,3532.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PACW,2025,8760,8760,8760,1.0,1.0,0,0,0,4195.0,2039.0,3858.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PGE,2019,8760,8448,8448,0.9643835616438357,0.9643835616438357,0,312,0,5193.0,2818.0,3005.0,not_assessable,312 missing local-hour labels
+PGE,2020,8784,8784,8784,1.0,1.0,0,0,0,5626.0,4079.0,3106.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PGE,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,4471.0,1418.0,3468.0,accepted_with_exclusions,2 missing local-hour labels
+PGE,2022,8760,8760,8760,1.0,1.0,0,0,0,4273.0,1393.0,3276.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PGE,2023,8760,8760,8760,1.0,1.0,0,0,0,4504.0,1453.0,3336.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PGE,2024,8784,8784,8784,1.0,1.0,0,0,0,4375.0,1440.0,3323.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PGE,2025,8760,8760,8760,1.0,1.0,0,0,0,4463.0,1817.0,3429.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PJM,2019,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,417669.0,155263.0,317700.0,accepted_with_exclusions,1 missing local-hour labels
+PJM,2020,8784,8738,8738,0.9947632058287796,0.9947632058287796,0,46,0,262651.0,257186.0,145253.0,not_assessable,46 missing local-hour labels
+PJM,2021,8760,8760,8760,1.0,1.0,0,0,0,2147480000.0,2147480000.0,547000.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PJM,2022,8760,8737,8737,0.9973744292237443,0.9973744292237443,0,23,0,148528.0,152371.0,2691.0,accepted_with_exclusions,23 missing local-hour labels
+PJM,2023,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,147605.0,152361.0,2900.0,not_assessable,25 missing local-hour labels
+PJM,2024,8784,8762,8762,0.9974954462659381,0.9974954462659381,0,22,0,153121.0,156244.0,3833.0,accepted_with_exclusions,22 missing local-hour labels
+PJM,2025,8760,8760,8760,1.0,1.0,0,0,0,160560.0,163021.0,5266.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2019,8760,8760,8760,1.0,1.0,0,0,0,2587.0,2578.0,1005.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2020,8784,8784,8784,1.0,1.0,0,0,0,2612.0,2631.0,946.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2021,8760,8760,8760,1.0,1.0,0,0,0,2586.0,3085.0,872.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2022,8760,8760,8760,1.0,1.0,0,0,0,2787.0,3246.0,1079.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2023,8760,8760,8760,1.0,1.0,0,0,0,2801.0,3296.0,1007.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2024,8784,8784,8784,1.0,1.0,0,0,0,2754.0,3432.0,1435.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PNM,2025,8760,8760,8760,1.0,1.0,0,0,0,2736.0,3573.0,1415.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2019,8760,8760,8760,1.0,1.0,0,0,0,9640.0,8934.0,1680.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2020,8784,8784,8784,1.0,1.0,0,0,0,9501.0,8912.0,1556.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2021,8760,8760,8760,1.0,1.0,0,0,0,9853.0,9411.0,1183.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2022,8760,8760,8760,1.0,1.0,0,0,0,9147.0,8926.0,1110.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2023,8760,8592,8582,0.9808219178082191,0.9796803652968037,0,168,10,19352.0,19668.0,766.0,not_assessable,168 missing local-hour labels
+PSCO,2024,8784,8784,8784,1.0,1.0,0,0,0,9285.0,9672.0,1074.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSCO,2025,8760,8760,8760,1.0,1.0,0,0,0,9079.0,9237.0,1347.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSEI,2019,8760,8265,8265,0.9434931506849316,0.9434931506849316,0,495,0,5431.0,3235.0,3755.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 495 missing local-hour labels
+PSEI,2020,8784,50,50,0.005692167577413479,0.005692167577413479,0,8734,0,3352.0,2342.0,1242.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 8734 missing local-hour labels
+PSEI,2021,8760,8750,8750,0.9988584474885844,0.9988584474885844,0,10,0,5007.0,1607.0,4260.0,accepted_with_exclusions,10 missing local-hour labels
+PSEI,2022,8760,8760,8760,1.0,1.0,0,0,0,5154.0,1393.0,4146.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSEI,2023,8760,8760,8760,1.0,1.0,0,0,0,4675.0,1613.0,3620.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSEI,2024,8784,8784,8784,1.0,1.0,0,0,0,5293.0,1649.0,3771.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+PSEI,2025,8760,8760,8760,1.0,1.0,0,0,0,4935.0,1437.0,3974.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SC,2019,8760,8713,8713,0.9946347031963471,0.9946347031963471,0,47,0,4180.0,3846.0,1542.0,not_assessable,47 missing local-hour labels
+SC,2020,8784,8737,8737,0.9946493624772313,0.9946493624772313,0,47,0,4467.0,3527.0,1742.0,not_assessable,47 missing local-hour labels
+SC,2021,8760,8736,8736,0.9972602739726028,0.9972602739726028,0,24,0,4635.0,3551.0,1905.0,accepted_with_exclusions,24 missing local-hour labels
+SC,2022,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,5342.0,3986.0,2391.0,accepted_with_exclusions,1 missing local-hour labels
+SC,2023,8760,8760,8760,1.0,1.0,0,0,0,4940.0,4085.0,1742.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SC,2024,8784,8711,8711,0.9916894353369763,0.9916894353369763,0,73,0,5219.0,4142.0,1998.0,not_assessable,73 missing local-hour labels
+SC,2025,8760,8760,8760,1.0,1.0,0,0,0,5304.0,4409.0,1889.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCEG,2019,8760,8736,8736,0.9972602739726028,0.9972602739726028,0,24,0,4777.0,5251.0,908.0,accepted_with_exclusions,24 missing local-hour labels
+SCEG,2020,8784,8784,8784,1.0,1.0,0,0,0,4655.0,4936.0,630.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCEG,2021,8760,8760,8760,1.0,1.0,0,0,0,4647.0,5176.0,906.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCEG,2022,8760,8760,8760,1.0,1.0,0,0,0,5824.0,6000.0,723.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCEG,2023,8760,8687,8687,0.9916666666666667,0.9916666666666667,0,73,0,4869.0,5119.0,840.0,not_assessable,73 missing local-hour labels
+SCEG,2024,8784,8760,8760,0.9972677595628415,0.9972677595628415,0,24,0,4784.0,5082.0,494.0,accepted_with_exclusions,24 missing local-hour labels
+SCEG,2025,8760,8736,8736,0.9972602739726028,0.9972602739726028,0,24,0,5025.0,5271.0,665.0,accepted_with_exclusions,24 missing local-hour labels
+SCL,2019,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,11174.0,10537.0,1150.0,accepted_with_exclusions,2 missing local-hour labels
+SCL,2020,8784,8783,8783,0.9998861566484517,0.9998861566484517,0,1,0,1747.0,1433.0,1329.0,accepted_with_exclusions,1 missing local-hour labels
+SCL,2021,8760,8757,8757,0.9996575342465753,0.9996575342465753,0,3,0,9497.0,9513.0,1104.0,accepted_with_exclusions,3 missing local-hour labels
+SCL,2022,8760,8760,8760,1.0,1.0,0,0,0,1906.0,1441.0,1310.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCL,2023,8760,8760,8760,1.0,1.0,0,0,0,1782.0,1182.0,1287.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SCL,2024,8784,8783,8782,0.9998861566484517,0.9997723132969034,0,1,1,2027.0,1230.0,1418.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 1 missing local-hour labels
+SCL,2025,8760,8760,8760,1.0,1.0,0,0,0,1816.0,1628.0,1363.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SEC,2019,8760,8712,2866,0.9945205479452055,0.3271689497716895,0,48,5846,10138.0,2242021.0,2239660.0,not_assessable,usable coverage below minimum threshold; 48 missing local-hour labels
+SEC,2020,8784,8736,8079,0.994535519125683,0.91974043715847,0,48,657,8212.0,4973.0,6332.0,not_assessable,usable coverage below minimum threshold; 48 missing local-hour labels
+SEC,2021,8760,8712,8230,0.9945205479452055,0.9394977168949772,0,48,482,7759.0,3346.0,5776.0,not_assessable,usable coverage below minimum threshold; 48 missing local-hour labels
+SEC,2022,8760,8737,8691,0.9973744292237443,0.9921232876712329,0,23,46,9072.0,3977.0,7509.0,accepted_with_exclusions,46 negative-demand rows preserved as exclusions; 23 missing local-hour labels
+SEC,2023,8760,8664,8569,0.989041095890411,0.9781963470319635,0,96,95,6965.0,8410.0,4389.0,not_assessable,96 missing local-hour labels
+SEC,2024,8784,8760,8736,0.9972677595628415,0.994535519125683,0,24,24,1354.0,2609.0,0.0,accepted_with_exclusions,24 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+SEC,2025,8760,8760,8760,1.0,1.0,0,0,0,1560.0,3563.0,0.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2019,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,45515.0,45903.0,12353.0,not_assessable,25 missing local-hour labels
+SOCO,2020,8784,8784,8784,1.0,1.0,0,0,0,44425.0,46758.0,2696.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2021,8760,8760,8760,1.0,1.0,0,0,0,45072.0,47620.0,2323.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2022,8760,8760,8760,1.0,1.0,0,0,0,48073.0,50253.0,2802.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2023,8760,8760,8760,1.0,1.0,0,0,0,45558.0,48064.0,1397.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2024,8784,8784,8784,1.0,1.0,0,0,0,47368.0,48373.0,1659.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SOCO,2025,8760,8760,8760,1.0,1.0,0,0,0,46490.0,49429.0,10501.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SPA,2019,8760,8760,8760,1.0,1.0,0,0,0,138.0,1726.0,-254.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SPA,2020,8784,8784,8783,1.0,0.9998861566484517,0,0,1,122.0,1784.0,-152.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+SPA,2021,8760,8760,8760,1.0,1.0,0,0,0,180.0,1741.0,13.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SPA,2022,8760,8592,8589,0.9808219178082191,0.9804794520547945,0,168,3,154.0,1775.0,31.0,not_assessable,168 missing local-hour labels
+SPA,2023,8760,8760,8741,1.0,0.9978310502283105,0,0,19,116.0,1690.0,53.0,accepted_with_exclusions,19 negative-demand rows preserved as exclusions
+SPA,2024,8784,8784,8780,1.0,0.9995446265938069,0,0,4,112.0,1601.0,29.0,accepted_with_exclusions,4 negative-demand rows preserved as exclusions
+SPA,2025,8760,8756,8756,0.9995433789954338,0.9995433789954338,0,4,0,52.0,1562.0,25.0,accepted_with_exclusions,4 missing local-hour labels
+SRP,2019,8760,8640,8640,0.9863013698630136,0.9863013698630136,0,120,0,7347.0,11885.0,984.0,not_assessable,120 missing local-hour labels
+SRP,2020,8784,8736,8736,0.994535519125683,0.994535519125683,0,48,0,7714.0,44088.0,-1106.0,not_assessable,48 missing local-hour labels
+SRP,2021,8760,8734,8734,0.9970319634703196,0.9970319634703196,0,26,0,7669.0,74643.0,185.0,not_assessable,26 missing local-hour labels
+SRP,2022,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,39298.0,41462.0,2908.0,accepted_with_exclusions,1 missing local-hour labels
+SRP,2023,8760,8760,8760,1.0,1.0,0,0,0,70313.0,71554.0,593.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SRP,2024,8784,8736,8736,0.994535519125683,0.994535519125683,0,48,0,8356.0,10661.0,1178874.0,not_assessable,48 missing local-hour labels
+SRP,2025,8760,8760,8760,1.0,1.0,0,0,0,8784.0,11239.0,528.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SWPP,2019,8760,8760,8760,1.0,1.0,0,0,0,50511.0,50939.0,8259.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SWPP,2020,8784,8784,8784,1.0,1.0,0,0,0,48687.0,49350.0,2367.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SWPP,2021,8760,8759,8759,0.9998858447488584,0.9998858447488584,0,1,0,50850.0,51381.0,5891.0,accepted_with_exclusions,1 missing local-hour labels
+SWPP,2022,8760,8760,8760,1.0,1.0,0,0,0,53016.0,52516.0,2717.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SWPP,2023,8760,8760,8760,1.0,1.0,0,0,0,3621097.0,3617992.0,3867.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+SWPP,2024,8784,8759,8759,0.9971539162112932,0.9971539162112932,0,25,0,54247.0,53914.0,13268.0,not_assessable,25 missing local-hour labels
+SWPP,2025,8760,8760,8760,1.0,1.0,0,0,0,54745.0,57228.0,9729.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2019,8760,8760,8760,1.0,1.0,0,0,0,616.0,599.0,196.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2020,8784,8064,8064,0.9180327868852459,0.9180327868852459,0,720,0,576.0,3292.0,180.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 720 missing local-hour labels
+TAL,2021,8760,8760,8760,1.0,1.0,0,0,0,631.0,631.0,205.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2022,8760,8760,8760,1.0,1.0,0,0,0,607.0,602.0,148.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2023,8760,8760,8760,1.0,1.0,0,0,0,616.0,615.0,247.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2024,8784,8784,8784,1.0,1.0,0,0,0,594.0,594.0,236.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TAL,2025,8760,8760,8760,1.0,1.0,0,0,0,623.0,592.0,244.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TEC,2019,8760,8760,8760,1.0,1.0,0,0,0,4413.0,4701.0,634.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TEC,2020,8784,8736,8736,0.994535519125683,0.994535519125683,0,48,0,4358.0,4212.0,797.0,not_assessable,48 missing local-hour labels
+TEC,2021,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,4485.0,4405.0,730.0,not_assessable,25 missing local-hour labels
+TEC,2022,8760,8760,8760,1.0,1.0,0,0,0,4476.0,4685.0,1087.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TEC,2023,8760,8735,8735,0.9971461187214612,0.9971461187214612,0,25,0,4734.0,4900.0,941.0,not_assessable,25 missing local-hour labels
+TEC,2024,8784,8754,8754,0.9965846994535519,0.9965846994535519,0,30,0,4383.0,4513.0,1397.0,not_assessable,30 missing local-hour labels
+TEC,2025,8760,8760,8760,1.0,1.0,0,0,0,4560.0,4343.0,1742.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TEPC,2019,8760,8664,8664,0.989041095890411,0.989041095890411,0,96,0,3525.0,2319.0,1605.0,not_assessable,96 missing local-hour labels
+TEPC,2020,8784,8782,8782,0.9997723132969034,0.9997723132969034,0,2,0,4147.0,2433.0,1935.0,accepted_with_exclusions,2 missing local-hour labels
+TEPC,2021,8760,7990,7990,0.9121004566210046,0.9121004566210046,0,770,0,4126.0,2440.0,1890.0,not_assessable,raw coverage below minimum threshold; usable coverage below minimum threshold; 770 missing local-hour labels
+TEPC,2022,8760,8760,8760,1.0,1.0,0,0,0,4776.0,4369.0,1911.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TEPC,2023,8760,8688,8688,0.9917808219178083,0.9917808219178083,0,72,0,3419.0,2653.0,1596.0,not_assessable,72 missing local-hour labels
+TEPC,2024,8784,8736,8735,0.994535519125683,0.9944216757741348,0,48,1,3319.0,2794.0,1333.0,not_assessable,48 missing local-hour labels
+TEPC,2025,8760,8760,8760,1.0,1.0,0,0,0,3448.0,2794.0,1306.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TIDC,2019,8760,8688,8687,0.9917808219178083,0.9916666666666667,0,72,1,643.0,504.0,414.0,not_assessable,72 missing local-hour labels
+TIDC,2020,8784,8784,8784,1.0,1.0,0,0,0,689.0,535.0,362.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TIDC,2021,8760,8687,8687,0.9916666666666667,0.9916666666666667,0,73,0,677.0,551.0,387.0,not_assessable,73 missing local-hour labels
+TIDC,2022,8760,8760,8760,1.0,1.0,0,0,0,727.0,524.0,375.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TIDC,2023,8760,8760,8760,1.0,1.0,0,0,0,688.0,499.0,308.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TIDC,2024,8784,8784,8784,1.0,1.0,0,0,0,714.0,552.0,318.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TIDC,2025,8760,8760,8760,1.0,1.0,0,0,0,654.0,480.0,335.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2019,8760,8760,8760,1.0,1.0,0,0,0,939.0,575.0,712.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2020,8784,8784,8784,1.0,1.0,0,0,0,894.0,724.0,636.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,968.0,720.0,533.0,accepted_with_exclusions,2 missing local-hour labels
+TPWR,2022,8760,8760,8760,1.0,1.0,0,0,0,973.0,671.0,607.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2023,8760,8760,8760,1.0,1.0,0,0,0,920.0,578.0,623.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2024,8784,8784,8784,1.0,1.0,0,0,0,984.0,650.0,512.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TPWR,2025,8760,8760,8760,1.0,1.0,0,0,0,936.0,694.0,595.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TVA,2019,8760,8663,8663,0.9889269406392694,0.9889269406392694,0,97,0,59568.0,60313.0,3442.0,not_assessable,97 missing local-hour labels
+TVA,2020,8784,8760,8760,0.9972677595628415,0.9972677595628415,0,24,0,43225.0,43076.0,4152.0,accepted_with_exclusions,24 missing local-hour labels
+TVA,2021,8760,8736,8735,0.9972602739726028,0.9971461187214612,0,24,1,30340.0,28191.0,5184.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+TVA,2022,8760,8760,8759,1.0,0.9998858447488584,0,0,1,33225.0,28039.0,7291.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+TVA,2023,8760,8760,8760,1.0,1.0,0,0,0,31846.0,27546.0,4972.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+TVA,2024,8784,8784,8782,1.0,0.9997723132969034,0,0,2,9931754.0,948478.0,9903093.0,accepted_with_exclusions,2 negative-demand rows preserved as exclusions
+TVA,2025,8760,8760,8760,1.0,1.0,0,0,0,35086.0,29321.0,8020.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+WACM,2019,8760,8760,8753,1.0,0.9992009132420091,0,0,7,9595.0,11224.0,0.0,accepted_with_exclusions,7 negative-demand rows preserved as exclusions
+WACM,2020,8784,8784,8777,1.0,0.9992030965391621,0,0,7,6334.0,8574.0,-368.0,accepted_with_exclusions,7 negative-demand rows preserved as exclusions
+WACM,2021,8760,8758,8744,0.9997716894977169,0.9981735159817352,0,2,14,5375.0,8134.0,122.0,accepted_with_exclusions,14 negative-demand rows preserved as exclusions; 2 missing local-hour labels
+WACM,2022,8760,8760,8749,1.0,0.9987442922374429,0,0,11,8994.0,9985.0,982.0,accepted_with_exclusions,11 negative-demand rows preserved as exclusions
+WACM,2023,8760,8760,8751,1.0,0.998972602739726,0,0,9,12708.0,13299.0,624.0,accepted_with_exclusions,9 negative-demand rows preserved as exclusions
+WACM,2024,8784,8784,8783,1.0,0.9998861566484517,0,0,1,10061.0,10289.0,2931.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+WACM,2025,8760,8760,8760,1.0,1.0,0,0,0,5610.0,6208.0,2972.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+WALC,2019,8760,8736,8735,0.9972602739726028,0.9971461187214612,0,24,1,94543.0,94342.0,877.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+WALC,2020,8784,8784,8784,1.0,1.0,0,0,0,2251.0,2646.0,749.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+WALC,2021,8760,8736,8735,0.9972602739726028,0.9971461187214612,0,24,1,94444.0,95161.0,779.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 24 missing local-hour labels
+WALC,2022,8760,8760,8759,1.0,0.9998858447488584,0,0,1,6082.0,6346.0,830.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+WALC,2023,8760,8760,8756,1.0,0.9995433789954338,0,0,4,31345.0,31016.0,859.0,accepted_with_exclusions,4 negative-demand rows preserved as exclusions
+WALC,2024,8784,8696,8694,0.9899817850637522,0.9897540983606558,0,88,2,7319.0,7505.0,1117.0,not_assessable,88 missing local-hour labels
+WALC,2025,8760,8760,8760,1.0,1.0,0,0,0,1995.0,2592.0,860.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+WAUW,2019,8760,8759,8758,0.9998858447488584,0.9997716894977169,0,1,1,159.0,92.0,134.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions; 1 missing local-hour labels
+WAUW,2020,8784,8784,8783,1.0,0.9998861566484517,0,0,1,185.0,94.0,139.0,accepted_with_exclusions,1 negative-demand rows preserved as exclusions
+WAUW,2021,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,188.0,91.0,131.0,accepted_with_exclusions,2 missing local-hour labels
+WAUW,2022,8760,8758,8758,0.9997716894977169,0.9997716894977169,0,2,0,167.0,93.0,127.0,accepted_with_exclusions,2 missing local-hour labels
+WAUW,2023,8760,8760,8760,1.0,1.0,0,0,0,167.0,93.0,94.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.
+WAUW,2024,8784,8782,8782,0.9997723132969034,0.9997723132969034,0,2,0,164.0,88.0,144.0,accepted_with_exclusions,2 missing local-hour labels
+WAUW,2025,8760,8760,8760,1.0,1.0,0,0,0,158.0,88.0,127.0,accepted_for_historical_screening,Coverage is complete and no machine-readable exclusions were triggered.

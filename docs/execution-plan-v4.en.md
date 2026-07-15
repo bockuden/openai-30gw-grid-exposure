@@ -153,7 +153,7 @@ aggregation presented as a BA result, and a missing residual allocation bucket.
   region-specific capacity-market logic remain in the repository as historical
   work only; they cannot enter V4 inputs or results.
 
-## Phase 2 — Immutable automated acquisition (`IMPLEMENTED; FULL SNAPSHOT IN PROGRESS`)
+## Phase 2 — Immutable automated acquisition (`COMPLETE`)
 
 Implement one command:
 
@@ -192,9 +192,10 @@ roughly three minutes per monthly all-BA member, which is too slow for a
 practical full historical snapshot. The official EIA Grid Monitor documents
 downloadable six-month balance CSV files; their stable direct URLs must be
 registered and access-tested before replacing the slow API member layout.
-Phase 2 is not accepted until a complete snapshot passes offline verification.
+Phase 2 is accepted with the verified immutable snapshot
+`data/raw/snapshots/v4-2026-07-14`.
 
-## Phase 3 — Offline normalization and BA geography (`PLANNED`)
+## Phase 3 — Offline normalization and BA geography (`COMPLETE AFTER RELEASE AUDIT CORRECTION`)
 
 Normalize the snapshot into a new SQLite database:
 
@@ -212,7 +213,27 @@ known-site arithmetic.
 Acceptance: normalized counts reconcile to source rows; every model row has
 source lineage; no network access is attempted.
 
-## Phase 4 — Historical data quality and BA boundary audit (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `normalize-v4` CLI and the separate
+  `data/processed/v4_openai_30gw.sqlite` database.
+- Imported all 87 preserved source members from the verified V4 snapshot.
+- Classified all `81` EIA-930 respondents as `67` balancing authorities,
+  `13` EIA-calculated regional aggregates, or the `US48` aggregate. Regional
+  and U.S. aggregates remain auditable but are excluded from BA arithmetic.
+- Normalized `3,258,790` BA-hour rows and excluded `2,576,190` aggregate source
+  rows before hourly grouping, eliminating national/regional double counting.
+- Preserved `7,523` negative-demand EIA-930 rows in the dedicated
+  `ba_hourly_balance_issue` table rather than discarding them or coercing them
+  into a favourable value. This keeps raw lineage for the later quality audit.
+- Normalized `75,260` generator-vintage rows from the May 2024 and May 2026
+  EIA-860M workbooks with reported BA code, state, status, technology, and
+  capacity fields.
+- Normalized the preserved OpenAI Newsroom platform capture into two company
+  target rows: `10,000 MW` for the initial 2029 goal and `30,000 MW` for the
+  2030 compute ambition.
+
+## Phase 4 — Historical data quality and BA boundary audit (`COMPLETE AFTER RELEASE AUDIT CORRECTION`)
 
 For each BA and year, calculate coverage, duplicate intervals, gaps, negative
 or impossible values, daylight-saving label behaviour, peak demand, peak net
@@ -231,7 +252,25 @@ is not a complete substitute for all plant-level generation statistics.
 Acceptance: every BA/year entering a scenario passes declared coverage and
 quality thresholds; excluded records are machine-readable.
 
-## Phase 5 — Baseline BA exposure metrics (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `quality-control-v4` CLI and the machine-readable BA-year
+  eligibility outputs:
+  `reports/tables/v4_ba_year_eligibility.{json,csv}`.
+- Added the audit reports:
+  `reports/tables/v4_quality_control.{json,md}`.
+- Audited `55` demand-reporting balancing authorities and `376` BA-year rows
+  across `2019-2025`; the gate asserts `aggregate_rows_in_ba_table = 0`.
+- Classified `201` BA-years as `accepted_for_historical_screening`,
+  `113` as `accepted_with_exclusions`, and `62` as `not_assessable`.
+- Preserved the `7,523` negative-demand EIA-930 rows as machine-readable
+  exclusions through `ba_hourly_balance_issue`; they are not silently corrected
+  or merged into accepted historical rows.
+- The most common exclusion driver was limited missing local-hour labels,
+  while the most common `not_assessable` driver was coverage below the minimum
+  threshold.
+
+## Phase 5 — Baseline BA exposure metrics (`COMPLETE AFTER CORRECTIVE REBUILD`)
 
 Build descriptive, historical metrics for every eligible BA:
 
@@ -248,7 +287,22 @@ firm capacity, available transfer capability, or reliability risk.
 Acceptance: all metrics include a denominator, time window, measure definition,
 and `not_assessable` treatment for incomplete BAs.
 
-## Phase 6 — OpenAI evidence ledger and location mapping (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `baseline-metrics-v4` CLI and the descriptive outputs:
+  `reports/tables/v4_baseline_ba_metrics.{json,csv}`,
+  `reports/tables/v4_generator_nameplate_timeline.{json,csv}`, and
+  `reports/tables/v4_baseline_metrics.md`.
+- Built baseline metrics for `314` eligible BA-year rows:
+  `201` accepted rows plus `113` rows accepted with exclusions.
+- Added annual and seasonal peak demand, annual-average demand, year-over-year
+  and trailing-three-year peak growth, annual and peak-hour
+  net-generation-to-demand ratios, annual average and p95 absolute interchange,
+  peak-period net-import share, and annual net-import-hour share.
+- Added current-vintage (`2026-05`) planned-addition and retirement nameplate
+  measures per BA-year without relabelling them as firm capacity.
+
+## Phase 6 — OpenAI evidence ledger and location mapping (`COMPLETE`)
 
 Create a source-backed ledger for the 30-GW target and public sites. Record
 each statement verbatim within copyright limits or as a short paraphrase with
@@ -266,7 +320,19 @@ scenario and report.
 Acceptance: named sites, target amounts, mappings, and unknowns are visibly
 separated; company target total never changes through mapping.
 
-## Phase 7 — Allocation scenarios (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `openai-ledger-v4` CLI and the outputs:
+  `reports/tables/v4_openai_evidence_ledger.{json,md}`.
+- Published the current company target ledger from the normalized OpenAI
+  Newsroom capture: `10,000 MW` for 2029 and `30,000 MW` for 2030.
+- Published the current site-mapping boundary explicitly:
+  `reported_site_rows = 0`, `known_sites_floor_status = not_assessable`, and
+  `unallocated_or_geographically_unknown_mw_2030 = 30,000 MW`.
+- Preserved the boundary that the named-site artifact remains a
+  `manual_exception`; no automatic BA mapping is invented from state proximity.
+
+## Phase 7 — Allocation scenarios (`COMPLETE AFTER METHODOLOGY CORRECTION`)
 
 Implement configuration-driven scenarios totaling exactly 30,000 MW before any
 curtailment assumption:
@@ -289,7 +355,28 @@ or peak-coincidence assumption, classification, and a double-counting check.
 Acceptance: each scenario reconciles exactly to 30,000 MW across allocated plus
 unallocated buckets; no site gets a nonzero MW solely from its state label.
 
-## Phase 8 — Deterministic exposure engine (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `allocation-scenarios-v4` CLI and the outputs:
+  `reports/tables/v4_allocation_scenarios.{json,csv}`,
+  `reports/tables/v4_allocation_scenario_summary.json`, and
+  `reports/tables/v4_allocation_scenarios.md`.
+- Created seven reconciliation-safe scenarios:
+  `known_sites_floor`, `geographically_unknown`, `balanced_candidate_ba`,
+  `equal_ba_stress`, `texas_concentrated`, `midwest_concentrated`, and
+  `import_exposed_stress`.
+- The neutral scenario allocates proportionally to latest eligible historical
+  peak demand. Equal MW per BA is retained only as an explicit stress test.
+- Every row now carries target year, allocation share, peak-coincidence factor,
+  incremental peak MW, classification, source lineage where applicable, and a
+  machine-readable double-count check.
+- Every scenario reconciles exactly to `30,000 MW` through
+  `allocated_mw + unallocated_or_geographically_unknown_mw`.
+- The concentrated scenarios are labelled `sensitivity_only` and use explicit,
+  documented derived groupings rather than claiming confirmed OpenAI site
+  geography.
+
+## Phase 8 — Deterministic exposure engine (`COMPLETE AFTER PIPELINE CORRECTION`)
 
 For each eligible BA/year/scenario, calculate:
 
@@ -314,7 +401,29 @@ emit `adequate`, `safe`, blackout probability, or available import MW.
 Acceptance: arithmetic reconciles; all affected BA-years have a data-quality
 status; unknown mapping and missing capacity cases remain `not_assessable`.
 
-## Phase 9 — Robustness and retrospective checks (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `deterministic-exposure-v4` CLI and the outputs:
+  `reports/tables/v4_ba_year_exposure.{json,csv}`,
+  `reports/tables/v4_exposure_summary.json`,
+  `reports/tables/v4_exposure_waterfall.{json,csv}`, and
+  `reports/tables/v4_deterministic_exposure.md`.
+- Published `270` assessable BA-scenario rows for target year `2030`. Each row
+  carries a `baseline_reference_year` from the latest eligible historical BA
+  baseline, rather than pretending that 2030 is already observed.
+- Preserved the explicit geographic-residual boundary in the final summary:
+  all `6` scenarios are present, including the zero-row
+  `known_sites_floor` and `geographically_unknown` paths where the full
+  `30,000 MW` remains unallocated.
+- Added a descriptive `exposure_level` policy with declared thresholds only.
+  The engine does not emit adequacy, safety, blackout-probability, or transfer
+  capability claims.
+- Proposed additions are now cumulative after the `2026-05` cutoff through
+  2030. The accepted workbook does not publish source-backed future retirement
+  rows, so retirement and net-delta fields remain `not_assessable` rather than
+  being reported as zero.
+
+## Phase 9 — Robustness and retrospective checks (`COMPLETE WITH EXPLICIT UNMODELED BOUNDARIES`)
 
 Run checks that test model sensitivity rather than invent precision:
 
@@ -330,7 +439,36 @@ Run checks that test model sensitivity rather than invent precision:
 Acceptance: report rank stability, missing-data sensitivity, and realization
 outcomes separately from the main scenario table.
 
-## Phase 10 — Research package and visual outputs (`PLANNED`)
+### Result (2026-07-15)
+
+- Added the offline `robustness-checks-v4` CLI and the outputs:
+  `reports/tables/v4_rank_stability.{json,csv}`,
+  `reports/tables/v4_realization_outcomes.{json,csv}`,
+  `reports/tables/v4_robustness_summary.json`, and
+  `reports/tables/v4_robustness_checks.md`.
+- Published `20` robustness comparison rows:
+  `15` weather-year comparisons for the `2023`, `2024`, and `2025` baselines
+  against the `2025` reference year across `5` allocated scenarios, plus
+  `5` missing-data sensitivity comparisons that drop BA-years marked
+  `accepted_with_exclusions`.
+- The average top-10 overlap across weather-year comparisons is `63.33%`,
+  while the average overlap under missing-data sensitivity is `88.00%`.
+  The corrected proportional and concentrated scenarios are therefore
+  materially sensitive to the historical reference year.
+- Published retrospective realization outcomes for the `2024-05` proposed
+  generator cohort with planned operating dates through `2030`, matched
+  against the later `2026-05` vintage by plant and generator id.
+- The matched cohort contains `1,634` projects: `814` completed
+  (`49.82%`), `188` canceled (`11.51%`), and `606` still proposed by the
+  later vintage, plus `26` other/missing outcomes. Of the still-proposed
+  projects, `463` have a later planned date; all outcome buckets reconcile.
+- Peak-coincidence, future-retirement, and future-import-capability
+  sensitivities remain explicitly not assessable rather than receiving
+  invented assumptions.
+- Zero-row allocation scenarios remain visible in Phase 8, but they do not
+  produce ranking rows in Phase 9 because no BA allocation exists to rank.
+
+## Phase 10 — Research package and visual outputs (`COMPLETE AFTER RELEASE PACKAGING CORRECTION`)
 
 Publish:
 
@@ -346,6 +484,32 @@ Publish:
 
 Every figure must state its metric and limitation. No chart may visually imply
 physical transmission capability or firm resource adequacy.
+
+### Result (2026-07-15)
+
+- Added the offline `research-package-v4` CLI and the package manifest:
+  `reports/tables/v4_research_package_manifest.json`.
+- Published V4-specific package docs:
+  `docs/v4-methodology.md`,
+  `docs/v4-data-dictionary.md`,
+  `docs/v4-limitations.md`,
+  `docs/v4-source-inventory.md`, and
+  `docs/v4-research-package.md`.
+- Published offline SVG figures:
+  `reports/figures/v4_allocated_unallocated_waterfall.svg`,
+  `reports/figures/v4_scenario_heatmap.svg`,
+  `reports/figures/v4_planned_vs_ai_load.svg`,
+  `reports/figures/v4_rank_stability.svg`, and
+  `reports/figures/v4_top_ba_exposure.svg`.
+- Every figure carries a metric-and-limitation statement and avoids implying
+  transmission capability or firm resource adequacy.
+- The package does **not** publish a geographic BA map because no accepted BA
+  geometry source exists in the automatic V4 core. This omission is explicit in
+  the package manifest and in the top-BA exposure figure, rather than being
+  filled by a guessed or unofficial map.
+- Generated Markdown now uses portable relative repository links, reports the
+  nested evidence-ledger values correctly, and states that future retirements
+  are not assessable.
 
 ## Phase 11 — Release gate (`PLANNED`)
 

@@ -1,0 +1,79 @@
+[
+  {
+    "scenario_id": "known_sites_floor",
+    "classification": "source",
+    "allocation_rule": "No automatic named-site artifact is available; the known-sites-floor scenario keeps the full target unallocated.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 0,
+    "allocated_mw": 0,
+    "unallocated_or_geographically_unknown_mw": 30000.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "geographically_unknown",
+    "classification": "derived",
+    "allocation_rule": "The model proves it can run with the entire 30-GW target retained as geographically unknown.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 0,
+    "allocated_mw": 0,
+    "unallocated_or_geographically_unknown_mw": 30000.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "balanced_candidate_ba",
+    "classification": "derived",
+    "allocation_rule": "The residual target is distributed across eligible candidate BAs in proportion to latest eligible historical peak demand.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 54,
+    "allocated_mw": 30000.0,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "equal_ba_stress",
+    "classification": "sensitivity_only",
+    "allocation_rule": "A stress-only path distributes equal MW to each eligible BA; it intentionally magnifies exposure in small systems.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 54,
+    "allocated_mw": 30000.0,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "texas_concentrated",
+    "classification": "sensitivity_only",
+    "allocation_rule": "A sensitivity path allocates 60% to Texas-connected BAs and 40% to the rest, proportionally to latest eligible peak within each group.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 54,
+    "allocated_mw": 30000.0,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "midwest_concentrated",
+    "classification": "sensitivity_only",
+    "allocation_rule": "A sensitivity path allocates 60% to the declared Midwest group and 40% to the rest, proportionally to latest eligible peak within each group.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 54,
+    "allocated_mw": 30000.0,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "total_target_mw": 30000.0
+  },
+  {
+    "scenario_id": "import_exposed_stress",
+    "classification": "sensitivity_only",
+    "allocation_rule": "A stress path allocates 60% to the top import-exposed quartile and 40% to the rest, proportionally to latest eligible peak within each group.",
+    "target_year": 2030,
+    "peak_coincidence_factor": 1.0,
+    "candidate_ba_count": 54,
+    "allocated_mw": 30000.0,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "total_target_mw": 30000.0
+  }
+]

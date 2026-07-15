@@ -1,0 +1,49 @@
+{
+  "audit_id": "v4-quality-release-2026-07-15",
+  "database": "data\\processed\\v4_openai_30gw.sqlite",
+  "created_at": "2026-07-14T13:56:49.436620+00:00",
+  "checks": {
+    "ba_count": 55,
+    "ba_year_rows": 376,
+    "hourly_balance_rows": 3258790,
+    "issue_rows": 7523,
+    "eia930_entity_type_counts": {
+      "balancing_authority": 67,
+      "region_aggregate": 13,
+      "us_aggregate": 1
+    },
+    "aggregate_rows_in_ba_table": 0,
+    "status_counts": {
+      "not_assessable": 62,
+      "accepted_with_exclusions": 113,
+      "accepted_for_historical_screening": 201
+    },
+    "min_year": 2019,
+    "max_year": 2025
+  },
+  "thresholds": {
+    "accepted_for_historical_screening": {
+      "raw_coverage_ratio": 0.99,
+      "usable_coverage_ratio": 0.99,
+      "duplicate_local_labels": 0,
+      "gap_count": 0,
+      "negative_demand_issue_count": 0
+    },
+    "accepted_with_exclusions": {
+      "raw_coverage_ratio": 0.95,
+      "usable_coverage_ratio": 0.95,
+      "max_gap_count": 24,
+      "duplicate_local_labels": 0
+    }
+  },
+  "eligibility_paths": {
+    "json": "reports\\tables\\v4_ba_year_eligibility.json",
+    "csv": "reports\\tables\\v4_ba_year_eligibility.csv"
+  },
+  "notes": [
+    "Negative-demand EIA-930 rows remain preserved separately in ba_hourly_balance_issue and are treated as machine-readable exclusions rather than coerced values.",
+    "Coverage and gaps are assessed on source-reported fixed-EST local labels so the audit follows preserved EIA-930 timestamp semantics.",
+    "Accepted_for_historical_screening means the BA-year can enter descriptive historical screening only; it is not a reliability or adequacy approval.",
+    "EIA-calculated regional and US48 aggregates are classified in eia930_entity and excluded from BA-level arithmetic."
+  ]
+}

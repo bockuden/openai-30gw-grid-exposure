@@ -1,0 +1,111 @@
+[
+  {
+    "scenario_id": "balanced_candidate_ba",
+    "scenario_classification": "derived",
+    "ba_count": 54,
+    "allocated_incremental_peak_mw": 30000.0,
+    "baseline_peak_mw_sum": 834130.0,
+    "scenario_peak_mw_sum": 864130.0,
+    "average_peak_growth_pct": 3.596562,
+    "average_import_dependency_pct": 19.68178,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "exposure_level_counts": {
+      "low": 36,
+      "moderate": 9,
+      "high": 3,
+      "elevated": 6
+    }
+  },
+  {
+    "scenario_id": "equal_ba_stress",
+    "scenario_classification": "sensitivity_only",
+    "ba_count": 54,
+    "allocated_incremental_peak_mw": 30000.0,
+    "baseline_peak_mw_sum": 834130.0,
+    "scenario_peak_mw_sum": 864130.0,
+    "average_peak_growth_pct": 54.695122,
+    "average_import_dependency_pct": 19.68178,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "exposure_level_counts": {
+      "high": 21,
+      "moderate": 9,
+      "elevated": 10,
+      "low": 14
+    }
+  },
+  {
+    "scenario_id": "geographically_unknown",
+    "scenario_classification": "derived",
+    "ba_count": 0,
+    "allocated_incremental_peak_mw": 0,
+    "baseline_peak_mw_sum": 0,
+    "scenario_peak_mw_sum": 0,
+    "average_peak_growth_pct": null,
+    "average_import_dependency_pct": null,
+    "unallocated_or_geographically_unknown_mw": 30000.0,
+    "exposure_level_counts": {}
+  },
+  {
+    "scenario_id": "import_exposed_stress",
+    "scenario_classification": "sensitivity_only",
+    "ba_count": 54,
+    "allocated_incremental_peak_mw": 30000.0,
+    "baseline_peak_mw_sum": 834130.0,
+    "scenario_peak_mw_sum": 864130.0,
+    "average_peak_growth_pct": 6.126855,
+    "average_import_dependency_pct": 19.68178,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "exposure_level_counts": {
+      "elevated": 7,
+      "low": 32,
+      "high": 8,
+      "moderate": 7
+    }
+  },
+  {
+    "scenario_id": "known_sites_floor",
+    "scenario_classification": "source",
+    "ba_count": 0,
+    "allocated_incremental_peak_mw": 0,
+    "baseline_peak_mw_sum": 0,
+    "scenario_peak_mw_sum": 0,
+    "average_peak_growth_pct": null,
+    "average_import_dependency_pct": null,
+    "unallocated_or_geographically_unknown_mw": 30000.0,
+    "exposure_level_counts": {}
+  },
+  {
+    "scenario_id": "midwest_concentrated",
+    "scenario_classification": "sensitivity_only",
+    "ba_count": 54,
+    "allocated_incremental_peak_mw": 30000.0,
+    "baseline_peak_mw_sum": 834130.0,
+    "scenario_peak_mw_sum": 864130.0,
+    "average_peak_growth_pct": 7.210845,
+    "average_import_dependency_pct": 19.68178,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "exposure_level_counts": {
+      "high": 4,
+      "low": 36,
+      "moderate": 8,
+      "elevated": 6
+    }
+  },
+  {
+    "scenario_id": "texas_concentrated",
+    "scenario_classification": "sensitivity_only",
+    "ba_count": 54,
+    "allocated_incremental_peak_mw": 30000.0,
+    "baseline_peak_mw_sum": 834130.0,
+    "scenario_peak_mw_sum": 864130.0,
+    "average_peak_growth_pct": 2.319744,
+    "average_import_dependency_pct": 19.68178,
+    "unallocated_or_geographically_unknown_mw": 0.0,
+    "exposure_level_counts": {
+      "elevated": 7,
+      "low": 35,
+      "high": 4,
+      "moderate": 8
+    }
+  }
+]

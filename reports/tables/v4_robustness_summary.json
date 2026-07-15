@@ -1,0 +1,36 @@
+{
+  "reference_year": 2025,
+  "weather_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "scenario_count": 5,
+  "weather_rank_stability": {
+    "row_count": 15,
+    "average_top10_overlap_rate": 0.633333,
+    "average_mean_absolute_rank_shift": 8.477273
+  },
+  "missing_data_sensitivity": {
+    "row_count": 5,
+    "average_top10_overlap_rate": 0.88,
+    "average_mean_absolute_rank_shift": 3.417391
+  },
+  "realization_outcomes": {
+    "cohort_definition": "2024-05 proposed generators with planned_operating_date <= 2030 and non-null BA code, compared against 2026-05 status",
+    "project_count": 1634,
+    "completed_count": 814,
+    "canceled_count": 188,
+    "still_proposed_count": 606,
+    "other_or_missing_status_count": 26,
+    "delayed_still_proposed_count": 463,
+    "status_reconciliation_count": 1634,
+    "completion_rate_pct": 49.81640146878825,
+    "cancellation_rate_pct": 11.505507955936352
+  },
+  "unmodeled_sensitivity_boundaries": {
+    "peak_coincidence": "not_assessable_without_source_backed_site electrical conversion or coincidence factors",
+    "future_retirements": "not_assessable_in_the_accepted_2026_05_eia860m_extract",
+    "future_import_capability": "prohibited_historical_interchange_is_not_transfer_capability"
+  }
+}
