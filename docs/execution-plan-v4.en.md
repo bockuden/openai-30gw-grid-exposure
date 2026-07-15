@@ -511,7 +511,7 @@ physical transmission capability or firm resource adequacy.
   nested evidence-ledger values correctly, and states that future retirements
   are not assessable.
 
-## Phase 11 — Release gate (`PLANNED`)
+## Phase 11 — Release gate (`COMPLETE`)
 
 Before publishing or pinning:
 
@@ -523,8 +523,8 @@ Before publishing or pinning:
 - verify a clean clone, MIT license, README, source terms, secret scan, commit
   attribution, and exclusion of raw data/credentials;
 - confirm V3 and V4 are distinct in CLI names, databases, reports and docs;
-- state prominently: **V4 is a BA-level feasibility and exposure screen, not a
-  transmission or resource-adequacy determination.**
+- state prominently: **V4 is a BA-level hypothetical allocation-sensitivity
+  and exposure screen, not a transmission or resource-adequacy determination.**
 
 ## Completion definition
 
@@ -532,3 +532,25 @@ V4 is complete only when a clean user can acquire all required automatic
 sources outside a sandbox, reproduce all tracked outputs offline, identify
 which share of 30 GW is geographically supported versus unallocated, and see
 every limitation in the report itself.
+
+### Result (2026-07-15)
+
+- Added one resumable network command (`scripts/acquire_v4_api.ps1`) and one
+  complete offline command (`build-v4`). The verified source snapshot contains
+  `87` members; the clean offline rebuild completed in about `470` seconds on
+  the release workstation.
+- Added API-key-free GitHub Actions and a development dependency extra.
+- The full local suite passes `115` tests. A local clean clone passes `114`
+  tests with one intentional V3 integration skip because the ignored V3 SQLite
+  database is not distributed.
+- Added release-contract tests for EIA aggregate exclusion, 30-GW allocation
+  reconciliation, future-retirement `not_assessable` handling, portable links,
+  canonical output hashes, and API-key-free CI.
+- Added canonical LF/UTF-8 checksums for all generated V4 outputs so the build
+  manifest is stable across Windows and Linux checkouts.
+- Confirmed MIT license, relative README/report links, source terms, ignored
+  `.env` and raw/processed data, no staged credential, GitHub noreply commit
+  attribution, and distinct V3/V4 CLI/database/report namespaces.
+- The release statement remains explicit: **V4 is a BA-level hypothetical
+  allocation-sensitivity and exposure screen, not a transmission or
+  resource-adequacy determination.**

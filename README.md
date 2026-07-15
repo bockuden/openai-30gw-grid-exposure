@@ -71,6 +71,9 @@ offline command:
   data\raw\snapshots\v4-YYYY-MM-DD\snapshot-index.json
 ```
 
+The verified clean rebuild took about eight minutes on the release workstation;
+the command prints its summary only after all phases finish.
+
 Run the API-key-free test suite:
 
 ```powershell
@@ -86,6 +89,7 @@ Run the API-key-free test suite:
 - [Deterministic exposure screen](reports/tables/v4_deterministic_exposure.md)
 - [Robustness checks](reports/tables/v4_robustness_checks.md)
 - [Offline build manifest](reports/tables/v4_offline_build_manifest.json)
+- [Release checklist](docs/v4-release-checklist.md)
 
 Generated charts are in [`reports/figures`](reports/figures), while JSON and CSV
 tables are in [`reports/tables`](reports/tables).
