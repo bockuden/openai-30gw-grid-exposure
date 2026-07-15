@@ -2,7 +2,7 @@
   "snapshot_id": "v4-2026-07-14",
   "input_state": "complete",
   "network_policy": "offline_after_snapshot_acquisition",
-  "output_count": 39,
+  "output_count": 38,
   "outputs": [
     {
       "path": "docs/v4-data-dictionary.md",
@@ -23,11 +23,6 @@
       "path": "docs/v4-research-package.md",
       "sha256": "e135587c6768ddffe095886f27ae6f4cbd85643ea313c4faa4836708caf0e196",
       "bytes": 800
-    },
-    {
-      "path": "docs/v4-source-access.md",
-      "sha256": "71662efc81ccd7711edb3e6fb57f9bb6b5e4449441cdc748b6a8797c9a840740",
-      "bytes": 2164
     },
     {
       "path": "docs/v4-source-inventory.md",

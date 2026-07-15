@@ -85,8 +85,15 @@ def write_v4_output_manifest(
 ) -> Path:
     """Write deterministic hashes for the current generated V4 package."""
 
+    generated_docs = [
+        docs_dir / "v4-methodology.md",
+        docs_dir / "v4-data-dictionary.md",
+        docs_dir / "v4-limitations.md",
+        docs_dir / "v4-source-inventory.md",
+        docs_dir / "v4-research-package.md",
+    ]
     output_paths = sorted(
-        [*tables_dir.glob("v4_*"), *figures_dir.glob("v4_*"), *docs_dir.glob("v4-*")],
+        [*tables_dir.glob("v4_*"), *figures_dir.glob("v4_*"), *generated_docs],
         key=lambda path: path.as_posix(),
     )
     manifest_path = tables_dir / "v4_offline_build_manifest.json"

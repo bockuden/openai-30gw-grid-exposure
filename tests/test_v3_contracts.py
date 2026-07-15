@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import shutil
 from unittest import TestCase
@@ -208,10 +209,13 @@ class V3EiaAcquisitionTests(TestCase):
             "eia930_isne_hourly_2020_2025"
         ]["targets"][0]
         payload = {"response": {"data": [{"respondent": "ISNE"}]}}
-        with patch(
-            "grid_stress_test.ingestion.eia930.Eia930Client.fetch_region_data",
-            return_value=payload,
-        ) as fetch:
+        with (
+            patch.dict(os.environ, {"EIA_API_KEY": "fixture-key"}),
+            patch(
+                "grid_stress_test.ingestion.eia930.Eia930Client.fetch_region_data",
+                return_value=payload,
+            ) as fetch,
+        ):
             response = _download_eia930(target)
 
         self.assertIn(b'"ISNE"', response.content)

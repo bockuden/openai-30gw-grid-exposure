@@ -9,6 +9,8 @@ from grid_stress_test.adequacy.v3 import run_phase8_adequacy
 class V3AdequacyPhase8Tests(unittest.TestCase):
     def test_phase8_writes_non_conclusive_screening_outputs(self) -> None:
         database = Path("data/processed/v3_iso_ne.sqlite")
+        if not database.exists():
+            self.skipTest("V3 integration database is intentionally absent from a clean clone")
         output_dir = Path("tests/.tmp/phase8_reports")
         output_dir.mkdir(parents=True, exist_ok=True)
         result = run_phase8_adequacy(database, output_dir)
