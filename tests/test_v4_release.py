@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from grid_stress_test.storage.v4_sqlite import EIA930_REGION_CODES, EIA930_US_AGGREGATE_CODES
+from grid_stress_test.workflows.v4 import _canonical_output_bytes
 
 
 def test_published_ba_outputs_exclude_eia_aggregates() -> None:
@@ -46,8 +47,9 @@ def test_offline_build_manifest_matches_current_outputs() -> None:
     for row in manifest["outputs"]:
         path = Path(row["path"])
         assert path.is_file()
-        assert path.stat().st_size == row["bytes"]
-        assert sha256(path.read_bytes()).hexdigest() == row["sha256"]
+        payload = _canonical_output_bytes(path)
+        assert len(payload) == row["bytes"]
+        assert sha256(payload).hexdigest() == row["sha256"]
 
 
 def test_ci_is_api_key_free() -> None:

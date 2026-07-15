@@ -100,8 +100,9 @@ def write_v4_output_manifest(
     checksums = [
         {
             "path": path.as_posix(),
-            "sha256": sha256(path.read_bytes()).hexdigest(),
-            "bytes": path.stat().st_size,
+            "sha256": sha256(_canonical_output_bytes(path)).hexdigest(),
+            "bytes": len(_canonical_output_bytes(path)),
+            "hash_encoding": "canonical_lf_utf8" if path.suffix.lower() in _TEXT_OUTPUT_SUFFIXES else "raw_bytes",
         }
         for path in output_paths
         if path.is_file() and path != manifest_path
@@ -115,3 +116,14 @@ def write_v4_output_manifest(
     }
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest_path
+
+
+_TEXT_OUTPUT_SUFFIXES = frozenset({".md", ".json", ".csv", ".svg"})
+
+
+def _canonical_output_bytes(path: Path) -> bytes:
+    raw = path.read_bytes()
+    if path.suffix.lower() not in _TEXT_OUTPUT_SUFFIXES:
+        return raw
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return text.encode("utf-8")
