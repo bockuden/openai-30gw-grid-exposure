@@ -1,5 +1,7 @@
 # OpenAI 30 GW U.S. Grid Exposure Screen
 
+**Independent research; not affiliated with OpenAI.**
+
 A reproducible balancing-authority-level sensitivity study for transparent
 hypothetical allocations of OpenAI's publicly stated 30 GW compute ambition by
 2030.

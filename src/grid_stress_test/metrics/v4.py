@@ -296,7 +296,6 @@ def _generator_timeline(connection: sqlite3.Connection) -> list[dict[str, object
 
 def _apply_growth_metrics(rows: list[V4BaselineBaYearRow], by_ba: dict[str, list[V4BaselineBaYearRow]]) -> list[V4BaselineBaYearRow]:
     updated: list[V4BaselineBaYearRow] = []
-    rows_by_key = {(row.ba_code, row.year): row for row in rows}
     for ba_code, ba_rows in by_ba.items():
         ordered = sorted(ba_rows, key=lambda row: row.year)
         for index, row in enumerate(ordered):

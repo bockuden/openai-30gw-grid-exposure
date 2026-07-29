@@ -341,7 +341,12 @@ def _normalize_v4_eia860(conn: sqlite3.Connection, root: Path, member: dict[str,
                     normalized.ba_code,
                     normalized.state,
                     normalized.generator_status,
-                    normalized_technology := str(_normalize_technology(_text(_lookup({_header(k): v for k, v in row.items()}, "technology")), _text(_lookup({_header(k): v for k, v in row.items()}, "energy source code")))),
+                    str(
+                        _normalize_technology(
+                            _text(_lookup({_header(k): v for k, v in row.items()}, "technology")),
+                            _text(_lookup({_header(k): v for k, v in row.items()}, "energy source code")),
+                        )
+                    ),
                     normalized.nameplate_mw,
                     normalized.summer_capability_mw,
                     normalized.winter_capability_mw,

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research package, please cite it as below."
+title: "OpenAI 30 GW U.S. Grid Exposure Screen"
+version: 0.4.0
+date-released: 2026-07-29
+authors:
+  - family-names: "Yehor"
+repository-code: "https://github.com/bockuden/openai-30gw-grid-exposure"
+url: "https://github.com/bockuden/openai-30gw-grid-exposure"
+license: MIT
+abstract: >-
+  A reproducible balancing-authority-level sensitivity study of hypothetical
+  allocations of OpenAI's publicly stated 30 GW compute ambition by 2030.
+keywords:
+  - energy systems
+  - balancing authorities
+  - data centers
+  - scenario analysis
+  - reproducible research

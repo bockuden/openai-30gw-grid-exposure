@@ -22,7 +22,6 @@ def build_v4_research_package(
     exposure_rows = _load_json(tables_dir / "v4_ba_year_exposure.json")
     waterfall_rows = _load_json(tables_dir / "v4_exposure_waterfall.json")
     robustness_summary = _load_json(tables_dir / "v4_robustness_summary.json")
-    realization_rows = _load_json(tables_dir / "v4_realization_outcomes.json")
     evidence_ledger = _load_json(tables_dir / "v4_openai_evidence_ledger.json")
     quality_control = _load_json(tables_dir / "v4_quality_control.json")
 
@@ -345,7 +344,7 @@ def _package_md(
             f"- Allocation scenarios in summary: {len(allocation_summary)}",
             f"- Exposure scenarios in summary: {len(exposure_summary)}",
             f"- Robustness weather-year average top-10 overlap: {float(robustness_summary['weather_rank_stability']['average_top10_overlap_rate'] or 0.0)*100.0:.2f}%",
-            f"- Geometry map status: not published because no accepted BA geometry source exists in the V4 automatic core",
+            "- Geometry map status: not published because no accepted BA geometry source exists in the V4 automatic core",
         ]
     ) + "\n"
 

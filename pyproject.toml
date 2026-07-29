@@ -26,7 +26,8 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8,<9"
+  "pytest>=8,<9",
+  "ruff>=0.12,<1"
 ]
 
 [project.scripts]
@@ -37,3 +38,17 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = [
+  "src/grid_stress_test/adequacy/v3.py",
+  "src/grid_stress_test/quality/v3.py",
+  "src/grid_stress_test/storage/v3_sqlite.py"
+]
+
+[tool.ruff.lint]
+# Start with correctness checks in the active codebase. Import ordering and
+# broader style rules are deliberately deferred from the V3 legacy modules.
+select = ["F"]
